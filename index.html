@@ -456,31 +456,6 @@
       footer p { margin: .25rem 0; }
       footer .f-title { font-family: "Cinzel", Georgia, serif; font-weight: 700; color: var(--ink); font-size: 1.05rem; }
 
-      /* ---------- Navigation fixe ---------- */
-      .topbar {
-        position: sticky; top: 0; z-index: 40;
-        display: flex; align-items: center; gap: .6rem 1rem; flex-wrap: wrap;
-        padding: .5rem 1.1rem;
-        background: rgba(4, 4, 7, .94);
-        border-bottom: 1px solid var(--line);
-      }
-      .topbar-brand {
-        display: inline-flex; align-items: center; gap: .55rem;
-        text-decoration: none; font-family: "Cinzel", Georgia, serif; font-weight: 900;
-        color: var(--gold-bright); font-size: 1rem; white-space: nowrap;
-      }
-      .topbar-brand img { width: 34px; height: 34px; object-fit: contain; }
-      .topbar-links { display: flex; flex-wrap: wrap; gap: .1rem .95rem; margin-left: auto; }
-      .topbar-links a { color: #e9e9e9; text-decoration: none; font-weight: 600; font-size: .93rem; padding: .35rem .1rem; }
-      .topbar-links a:hover, .topbar-links a:focus-visible { color: var(--gold-bright); }
-      .topbar-cta {
-        background: var(--red); color: #fff; text-decoration: none; font-weight: 700;
-        padding: .5rem 1rem; border-radius: 999px; min-height: 40px;
-        display: inline-flex; align-items: center; white-space: nowrap;
-      }
-      .topbar-cta:hover, .topbar-cta:focus-visible { background: #f6121d; }
-      html { scroll-padding-top: 84px; }
-
       /* ---------- Bandeau 100 % Serveur ---------- */
       .server-line { margin: 0 auto 1.4rem; max-width: 38rem; color: #e8dcbb; font-size: 1rem; }
       .server-line strong { color: var(--gold-bright); }
@@ -560,18 +535,6 @@
     </style>
   </head>
   <body>
-
-    <nav class="topbar" aria-label="Navigation du serveur">
-      <a class="topbar-brand" href="#top"><img src="asset-ca3ea59f99.webp" alt="" />André JM Ninja</a>
-      <div class="topbar-links">
-        <a href="#pour-vous">Pour vous</a>
-        <a href="#serie">La série</a>
-        <a href="#films">Les films</a>
-        <a href="#a-venir">Films à venir</a>
-        <a href="#studio">Studio H24</a>
-      </div>
-      <a class="topbar-cta" href="#telechargements">⬇ Téléchargements</a>
-    </nav>
 
     <header class="hero" id="top">
       <div class="hero-inner">
@@ -898,10 +861,7 @@
             </article>
             <article class="mini-card">
               <div class="mini-poster">
-                <div class="art-poster art-etoiles">
-                  <svg aria-hidden="true"><use href="#ic-star"></use></svg>
-                  <span class="art-title">L'Île des Étoiles</span>
-                </div>
+                <img src="asset-5579002e15.webp" alt="Affiche de L'Île des Étoiles : André et Nino naviguent de nuit sous les étoiles vers l'île qui n'apparaît que la nuit" loading="lazy" />
                 <span class="badge soon">À SUIVRE</span>
               </div>
               <div class="mini-body">
@@ -1059,7 +1019,7 @@
       <section id="a-venir">
         <div class="section-head">
           <h2>Films <span class="gold">à venir</span> — le grand programme</h2>
-          <p>Le programme imaginé pour la suite : le premier programme, Jack le Magicien, et le lot 2 avec douze films de plus — des aventures avec AndréJM et Nino en héros, Léa et Léo à leurs côtés. Chaque film est déjà à l'affiche — touche « Démo » pour découvrir son histoire en trois scènes, en avant-première. Les affiches cinéma arrivent au fur et à mesure, et chaque démo grandira avec la première scène du film dès qu'elle sera produite.</p>
+          <p>Le programme imaginé pour la suite : le premier programme, Jack le Magicien, et le lot 2 avec douze films de plus — des aventures avec AndréJM et Nino en héros, Léa et Léo à leurs côtés. Chaque film a maintenant son affiche cinéma — touche « Démo » pour découvrir son histoire en trois scènes, en avant-première. Et chaque démo grandira avec la première scène du film dès qu'elle sera produite.</p>
         </div>
 
         <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1166,7 +1126,7 @@
 
           <article class="card">
             <div class="poster">
-              <img src="asset-29ca3d8dc5.jpg" alt="Affiche de L'Île des Pirates : André et Léa, carte à la main, face à une île en forme de crâne où attendent les pirates" loading="lazy" />
+              <img src="asset-c16b496ae3.webp" alt="Affiche de L'Île des Pirates : André et Nino face aux navires pirates qui encerclent leur navire" loading="lazy" />
               <span class="badge soon">BIENTÔT</span>
             </div>
             <div class="card-body">
@@ -1197,10 +1157,7 @@
 
           <article class="card">
             <div class="poster">
-              <div class="art-poster art-etoiles">
-                <svg aria-hidden="true"><use href="#ic-star"></use></svg>
-                <span class="art-title">L'Île des Étoiles</span>
-              </div>
+              <img src="asset-5579002e15.webp" alt="Affiche de L'Île des Étoiles : André et Nino naviguent de nuit sous les étoiles vers l'île qui n'apparaît que la nuit" loading="lazy" />
               <span class="badge soon">BIENTÔT</span>
             </div>
             <div class="card-body">
@@ -1228,10 +1185,7 @@
 
           <article class="card">
             <div class="poster">
-              <div class="art-poster art-sables">
-                <svg aria-hidden="true"><use href="#ic-dune"></use></svg>
-                <span class="art-title">L'Île des Sables d'Or</span>
-              </div>
+              <img src="asset-653c6c2526.webp" alt="Affiche de L'Île des Sables d'Or : André et Nino face aux dunes dorées de l'île-désert" loading="lazy" />
               <span class="badge soon">BIENTÔT</span>
             </div>
             <div class="card-body">
@@ -1274,11 +1228,53 @@
             </div>
           </article>
 
+          <article class="card">
+            <div class="poster">
+              <img src="asset-18020b40f3.webp" alt="Affiche du Mégalodon de Diamant : André et Nino plongent sous l'océan face au mégalodon de diamant et d'émeraude, devant les ruines d'un temple englouti et sa lampe d'or" loading="lazy" />
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>Le Mégalodon de Diamant</h3>
+              <p>Sous l'océan, un mégalodon de diamant et d'émeraude garde les ruines d'un temple englouti et sa lampe d'or. André et Nino plongent à sa rencontre : le géant scintillant n'attendait que des visiteurs au cœur pur.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="megalodon">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-737a009668.webp" alt="Affiche du Fleuve du Crocodile Géant : André et Nino debout sur le dos du crocodile géant, poursuivis par des pirogues sur le fleuve de la jungle" loading="lazy" />
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>Le Fleuve du Crocodile Géant</h3>
+              <p>Sur le grand fleuve de la jungle, un crocodile géant barre le passage aux pirogues des chasseurs. André et Nino voyagent sur son dos immense pour rejoindre la cascade où la carte désigne le trésor.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="crocodile">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-c34321cc5c.webp" alt="Affiche de L'Île des Tortues Géantes : André et Nino sur la plage, devant la tortue géante grande comme une île" loading="lazy" />
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>L'Île des Tortues Géantes</h3>
+              <p>Une île qui bouge ? Non : une tortue géante, si vieille que la jungle pousse sur sa carapace. André et Nino accostent sur son dos pour découvrir la grotte de lumière qu'elle protège depuis toujours.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="tortues">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
         </div>
 
         <div class="lot-head">
           <h3>Lot 2 — <span class="gold">douze nouveaux films</span></h3>
-          <p>Le deuxième programme, avec des univers encore jamais vus : les quatre saisons, la baleine des abysses, le dragon des nuages… Les six premières affiches cinéma sont déjà là ; les six autres films portent une affiche illustrée en attendant la leur.</p>
+          <p>Le deuxième programme, avec des univers encore jamais vus : les quatre saisons, la baleine des abysses, le dragon des nuages… Les douze films du lot ont maintenant leur affiche cinéma.</p>
         </div>
 
         <div class="grid">
@@ -1369,10 +1365,7 @@
 
           <article class="card">
             <div class="poster">
-              <div class="art-poster art-cascade">
-                <svg aria-hidden="true"><use href="#ic-waterfall"></use></svg>
-                <span class="art-title">La Cascade qui Monte au Ciel</span>
-              </div>
+              <img src="asset-025e3bf41e.webp" alt="Affiche de La Cascade qui Monte au Ciel : André et Nino devant la grande cascade qui remonte vers les nuages" loading="lazy" />
               <span class="badge soon">BIENTÔT</span>
             </div>
             <div class="card-body">
@@ -1386,10 +1379,7 @@
 
           <article class="card">
             <div class="poster">
-              <div class="art-poster art-neige">
-                <svg aria-hidden="true"><use href="#ic-snowman"></use></svg>
-                <span class="art-title">Le Géant de Neige</span>
-              </div>
+              <img src="asset-dbd2243ef7.webp" alt="Affiche du Géant de Neige : André et Nino avec le bonhomme de neige géant au grand cœur" loading="lazy" />
               <span class="badge soon">BIENTÔT</span>
             </div>
             <div class="card-body">
@@ -1403,10 +1393,7 @@
 
           <article class="card">
             <div class="poster">
-              <div class="art-poster art-vents">
-                <svg aria-hidden="true"><use href="#ic-wind"></use></svg>
-                <span class="art-title">Le Labyrinthe des Quatre Vents</span>
-              </div>
+              <img src="asset-85b8eac27b.webp" alt="Affiche du Labyrinthe des Quatre Vents : André et Nino naviguent à la voile dans le labyrinthe des courants d'air" loading="lazy" />
               <span class="badge soon">BIENTÔT</span>
             </div>
             <div class="card-body">
@@ -1420,10 +1407,7 @@
 
           <article class="card">
             <div class="poster">
-              <div class="art-poster art-echos">
-                <svg aria-hidden="true"><use href="#ic-echo"></use></svg>
-                <span class="art-title">La Vallée des Échos</span>
-              </div>
+              <img src="asset-4f6750aaeb.webp" alt="Affiche de La Vallée des Échos : André et Nino dans le grand canyon rouge" loading="lazy" />
               <span class="badge soon">BIENTÔT</span>
             </div>
             <div class="card-body">
@@ -1437,10 +1421,7 @@
 
           <article class="card">
             <div class="poster">
-              <div class="art-poster art-papillons">
-                <svg aria-hidden="true"><use href="#ic-butterfly"></use></svg>
-                <span class="art-title">L'Île des Papillons Géants</span>
-              </div>
+              <img src="asset-35fd6becb9.webp" alt="Affiche de L'Île des Papillons Géants : André et Nino portés par les papillons géants aux ailes de mille couleurs" loading="lazy" />
               <span class="badge soon">BIENTÔT</span>
             </div>
             <div class="card-body">
@@ -1454,10 +1435,7 @@
 
           <article class="card">
             <div class="poster">
-              <div class="art-poster art-arbre">
-                <svg aria-hidden="true"><use href="#ic-tree"></use></svg>
-                <span class="art-title">Le Grand Arbre des Cieux</span>
-              </div>
+              <img src="asset-35be8b4a07.webp" alt="Affiche du Grand Arbre des Cieux : André et Nino au pied de l'arbre immense dont les branches touchent le ciel" loading="lazy" />
               <span class="badge soon">BIENTÔT</span>
             </div>
             <div class="card-body">
@@ -1728,19 +1706,19 @@
           jack: { title: "Jack le Magicien", img: "asset-43df796a9f.webp", alt: "Affiche de Jack le Magicien : André et Nino devant le magicien en haut-de-forme, ses cartes volantes et un coffre au trésor",
             pitch: "Un magicien farceur aux cartes volantes défie André et Nino dans un spectacle de tours impossibles… où le vrai trésor se gagne par le cœur.",
             scenes: [["Scène 1 — La fête foraine", "Entre la grande roue et les manèges illuminés, un magicien en haut-de-forme fait voler ses cartes au-dessus de la foule ébahie."], ["Scène 2 — Les tours impossibles", "Jack fait disparaître la carte au trésor sous les yeux des deux héros… puis la fait réapparaître au fond d'un coffre plein d'or et de couronnes."], ["Scène 3 — La dernière carte", "Une seule carte reste face cachée. Jack sourit : le vrai trésor ne se gagne ni par la ruse ni par la force, mais par le cœur."]] },
-          pirates: { title: "L'Île des Pirates", img: "asset-29ca3d8dc5.jpg", alt: "Affiche de L'Île des Pirates : André et Léa face à l'île en forme de crâne",
+          pirates: { title: "L'Île des Pirates", img: "asset-c16b496ae3.webp", alt: "Affiche de L'Île des Pirates : André et Nino face aux navires pirates qui encerclent leur navire",
             pitch: "Une flotte pirate barre la route du trésor et réclame la carte. Bataille navale, abordages et trésor sous les flots : André et Nino défendent le navire et la famille.",
             scenes: [["Scène 1 — La flotte à l'horizon", "Trois navires pirates surgissent de la brume et encerclent le navire d'André."], ["Scène 2 — La bataille navale", "Canons d'eau, cordages et abordages : André et Nino défendent le pont sans jamais perdre le sourire."], ["Scène 3 — Le trésor sous les flots", "Les pirates repartent bredouilles : le vrai trésor dormait sous les flots, gardé par les dauphins."]] },
           volcan: { title: "L'Île du Volcan", art: "art-volcan", icon: "#ic-volcano",
             pitch: "Le volcan de l'île gronde et la croix rouge de la carte se trouve en plein cratère. André et Nino escaladent la montagne de feu pour y cacher… ou en sauver le trésor.",
             scenes: [["Scène 1 — L'île qui gronde", "Le navire accoste sur une plage de sable noir. Au loin, le volcan fume et la terre tremble doucement."], ["Scène 2 — L'escalade", "André et Nino grimpent la montagne de feu, enjambant les rivières de lave refroidie."], ["Scène 3 — Le cratère", "Au bord du cratère, la croix rouge brille dans la roche : quelqu'un y a caché un coffre… il n'y a pas longtemps."]] },
-          etoiles: { title: "L'Île des Étoiles", art: "art-etoiles", icon: "#ic-star",
+          etoiles: { title: "L'Île des Étoiles", img: "asset-5579002e15.webp", alt: "Affiche de L'Île des Étoiles : André et Nino naviguent de nuit sous les étoiles vers l'île qui n'apparaît que la nuit",
             pitch: "Une île qui n'apparaît que la nuit, quand les étoiles se reflètent dans la mer. Guidés par Lueur et sa poussière de fée, André et Nino naviguent entre les constellations.",
             scenes: [["Scène 1 — La nuit tombe", "Le navire lève l'ancre au crépuscule. Lueur ouvre la marche avec sa baguette et sa poussière de fée."], ["Scène 2 — La mer miroir", "La mer devient un miroir parfait : les étoiles brillent au-dessus et au-dessous du navire."], ["Scène 3 — L'île apparaît", "Quand les constellations s'alignent, une île de lumière monte lentement des flots."]] },
           jungle: { title: "La Jungle du Ciel", img: "asset-15c7cd7a94.jpg", alt: "Affiche de La Jungle du Ciel : André et Léa devant un temple perdu dans la jungle",
             pitch: "Au-dessus des nuages pousse une jungle entière, portée par des îles flottantes. Des géants y vivent… et une poule y pond des œufs d'or. André et Nino grimpent jusqu'au ciel.",
             scenes: [["Scène 1 — Le temple perdu", "Au cœur de la jungle, un temple ancien indique le chemin : une échelle de lianes monte vers les nuages."], ["Scène 2 — Les îles flottantes", "André et Nino sautent d'île volante en île volante, au-dessus d'une mer de nuages dorés."], ["Scène 3 — La jungle des géants", "Des pas énormes font trembler les feuilles : les géants du ciel approchent, curieux et bienveillants."]] },
-          sables: { title: "L'Île des Sables d'Or", art: "art-sables", icon: "#ic-dune",
+          sables: { title: "L'Île des Sables d'Or", img: "asset-653c6c2526.webp", alt: "Affiche de L'Île des Sables d'Or : André et Nino face aux dunes dorées de l'île-désert",
             pitch: "Une île-désert où le sable brille comme de l'or et où les dunes bougent toutes seules. Sous la plus grande dune dort une cité engloutie — et sa cloche d'or réveille les tempêtes.",
             scenes: [["Scène 1 — La mer de dunes", "Le navire échoué sur le sable d'or, André et Nino partent à pied, gourdes pleines et carte à la main."], ["Scène 2 — Les dunes vivantes", "Les dunes se déplacent pendant la nuit et redessinent l'île : impossible de suivre deux fois le même chemin."], ["Scène 3 — La cité engloutie", "Sous la plus grande dune, une cité endormie — et une cloche d'or qu'il ne faut surtout pas sonner deux fois."]] },
           orques: { title: "Le Royaume des Orques", img: "asset-acb307c92a.jpg", alt: "Affiche du Royaume des Orques : la famille sous l'océan avec Lueur la fée",
@@ -1749,6 +1727,15 @@
           poule: { title: "La Poule aux Œufs d'Or", art: "art-oeuf", icon: "#ic-egg",
             pitch: "Dans la jungle du ciel, une poule merveilleuse pond des œufs d'or pur. Un chasseur la convoite : André, Nino et Léo montent la garde pour la protéger… et découvrir ce que l'or ne peut pas acheter.",
             scenes: [["Scène 1 — Le nid dans les nuages", "Tout en haut de la jungle du ciel, une poule aux plumes dorées couve un nid posé sur un nuage."], ["Scène 2 — Le chasseur", "Un chasseur grimpe à son tour vers le ciel, filet à la main, les yeux brillants d'avidité."], ["Scène 3 — Le vrai trésor", "Protégée par la famille, la poule pond son œuf d'or… et le donne à qui l'a défendue sans rien demander."]] },
+          megalodon: { title: "Le Mégalodon de Diamant", img: "asset-18020b40f3.webp", alt: "Affiche du Mégalodon de Diamant : André et Nino plongent sous l'océan face au mégalodon de diamant et d'émeraude, devant les ruines d'un temple englouti et sa lampe d'or",
+            pitch: "Sous l'océan, un mégalodon de diamant et d'émeraude garde les ruines d'un temple englouti et sa lampe d'or. André et Nino plongent à sa rencontre : le géant scintillant n'attendait que des visiteurs au cœur pur.",
+            scenes: [["Scène 1 — La plongée vers les ruines", "Guidés par Lueur, André et Nino descendent vers un temple englouti, au milieu des bancs de poissons argentés."], ["Scène 2 — Le mégalodon de diamant", "Un requin immense, couvert de diamants et d'émeraudes, tourne lentement autour des deux plongeurs. Il ne chasse pas : il garde."], ["Scène 3 — La lampe d'or", "Sur les marches du temple, une lampe d'or brille dans le corail. Le mégalodon s'écarte : seuls les cœurs purs peuvent l'approcher."]] },
+          crocodile: { title: "Le Fleuve du Crocodile Géant", img: "asset-737a009668.webp", alt: "Affiche du Fleuve du Crocodile Géant : André et Nino debout sur le dos du crocodile géant, poursuivis par des pirogues sur le fleuve de la jungle",
+            pitch: "Sur le grand fleuve de la jungle, un crocodile géant barre le passage aux pirogues des chasseurs. André et Nino voyagent sur son dos immense pour rejoindre la cascade où la carte désigne le trésor.",
+            scenes: [["Scène 1 — Le fleuve interdit", "Le grand fleuve de la jungle roule entre les falaises et les cascades. Aucun bateau n'ose le descendre : un gardien immense y règne."], ["Scène 2 — Le dos du géant", "Le crocodile géant émerge des flots. Contre toute attente, il laisse André et Nino monter sur son dos écailleux."], ["Scène 3 — La poursuite", "Les pirogues des chasseurs lancent la poursuite. Portés par le géant, les deux héros filent vers la cascade du trésor."]] },
+          tortues: { title: "L'Île des Tortues Géantes", img: "asset-c34321cc5c.webp", alt: "Affiche de L'Île des Tortues Géantes : André et Nino sur la plage, devant la tortue géante grande comme une île",
+            pitch: "Une île qui bouge ? Non : une tortue géante, si vieille que la jungle pousse sur sa carapace. André et Nino accostent sur son dos pour découvrir la grotte de lumière qu'elle protège depuis toujours.",
+            scenes: [["Scène 1 — L'île qui avance", "Au loin, une île couverte de palmiers avance lentement sur l'océan. Aucune île ne fait ça…"], ["Scène 2 — La tortue-monde", "La « colline » ouvre un œil immense : c'est une tortue géante, si vieille que la jungle pousse sur sa carapace."], ["Scène 3 — La grotte de lumière", "Sous sa patte, une grotte fleurie s'illumine d'une lanterne éternelle. La tortue la protège depuis toujours — et elle attendait des visiteurs."]] },
           trolls: { title: "L'Île des Trolls — Épisode 4", img: "asset-63d7b03821.jpg", alt: "Affiche de l'épisode 4 : André face au troll géant sur l'île des Trolls",
             pitch: "Un troll solitaire barre la route du trésor… et un homme en capuche rôde autour de la famille. Qui se cache sous la capuche ? Le suspense reste entier jusqu'au bout.",
             scenes: [["Scène 1 — La lettre à la croix rouge", "De retour à la maison, une lettre anonyme glisse sous la porte, derrière laquelle une voix menace : « Si tu ne continues pas à chercher des trésors dans les îles interdites, on fera du mal à toi et à ta famille. » Sur l'enveloppe, une croix rouge — celle des îles interdites."], ["Scène 2 — Le troll barre le passage", "Sur l'île des Trolls, un troll géant lance des troncs et barre le passage. Le combat est immense… jusqu'au moment où André comprend que le troll est seul, sans famille."], ["Scène 3 — La capuche tombe", "L'homme en capuche a suivi André jusqu'au bout de l'île. Il enlève enfin sa capuche… et la réponse va vous surprendre. À suivre la semaine prochaine."]] },
@@ -1770,22 +1757,22 @@
           meduses: { title: "Le Royaume des Méduses Lumineuses", img: "asset-8544a0f437.webp", alt: "Affiche du Royaume des Méduses Lumineuses : André et Nino nagent parmi des méduses géantes aux mille couleurs",
             pitch: "Sous la mer, un royaume de méduses géantes éclaire de mille couleurs une grotte de corail endormie : les deux héros y suivent une lumière qui palpite comme un cœur.",
             scenes: [["Scène 1 — La mer qui s'allume", "La nuit, la mer s'illumine de mille couleurs : le royaume des méduses lumineuses s'éveille sous le navire."], ["Scène 2 — La lumière-cœur", "Une lumière palpite comme un cœur au fond de la grotte de corail endormie. Les méduses géantes ouvrent le passage aux deux héros."], ["Scène 3 — Le réveil de la grotte", "La lumière-cœur se réveille et la grotte entière s'embrase de couleurs : c'est le signal que la carte attendait."]] },
-          cascade: { title: "La Cascade qui Monte au Ciel", art: "art-cascade", icon: "#ic-waterfall",
+          cascade: { title: "La Cascade qui Monte au Ciel", img: "asset-025e3bf41e.webp", alt: "Affiche de La Cascade qui Monte au Ciel : André et Nino devant la grande cascade qui remonte vers les nuages",
             pitch: "Sur cette île impossible, l'eau coule à l'envers et la grande cascade monte jusqu'aux nuages : André et Nino remontent le courant vers le trésor caché là-haut.",
             scenes: [["Scène 1 — L'île à l'envers", "Sur cette île impossible, les rivières coulent vers le ciel et la grande cascade monte jusqu'aux nuages."], ["Scène 2 — Remonter le courant", "Portés par des bulles géantes, André et Nino remontent la cascade à contre-courant, entre les poissons volants."], ["Scène 3 — Le trésor des nuages", "Là-haut, caché dans un palais de brume, le trésor de l'île les attend — gardé par le peuple des nuages."]] },
-          neige: { title: "Le Géant de Neige", art: "art-neige", icon: "#ic-snowman",
+          neige: { title: "Le Géant de Neige", img: "asset-dbd2243ef7.webp", alt: "Affiche du Géant de Neige : André et Nino avec le bonhomme de neige géant au grand cœur",
             pitch: "Au pays de l'hiver éternel, un bonhomme de neige géant au grand cœur garde un village figé par le froid : les deux héros l'aident à retrouver le soleil caché, sans jamais le laisser fondre.",
             scenes: [["Scène 1 — Le village figé", "Au pays de l'hiver éternel, un village entier sommeille sous la glace, gardé par un bonhomme de neige géant au grand cœur."], ["Scène 2 — Le soleil caché", "Le géant de neige confie son secret : le soleil de la vallée a été caché au fond d'un lac gelé."], ["Scène 3 — Sans jamais fondre", "André et Nino rapportent le soleil sans laisser fondre leur ami : le village se réveille, et le géant rit sous les flocons."]] },
-          labyrinthe: { title: "Le Labyrinthe des Quatre Vents", art: "art-vents", icon: "#ic-wind",
+          labyrinthe: { title: "Le Labyrinthe des Quatre Vents", img: "asset-85b8eac27b.webp", alt: "Affiche du Labyrinthe des Quatre Vents : André et Nino naviguent à la voile dans le labyrinthe des courants d'air",
             pitch: "Quatre vents farceurs ont caché le trésor au centre d'un labyrinthe de courants d'air : André et Nino y naviguent à la voile, guidés par les girouettes d'or.",
             scenes: [["Scène 1 — Les quatre vents farceurs", "Quatre vents espiègles ont caché le trésor au centre d'un labyrinthe de courants d'air et de voiles gonflées."], ["Scène 2 — Naviguer sans mer", "Sur un radeau à voile, André et Nino slaloment entre les couloirs de vent, guidés par les girouettes d'or."], ["Scène 3 — Le centre du labyrinthe", "Au centre, les quatre vents se calment d'un coup : le trésor n'attendait que des marins assez patients pour écouter le ciel."]] },
-          echos: { title: "La Vallée des Échos", art: "art-echos", icon: "#ic-echo",
+          echos: { title: "La Vallée des Échos", img: "asset-4f6750aaeb.webp", alt: "Affiche de La Vallée des Échos : André et Nino dans le grand canyon rouge",
             pitch: "Dans un canyon rouge immense, les voix reviennent du passé : un écho ancien garde le secret de la carte, et seuls ceux qui écoutent avec le cœur peuvent l'entendre.",
             scenes: [["Scène 1 — Le canyon rouge", "Dans un canyon immense, chaque mot revient en écho… mais certains échos parlent d'un passé très ancien."], ["Scène 2 — La voix de la carte", "Un écho ancien garde le secret de la carte : il répète les paroles d'un explorateur disparu il y a cent ans."], ["Scène 3 — Écouter avec le cœur", "Ceux qui écoutent avec le cœur entendent la dernière phrase de l'écho — celle qui désigne la prochaine île."]] },
-          papillons: { title: "L'Île des Papillons Géants", art: "art-papillons", icon: "#ic-butterfly",
+          papillons: { title: "L'Île des Papillons Géants", img: "asset-35fd6becb9.webp", alt: "Affiche de L'Île des Papillons Géants : André et Nino portés par les papillons géants aux ailes de mille couleurs",
             pitch: "Des papillons géants aux ailes de mille couleurs portent les voyageurs au-dessus des vallées : André et Nino chevauchent le plus grand d'entre eux jusqu'au jardin secret des hauteurs.",
             scenes: [["Scène 1 — Les ailes géantes", "Des papillons grands comme des voiles de navire traversent les vallées en silence, dans un nuage de couleurs."], ["Scène 2 — La grande chevauchée", "Le plus grand des papillons accepte de porter André et Nino sur ses ailes, au-dessus des forêts et des rivières."], ["Scène 3 — Le jardin secret", "Tout là-haut, le jardin secret des hauteurs ouvre ses fleurs géantes à ceux qui arrivent sans bruit et sans peur."]] },
-          arbre: { title: "Le Grand Arbre des Cieux", art: "art-arbre", icon: "#ic-tree",
+          arbre: { title: "Le Grand Arbre des Cieux", img: "asset-35be8b4a07.webp", alt: "Affiche du Grand Arbre des Cieux : André et Nino au pied de l'arbre immense dont les branches touchent le ciel",
             pitch: "Un arbre si immense que des villages vivent sur ses branches : les deux héros grimpent jusqu'à sa cime, où un aigle géant bienveillant garde le nid du trésor de lumière.",
             scenes: [["Scène 1 — L'arbre-monde", "Un arbre si immense que des villages vivent sur ses branches, reliés par des ponts de lianes et des escaliers de lumière."], ["Scène 2 — La montée", "André et Nino grimpent de branche en branche, accueillis par les habitants des hauteurs et leurs lanternes de sève."], ["Scène 3 — Le nid de lumière", "À la cime, un aigle géant bienveillant garde le nid du trésor de lumière — et il attendait justement des visiteurs au cœur pur."]] }
         };
@@ -1957,11 +1944,14 @@
           { key: 'diamant', title: "Le Palais du Diamant", img: 'asset-f2b5b6590e.webp', tags: ['creatures', 'magie', 'tresor'], demo: 'diamant', badge: 'BIENTÔT', pop: 8, hook: "Un ours géant garde la porte. Pour entrer : un cœur pur, pas une épée." },
           { key: 'chevaux', title: "Les Chevaux de Cristal", img: 'asset-dbb6fa9b22.webp', tags: ['creatures', 'magie', 'mer'], demo: 'chevaux', badge: 'BIENTÔT', pop: 7, hook: "Ils galopent sur l'eau. La tempête arrive. Une seule traversée possible." },
           { key: 'jack', title: "Jack le Magicien", img: 'asset-43df796a9f.webp', tags: ['magie', 'tresor'], demo: 'jack', badge: 'BIENTÔT', pop: 7, hook: "Il fait disparaître la carte au trésor sous tes yeux. Sa dernière carte reste face cachée…" },
-          { key: 'pirates', title: "L'Île des Pirates", img: 'asset-29ca3d8dc5.jpg', tags: ['pirates', 'mer', 'tresor'], demo: 'pirates', badge: 'BIENTÔT', pop: 7, hook: "Trois navires pirates encerclent André. Ils réclament la carte… ou la bataille." },
+          { key: 'pirates', title: "L'Île des Pirates", img: 'asset-c16b496ae3.webp', tags: ['pirates', 'mer', 'tresor'], demo: 'pirates', badge: 'BIENTÔT', pop: 7, hook: "Trois navires pirates encerclent André. Ils réclament la carte… ou la bataille." },
           { key: 'volcan', title: "L'Île du Volcan", art: 'art-volcan', icon: '#ic-volcano', tags: ['feu', 'tresor'], demo: 'volcan', badge: 'BIENTÔT', pop: 6, hook: "La croix rouge brille en plein cratère. Quelqu'un y a caché un coffre, il n'y a pas longtemps." },
-          { key: 'etoiles', title: "L'Île des Étoiles", art: 'art-etoiles', icon: '#ic-star', tags: ['ciel', 'magie', 'mer'], demo: 'etoiles', badge: 'À SUIVRE', pop: 6, hook: "Elle n'apparaît que la nuit, quand les constellations s'alignent." },
+          { key: 'etoiles', title: "L'Île des Étoiles", img: 'asset-5579002e15.webp', tags: ['ciel', 'magie', 'mer'], demo: 'etoiles', badge: 'À SUIVRE', pop: 6, hook: "Elle n'apparaît que la nuit, quand les constellations s'alignent." },
           { key: 'jungle', title: "La Jungle du Ciel", img: 'asset-15c7cd7a94.jpg', tags: ['ciel', 'geants', 'tresor'], demo: 'jungle', badge: 'BIENTÔT', pop: 6, hook: "Une jungle entière flotte au-dessus des nuages, et des géants y vivent." },
-          { key: 'sables', title: "L'Île des Sables d'Or", art: 'art-sables', icon: '#ic-dune', tags: ['tresor', 'magie'], demo: 'sables', badge: 'BIENTÔT', pop: 5, hook: "Sous la plus grande dune dort une cité engloutie — et sa cloche d'or réveille les tempêtes." },
+          { key: 'sables', title: "L'Île des Sables d'Or", img: 'asset-653c6c2526.webp', tags: ['tresor', 'magie'], demo: 'sables', badge: 'BIENTÔT', pop: 5, hook: "Sous la plus grande dune dort une cité engloutie — et sa cloche d'or réveille les tempêtes." },
+          { key: 'megalodon', title: "Le Mégalodon de Diamant", img: 'asset-18020b40f3.webp', tags: ['mer', 'creatures', 'tresor'], demo: 'megalodon', badge: 'BIENTÔT', pop: 6, hook: "Un requin de diamant et d'émeraude garde un temple englouti et sa lampe d'or." },
+          { key: 'crocodile', title: "Le Fleuve du Crocodile Géant", img: 'asset-737a009668.webp', tags: ['creatures', 'tresor'], demo: 'crocodile', badge: 'BIENTÔT', pop: 6, hook: "Ils voyagent sur le dos du crocodile géant, poursuivis par les pirogues des chasseurs." },
+          { key: 'tortues', title: "L'Île des Tortues Géantes", img: 'asset-c34321cc5c.webp', tags: ['mer', 'creatures', 'tresor'], demo: 'tortues', badge: 'BIENTÔT', pop: 6, hook: "L'île avance sur l'océan : c'est une tortue géante, et la jungle pousse sur sa carapace." },
           { key: 'orques', title: "Le Royaume des Orques", img: 'asset-acb307c92a.jpg', tags: ['mer', 'creatures', 'magie'], demo: 'orques', badge: 'BIENTÔT', pop: 6, hook: "Dauphins et orques gardent une cité de corail et de lumière, sous l'océan." },
           { key: 'poule', title: "La Poule aux Œufs d'Or", art: 'art-oeuf', icon: '#ic-egg', tags: ['ciel', 'creatures', 'tresor'], demo: 'poule', badge: 'BIENTÔT', pop: 6, hook: "Un chasseur grimpe vers son nid. La famille monte la garde, là-haut dans les nuages." },
           { key: 'jardin', title: "Le Jardin des Quatre Saisons", img: 'asset-360f8e6f71.webp', tags: ['magie', 'glace', 'ciel'], demo: 'jardin', badge: 'NOUVEAU', pop: 7, hook: "Un pas dans les fleurs, le suivant dans la neige. Mais l'hiver avance…" },
@@ -1970,12 +1960,12 @@
           { key: 'lanternes', title: "Le Lac des Lanternes Volantes", img: 'asset-bc316dd127.webp', tags: ['ciel', 'magie'], demo: 'lanternes', badge: 'NOUVEAU', pop: 7, hook: "Mille lanternes s'envolent… et la plus grande emporte la carte au trésor." },
           { key: 'dragon', title: "Le Dragon des Nuages", img: 'asset-b0b2fbe9cc.webp', tags: ['ciel', 'creatures', 'magie'], demo: 'dragon', badge: 'NOUVEAU', pop: 7, hook: "Sans sa perle de pluie, les îles se dessèchent. Le compte à rebours a commencé." },
           { key: 'meduses', title: "Le Royaume des Méduses Lumineuses", img: 'asset-8544a0f437.webp', tags: ['mer', 'creatures', 'magie'], demo: 'meduses', badge: 'NOUVEAU', pop: 7, hook: "Une lumière palpite comme un cœur au fond de la grotte endormie." },
-          { key: 'cascade', title: "La Cascade qui Monte au Ciel", art: 'art-cascade', icon: '#ic-waterfall', tags: ['ciel', 'tresor'], demo: 'cascade', badge: 'BIENTÔT', pop: 5, hook: "Sur cette île impossible, l'eau coule à l'envers et la cascade monte aux nuages." },
-          { key: 'neige', title: "Le Géant de Neige", art: 'art-neige', icon: '#ic-snowman', tags: ['glace', 'creatures'], demo: 'neige', badge: 'BIENTÔT', pop: 5, hook: "Un bonhomme de neige géant au grand cœur garde un village figé par le froid." },
-          { key: 'labyrinthe', title: "Le Labyrinthe des Quatre Vents", art: 'art-vents', icon: '#ic-wind', tags: ['ciel', 'magie', 'tresor'], demo: 'labyrinthe', badge: 'BIENTÔT', pop: 5, hook: "Quatre vents farceurs ont caché le trésor au centre d'un labyrinthe de courants d'air." },
-          { key: 'echos', title: "La Vallée des Échos", art: 'art-echos', icon: '#ic-echo', tags: ['tresor', 'magie'], demo: 'echos', badge: 'BIENTÔT', pop: 5, hook: "Dans ce canyon, certains échos parlent d'un passé très ancien…" },
-          { key: 'papillons', title: "L'Île des Papillons Géants", art: 'art-papillons', icon: '#ic-butterfly', tags: ['ciel', 'creatures'], demo: 'papillons', badge: 'BIENTÔT', pop: 5, hook: "Des papillons grands comme des voiles portent les voyageurs au-dessus des vallées." },
-          { key: 'arbre', title: "Le Grand Arbre des Cieux", art: 'art-arbre', icon: '#ic-tree', tags: ['ciel', 'geants', 'creatures'], demo: 'arbre', badge: 'BIENTÔT', pop: 5, hook: "Des villages vivent sur ses branches. À sa cime, un aigle géant garde un nid de lumière." }
+          { key: 'cascade', title: "La Cascade qui Monte au Ciel", img: 'asset-025e3bf41e.webp', tags: ['ciel', 'tresor'], demo: 'cascade', badge: 'BIENTÔT', pop: 5, hook: "Sur cette île impossible, l'eau coule à l'envers et la cascade monte aux nuages." },
+          { key: 'neige', title: "Le Géant de Neige", img: 'asset-dbd2243ef7.webp', tags: ['glace', 'creatures'], demo: 'neige', badge: 'BIENTÔT', pop: 5, hook: "Un bonhomme de neige géant au grand cœur garde un village figé par le froid." },
+          { key: 'labyrinthe', title: "Le Labyrinthe des Quatre Vents", img: 'asset-85b8eac27b.webp', tags: ['ciel', 'magie', 'tresor'], demo: 'labyrinthe', badge: 'BIENTÔT', pop: 5, hook: "Quatre vents farceurs ont caché le trésor au centre d'un labyrinthe de courants d'air." },
+          { key: 'echos', title: "La Vallée des Échos", img: 'asset-4f6750aaeb.webp', tags: ['tresor', 'magie'], demo: 'echos', badge: 'BIENTÔT', pop: 5, hook: "Dans ce canyon, certains échos parlent d'un passé très ancien…" },
+          { key: 'papillons', title: "L'Île des Papillons Géants", img: 'asset-35fd6becb9.webp', tags: ['ciel', 'creatures'], demo: 'papillons', badge: 'BIENTÔT', pop: 5, hook: "Des papillons grands comme des voiles portent les voyageurs au-dessus des vallées." },
+          { key: 'arbre', title: "Le Grand Arbre des Cieux", img: 'asset-35be8b4a07.webp', tags: ['ciel', 'geants', 'creatures'], demo: 'arbre', badge: 'BIENTÔT', pop: 5, hook: "Des villages vivent sur ses branches. À sa cime, un aigle géant garde un nid de lumière." }
         ];
         var TAG_LABELS = { mer: 'la mer', geants: 'les géants', glace: 'la glace', feu: 'le feu', pirates: 'les pirates', magie: 'la magie', creatures: 'les créatures', ciel: 'le ciel', tresor: 'les trésors' };
         var tastes = {};        /* poids par univers, appris pendant la visite */
