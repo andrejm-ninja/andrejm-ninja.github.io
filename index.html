@@ -545,6 +545,7 @@
       .type-pill.film { color: #ff8f8f; border-color: rgba(229,9,20,.6); }
       .type-pill.musique { color: var(--gold-bright); border-color: rgba(217,164,65,.6); }
       .type-pill.affiche { color: #9ecbff; border-color: rgba(110,160,255,.55); }
+      .type-pill.application { color: #7ee787; border-color: rgba(46,160,67,.65); }
       .cat-action { grid-column: 1 / -1; }
       @media (min-width: 720px) { .cat-action { grid-column: auto; } }
       .cat-action .btn { width: 100%; min-height: 52px; font-size: 1rem; white-space: nowrap; }
@@ -699,7 +700,9 @@
       .app-band h2 .gold { color: var(--gold-bright); }
       .app-band p { margin: 0; color: var(--muted); max-width: 42rem; }
       .app-band p strong { color: #ecdfc0; }
+      .app-actions { display: flex; flex-direction: column; gap: .7rem; justify-self: center; width: 100%; max-width: 22rem; }
       .app-install-btn { justify-self: center; white-space: nowrap; }
+      .app-download-btn { white-space: normal; text-align: center; }
       .app-steps { margin: .8rem 0 0; color: var(--muted); font-size: .92rem; }
       .app-steps strong { color: #ecdfc0; }
       .app-installed-note { margin: .8rem 0 0; color: #7ee787; font-weight: 700; font-size: .95rem; }
@@ -797,7 +800,10 @@
           <p class="app-steps" id="appSteps"><strong>Sur Android :</strong> touche le bouton « Installer l'application ». <strong>Sur iPhone :</strong> touche le bouton Partager du navigateur, puis « Sur l'écran d'accueil ».</p>
           <p class="app-installed-note" id="appInstalledNote" hidden>✅ L'application est déjà installée sur cet appareil : tu la retrouves sur ton écran d'accueil, avec le logo ninja.</p>
         </div>
-        <button class="btn btn-play btn-xl app-install-btn" id="appInstallBtn" type="button">📲 Installer l'application</button>
+        <div class="app-actions">
+          <button class="btn btn-play btn-xl app-install-btn" id="appInstallBtn" type="button">📲 Installer l'application</button>
+          <a class="btn btn-dl btn-xl app-download-btn" href="andrejm-ninja.apk" download>⬇ Télécharger l'app Android (APK)</a>
+        </div>
       </section>
 
       <!-- ================= 🏆 LES MEILLEURS FILMS DU MOMENT ================= -->
@@ -2716,6 +2722,7 @@
            Chaque bouton ⬇ pointe vers le vrai fichier servi par le serveur.
            Aucun fichier musical n'est inventé : la zone Musique attend ses morceaux. */
         var MACHINE = [
+          { t: "André JM Ninja — l'application du serveur", type: "application", fmt: "APK · Application Android", ko: 288, file: "andrejm-ninja.apk", dl: "andrejm-ninja.apk", img: "asset-aad2773b15.png", d: "L'application Android du serveur, avec le logo AndréJM et Nino Archangel comme icône : le catalogue, le streaming et les téléchargements, en plein écran sur ton téléphone." },
           { t: "Le Voleur de Lune — la scène du voyage", type: "film", fmt: "MP4 · Vidéo · 8 s · avec le son", ko: 6840, file: "asset-341829dca1.mp4", dl: "le-voleur-de-lune-scene-du-voyage.mp4", img: "asset-824e739332.webp", d: "André à la barre, Nino à ses côtés : le navire vole au-dessus des nuages, droit vers la Lune. La première scène du film, avec les deux acteurs réunis." },
           { t: "Le Voleur de Lune — l'affiche animée", type: "film", fmt: "MP4 · Vidéo · 5 s", ko: 1824, file: "asset-52752177e9.mp4", dl: "le-voleur-de-lune-affiche-animee.mp4", img: "asset-824e739332.webp", d: "L'affiche du film qui prend vie : le navire avance vers la Lune, André et Nino à bord." },
           { t: "Épisode 3 — L'Île en Forme de Crâne", type: "film", fmt: "Streaming · lecteur du site", ko: 0, yt: "de8Ujwowv8s", img: "asset-acb307c92a.jpg", d: "Le mégalodon de diamant garde un coffre magique et sa lampe à frotter. Fichier trop lourd pour le téléchargement direct : il se regarde dans le lecteur du serveur." },
@@ -2758,7 +2765,7 @@
           { t: "Affiche — L'Île des Fleurs Géantes", type: "affiche", fmt: "JPG · Image", ko: 154, file: "asset-4d2dd22323.jpg", dl: "affiche-ile-des-fleurs-geantes.jpg", img: "asset-4d2dd22323.jpg", d: "L'affiche officielle du film en préparation." },
           { t: "Affiche — La Tour aux Cheveux d'Or", type: "affiche", fmt: "JPG · Image", ko: 212, file: "asset-fa9aa199eb.jpg", dl: "affiche-la-tour-aux-cheveux-dor.jpg", img: "asset-fa9aa199eb.jpg", d: "L'affiche officielle du film en préparation." }
         ];
-        var TYPE_LABEL = { film: "🎬 FILM", musique: "🎵 MUSIQUE", affiche: "🖼️ AFFICHE" };
+        var TYPE_LABEL = { film: "🎬 FILM", musique: "🎵 MUSIQUE", affiche: "🖼️ AFFICHE", application: "📱 APPLICATION ANDROID" };
         var rowsEl = document.getElementById('machineRows');
         var statusEl = document.getElementById('machineStatus');
         var searchEl = document.getElementById('machineSearch');
