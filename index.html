@@ -1,0 +1,2061 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Le Serveur de André JM Ninja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0a0a0a;
+        --bg-deep: #000000;
+        --card: #141414;
+        --ink: #ffffff;
+        --muted: #b3b3b3;
+        --gold: #d9a441;
+        --gold-bright: #f2c66d;
+        --gold-soft: rgba(229, 9, 20, .13);
+        --red: #e50914;
+        --line: rgba(255, 255, 255, .16);
+        --hero-ink: #f6ecd7;
+        --shadow: 0 18px 44px rgba(0, 0, 0, .6);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.55;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: #f5f5f5; }
+      .display { font-family: "Cinzel", Georgia, "Times New Roman", serif; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: #05060a;
+        color: var(--hero-ink);
+        text-align: center;
+        padding: 2.6rem 1.25rem 3.2rem;
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero::before {
+        content: "";
+        position: absolute; inset: 0;
+        background: url("asset-acb307c92a.jpg") center 32% / cover no-repeat;
+        opacity: .5;
+      }
+      .hero::after {
+        content: "";
+        position: absolute; inset: 0;
+        background: radial-gradient(ellipse 90% 65% at 50% 0%, transparent 30%, rgba(5,6,10,.88) 100%),
+                    linear-gradient(to bottom, rgba(5,6,10,.35), rgba(5,6,10,.92));
+      }
+      .hero-inner { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; }
+      .hero .logo {
+        width: min(215px, 50vw);
+        margin: 0 auto;
+        filter: drop-shadow(0 14px 34px rgba(0,0,0,.75));
+      }
+      .hero h1 {
+        font-family: "Cinzel Decorative", "Cinzel", Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(1.7rem, 6vw, 3.1rem);
+        line-height: 1.15;
+        margin: 1.4rem 0 .4rem;
+        letter-spacing: .02em;
+        color: #f7ecd2;
+        text-shadow: 0 3px 18px rgba(0,0,0,.8);
+      }
+      .hero h1 .gold { color: var(--gold-bright); }
+      .hero .archangel {
+        font-family: "Cinzel", Georgia, "Times New Roman", serif;
+        font-weight: 900;
+        font-size: clamp(1.35rem, 5vw, 2.15rem);
+        line-height: 1.25;
+        letter-spacing: .04em;
+        color: var(--gold-bright);
+        margin: .55rem auto .7rem;
+        max-width: 42rem;
+        text-shadow: 0 2px 14px rgba(0,0,0,.85);
+      }
+      .hero .archangel strong { font-weight: 900; }
+      .hero .tagline {
+        font-size: clamp(1rem, 3.4vw, 1.2rem);
+        color: #ddd3ba;
+        margin: 0 auto 1.6rem;
+        max-width: 34rem;
+      }
+      .hero-stats {
+        display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center;
+        margin-bottom: 1.8rem;
+      }
+      .hero-stats span {
+        border: 1px solid rgba(242, 198, 109, .45);
+        background: rgba(10, 10, 14, .55);
+        color: #ff5c5c;
+        border-radius: 999px;
+        padding: .42rem .95rem;
+        font-size: .92rem;
+        font-weight: 600;
+        letter-spacing: .02em;
+      }
+      .hero-nav { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+      .hero-nav a {
+        min-height: 44px;
+        display: inline-flex; align-items: center;
+        padding: .55rem 1.2rem;
+        border-radius: 999px;
+        background: rgba(242, 198, 109, .12);
+        border: 1px solid rgba(242, 198, 109, .5);
+        color: #f7ecd2;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: .98rem;
+      }
+      .hero-nav a:hover, .hero-nav a:focus-visible { background: rgba(242, 198, 109, .28); }
+
+      /* ---------- Film à la une ---------- */
+      .featured { margin: 1.7rem auto 0; max-width: 48rem; }
+      .featured-badge {
+        display: inline-block;
+        background: #c11119; color: #fff;
+        font-weight: 800; font-size: .85rem; letter-spacing: .05em;
+        padding: .4rem .9rem; border-radius: 999px;
+        box-shadow: 0 8px 22px rgba(0,0,0,.5);
+      }
+      .featured-title {
+        font-family: "Cinzel Decorative", "Cinzel", Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(2.7rem, 10vw, 5.2rem);
+        line-height: 1.05;
+        margin: .7rem 0 .5rem;
+        color: #fff8e7;
+        text-shadow: 0 6px 34px rgba(0,0,0,.9);
+      }
+      .featured-hook {
+        font-size: clamp(1.08rem, 3.8vw, 1.4rem);
+        line-height: 1.45;
+        color: #f3e9d2;
+        margin: 0 auto 1.3rem;
+        max-width: 40rem;
+        text-shadow: 0 2px 12px rgba(0,0,0,.85);
+      }
+      .featured-hook strong { color: #ff5c5c; }
+      .featured-actions { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
+      .btn-xl { font-size: 1.18rem; padding: .85rem 2.1rem; border-radius: 12px; min-height: 58px; box-shadow: 0 14px 34px rgba(0,0,0,.55); }
+      .btn-glass { background: rgba(255,255,255,.16); color: #fff; border-color: rgba(255,255,255,.4); }
+      .btn-glass:hover, .btn-glass:focus-visible { background: rgba(255,255,255,.3); }
+      .countdown-line { margin: 1.15rem auto 0; color: #e8dcbb; font-size: 1.02rem; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+      .countdown-line strong { color: #ff5c5c; font-variant-numeric: tabular-nums; }
+
+      /* ---------- Rangées de recommandations ---------- */
+      .rail { margin-top: 2.4rem; }
+      .rail:first-of-type { margin-top: 0; }
+      .rail-head { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; margin-bottom: .9rem; }
+      .rail-head h3 { font-family: "Cinzel", Georgia, serif; font-weight: 900; font-size: clamp(1.2rem, 4vw, 1.6rem); margin: 0; }
+      .rail-head h3 .gold { color: #ffffff; }
+      .rail-head p { margin: 0; color: var(--muted); font-size: .95rem; }
+      .rail-track {
+        display: grid; grid-auto-flow: column; grid-auto-columns: minmax(228px, 272px);
+        gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity;
+        padding: .2rem .1rem .8rem; scrollbar-width: thin;
+      }
+      .mini-card {
+        scroll-snap-align: start;
+        background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+        overflow: hidden; box-shadow: var(--shadow);
+        display: flex; flex-direction: column;
+      }
+      .mini-poster { position: relative; aspect-ratio: 16 / 9; background: #0a0d16; overflow: hidden; }
+      .mini-poster img { width: 100%; height: 100%; object-fit: cover; }
+      .mini-poster .art-poster { position: absolute; inset: 0; }
+      .mini-poster .art-poster svg { width: 56px; height: 56px; }
+      .mini-poster .art-poster .art-title { font-size: .82rem; bottom: .45rem; }
+      .badge.hot { background: #c11119; color: #fff; border-color: rgba(255,255,255,.35); }
+      .mini-body { padding: .85rem .95rem 1rem; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
+      .mini-body h3 { font-family: "Cinzel", Georgia, serif; font-size: 1rem; margin: 0; line-height: 1.3; }
+      .mini-body p { margin: 0; color: var(--muted); font-size: .9rem; flex: 1; }
+      .mini-body .btn { align-self: flex-start; min-height: 40px; padding: .45rem .95rem; font-size: .9rem; }
+      @media (max-width: 719px) {
+        .rail-track { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: 1fr 1fr; overflow-x: visible; scroll-snap-type: none; }
+        .mini-body { padding: .7rem .75rem .85rem; }
+        .mini-body p { font-size: .84rem; }
+        .mini-body .btn { padding: .4rem .7rem; font-size: .84rem; }
+      }
+
+      /* ---------- Rendez-vous quotidien ---------- */
+      .rdv {
+        background: linear-gradient(165deg, #0b0e18 0%, #05060a 55%, #131003 100%);
+        border: 1px solid rgba(229, 9, 20, .35);
+        border-radius: 20px;
+        color: #f1e9d8;
+        padding: 1.7rem 1.3rem 1.9rem;
+        text-align: center;
+        box-shadow: var(--shadow);
+      }
+      .rdv h2 { font-family: "Cinzel", Georgia, serif; font-weight: 900; font-size: clamp(1.4rem, 4.5vw, 2rem); margin: 0 0 .5rem; color: #f7ecd2; }
+      .rdv h2 .gold { color: #ff5c5c; }
+      .rdv p { margin: 0 auto; color: #cfc7ae; max-width: 42rem; font-size: 1.02rem; }
+      .rdv .rdv-count { font-size: clamp(1.5rem, 6vw, 2.4rem); font-family: "Cinzel", Georgia, serif; font-weight: 900; color: #fff6dd; margin: .7rem 0 .2rem; font-variant-numeric: tabular-nums; }
+      .rdv .rdv-suite { color: #ff5c5c; font-weight: 700; }
+
+      /* ---------- Algorithme de recommandation ---------- */
+      .chips { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0 0 .8rem; }
+      .chip {
+        min-height: 44px;
+        padding: .5rem 1.05rem;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        font: inherit; font-weight: 700; font-size: .95rem;
+        cursor: pointer;
+      }
+      .chip:hover, .chip:focus-visible { background: var(--gold-soft); }
+      .chip[aria-pressed="true"] { background: #ffffff; color: #000000; border-color: transparent; }
+      .reco-status { margin: 0 0 1.1rem; color: var(--muted); font-size: .95rem; max-width: 46rem; }
+      .reco-tag { display: inline-block; align-self: flex-start; font-size: .8rem; font-weight: 800; letter-spacing: .03em; color: #c11119; }
+      @media (prefers-color-scheme: dark) { .reco-tag { color: #ff6b6b; } }
+      .rail[hidden] { display: none; }
+
+      /* ---------- Sections ---------- */
+      main { max-width: 1180px; margin: 0 auto; padding: 0 1.1rem 3rem; }
+      section { margin-top: 3.2rem; }
+      .section-head { max-width: 46rem; margin-bottom: 1.4rem; }
+      .section-head h2 {
+        font-family: "Cinzel", Georgia, serif;
+        font-weight: 900;
+        font-size: clamp(1.45rem, 4.5vw, 2.1rem);
+        margin: 0 0 .35rem;
+        letter-spacing: .01em;
+      }
+      .section-head h2 .gold { color: #ffffff; }
+      .section-head p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+
+      /* ---------- Film grid ---------- */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
+        gap: 1.3rem;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        display: flex; flex-direction: column;
+      }
+      .card .poster { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0a0d16; }
+      .card .poster img { width: 100%; height: 100%; object-fit: cover; }
+      .badge {
+        position: absolute; top: .6rem; left: .6rem;
+        background: rgba(5, 6, 10, .82);
+        color: #ff5c5c;
+        border: 1px solid rgba(242, 198, 109, .5);
+        font-size: .78rem; font-weight: 700;
+        padding: .28rem .65rem;
+        border-radius: 999px;
+        letter-spacing: .03em;
+      }
+      .badge.soon { color: #ffd9a0; border-color: rgba(255, 217, 160, .55); }
+      .duration {
+        position: absolute; bottom: .6rem; right: .6rem;
+        background: rgba(5, 6, 10, .82);
+        color: #fff;
+        font-size: .8rem; font-weight: 600;
+        padding: .24rem .6rem;
+        border-radius: 8px;
+      }
+      .card-body { padding: 1rem 1.1rem 1.15rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+      .card-body h3 {
+        font-family: "Cinzel", Georgia, serif;
+        font-size: 1.13rem; font-weight: 700;
+        margin: 0; line-height: 1.3;
+      }
+      .card-body p { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
+      .card-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .45rem; }
+      .btn {
+        min-height: 44px;
+        display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+        padding: .55rem 1.05rem;
+        border-radius: 10px;
+        font: inherit; font-weight: 700; font-size: .95rem;
+        cursor: pointer; text-decoration: none;
+        border: 1px solid transparent;
+      }
+      .btn-play { background: var(--red); color: #ffffff; }
+      .btn-play:hover, .btn-play:focus-visible { background: #f6121d; }
+      .btn-ghost { background: rgba(255,255,255,.08); color: #ffffff; border-color: rgba(255,255,255,.35); }
+      .btn-ghost:hover, .btn-ghost:focus-visible { background: rgba(255,255,255,.18); }
+      .like-btn[aria-pressed="true"] { background: var(--red); border-color: transparent; color: #ffffff; }
+      .btn[disabled] { opacity: .55; cursor: default; }
+
+      /* ---------- Featured scene / downloads ---------- */
+      .feature {
+        display: grid; gap: 1.4rem;
+        grid-template-columns: 1fr;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      @media (min-width: 820px) { .feature { grid-template-columns: 1.5fr 1fr; } }
+      .feature .screen { background: #000; }
+      .feature video { width: 100%; height: 100%; max-height: 480px; display: block; background: #000; }
+      .feature-body { padding: 1.4rem 1.4rem 1.5rem; display: flex; flex-direction: column; gap: .6rem; }
+      .feature-body h3 { font-family: "Cinzel", Georgia, serif; font-size: 1.35rem; margin: 0; line-height: 1.3; }
+      .feature-body p { margin: 0; color: var(--muted); }
+      .file-meta { font-size: .88rem; color: var(--muted); }
+      .dl-list { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); margin-top: 1.3rem; }
+      .dl-card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+        overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+      }
+      .dl-card video { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #000; display: block; }
+      .dl-card .poster-sm { aspect-ratio: 16/9; overflow: hidden; }
+      .dl-card .poster-sm img { width: 100%; height: 100%; object-fit: cover; }
+      .dl-body { padding: 1rem 1.1rem 1.15rem; display: flex; flex-direction: column; gap: .45rem; flex: 1; }
+      .dl-body h3 { font-size: 1.02rem; margin: 0; font-family: "Cinzel", Georgia, serif; }
+      .dl-body p { margin: 0; color: var(--muted); font-size: .92rem; flex: 1; }
+      .dl-body .btn { align-self: flex-start; margin-top: .35rem; }
+
+      /* ---------- Films à venir : affiches dessinées ---------- */
+      .art-poster {
+        position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .art-poster svg { width: 92px; height: 92px; opacity: .92; filter: drop-shadow(0 8px 20px rgba(0,0,0,.45)); }
+      .art-poster .art-title {
+        position: absolute; left: 0; right: 0; bottom: .7rem;
+        text-align: center; padding: 0 .8rem;
+        font-family: "Cinzel Decorative", "Cinzel", Georgia, serif;
+        font-weight: 700; font-size: 1.02rem; letter-spacing: .05em;
+        color: #fff8e7; text-shadow: 0 2px 12px rgba(0,0,0,.8);
+      }
+      .art-cristal { background: radial-gradient(ellipse 90% 90% at 30% 15%, #fdfdff 0%, #bcd9ff 34%, #6f9fe8 68%, #2c4f9e 100%); }
+      .art-volcan { background: radial-gradient(ellipse 90% 90% at 50% 110%, #ffb03a 0%, #e2541e 42%, #7a1d10 75%, #2b0a06 100%); }
+      .art-etoiles { background: radial-gradient(ellipse 90% 90% at 70% 0%, #3d348b 0%, #191938 55%, #070716 100%); }
+      .art-sables { background: radial-gradient(ellipse 90% 90% at 50% 0%, #ffe9a8 0%, #eec25e 45%, #b97e22 80%, #7c4d0e 100%); }
+      .art-oeuf { background: radial-gradient(ellipse 90% 90% at 50% 20%, #fff3c4 0%, #f5c542 48%, #c07f16 82%, #6e4305 100%); }
+      .art-cascade { background: radial-gradient(ellipse 90% 90% at 50% 0%, #d8f2ff 0%, #6fc3e8 42%, #2b6cb8 78%, #123a6e 100%); }
+      .art-neige { background: radial-gradient(ellipse 90% 90% at 50% 12%, #ffffff 0%, #dceeff 42%, #9db9dd 78%, #5a7396 100%); }
+      .art-vents { background: radial-gradient(ellipse 90% 90% at 30% 20%, #dcf7e9 0%, #7fd4ae 42%, #2e8f6e 78%, #14503a 100%); }
+      .art-echos { background: radial-gradient(ellipse 90% 90% at 50% 100%, #ffb37a 0%, #e2713a 45%, #9c3d1e 78%, #571f0d 100%); }
+      .art-papillons { background: radial-gradient(ellipse 90% 90% at 70% 10%, #ffe3f4 0%, #f29ad2 40%, #9b4dca 78%, #4b2066 100%); }
+      .art-arbre { background: radial-gradient(ellipse 90% 90% at 50% 0%, #eaffd0 0%, #9ede7a 38%, #3f9142 75%, #17451c 100%); }
+
+      /* ---------- Sous-titre de lot (Films à venir) ---------- */
+      .lot-head { margin: 2.6rem 0 1.3rem; }
+      .lot-head h3 { font-family: "Cinzel", Georgia, serif; font-weight: 900; font-size: clamp(1.25rem, 4vw, 1.7rem); margin: 0 0 .3rem; }
+      .lot-head h3 .gold { color: #ffffff; }
+      .lot-head p { margin: 0; color: var(--muted); max-width: 46rem; }
+
+      /* ---------- Démo overlay ---------- */
+      .demo-overlay {
+        position: fixed; inset: 0; z-index: 60;
+        background: rgba(3, 4, 8, .94);
+        display: none; align-items: flex-start; justify-content: center;
+        padding: 1rem; overflow-y: auto;
+      }
+      .demo-overlay.open { display: flex; }
+      .demo-box { width: min(880px, 100%); margin: auto 0; }
+      .demo-poster { border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+      .demo-poster img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+      .demo-poster .art-poster { aspect-ratio: 16/9; }
+      .demo-poster .art-poster svg { width: 130px; height: 130px; }
+      .demo-poster .art-poster .art-title { font-size: 1.5rem; bottom: 1.2rem; }
+      .demo-body { color: #e9e2cf; padding: 1.1rem .2rem 0; }
+      .demo-body .demo-pitch { font-size: 1.05rem; margin: 0 0 1rem; }
+      .demo-scenes { display: grid; gap: .8rem; grid-template-columns: 1fr; margin: 0 0 1rem; }
+      @media (min-width: 720px) { .demo-scenes { grid-template-columns: repeat(3, 1fr); } }
+      .demo-scene { border: 1px solid rgba(229,9,20,.35); background: rgba(229,9,20,.07); border-radius: 12px; padding: .85rem .95rem; }
+      .demo-scene h4 { margin: 0 0 .3rem; font-family: "Cinzel", Georgia, serif; color: #ff5c5c; font-size: .95rem; }
+      .demo-scene p { margin: 0; font-size: .92rem; color: #cfc7ae; }
+      .demo-note { font-size: .9rem; color: #a99f83; margin: 0; }
+
+      /* ---------- Studio H24 : compteur + simulateur ---------- */
+      .studio {
+        background: linear-gradient(165deg, #0b0e18 0%, #05060a 55%, #131003 100%);
+        border: 1px solid rgba(229, 9, 20, .35);
+        border-radius: 20px;
+        color: #f1e9d8;
+        padding: 1.6rem 1.3rem 1.8rem;
+        box-shadow: var(--shadow);
+      }
+      .studio h3 { font-family: "Cinzel", Georgia, serif; font-size: 1.3rem; margin: 0 0 .3rem; color: #f7ecd2; }
+      .studio .studio-sub { color: #b9b09a; margin: 0 0 1.2rem; font-size: .98rem; }
+      .counter-wrap { text-align: center; padding: 1.2rem .6rem 1.3rem; border: 1px solid rgba(229,9,20,.3); border-radius: 16px; background: rgba(229,9,20,.05); }
+      .counter-label { font-family: "Cinzel", Georgia, serif; letter-spacing: .14em; font-size: .85rem; color: #ff5c5c; margin: 0 0 .4rem; }
+      .counter-cycle { font-family: "Cinzel", Georgia, serif; font-weight: 700; letter-spacing: .08em; font-size: 1rem; color: #ff5c5c; margin: 0 0 .25rem; text-transform: uppercase; }
+      .counter-number {
+        font-family: "Cinzel", Georgia, serif; font-weight: 900;
+        font-size: clamp(1.9rem, 8.5vw, 4.2rem); line-height: 1.1;
+        color: #fff6dd; text-shadow: 0 4px 26px rgba(229,9,20,.35);
+        font-variant-numeric: tabular-nums; word-break: break-all;
+      }
+      .counter-goal { margin: .55rem 0 0; color: #d8cfb4; font-size: 1rem; }
+      .counter-goal strong { color: #ff5c5c; }
+      .counter-live { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: .9rem; }
+      .counter-live span { border: 1px solid rgba(229,9,20,.4); border-radius: 999px; padding: .32rem .8rem; font-size: .86rem; color: #ecdfc0; background: rgba(0,0,0,.35); }
+      .counter-live .dot { display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: #7ee787; margin-right: .4em; animation: pulse-dot 1.6s ease-in-out infinite; }
+      @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+      @media (prefers-reduced-motion: reduce) { .counter-live .dot { animation: none; } }
+      .counter-bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.12); margin: 1rem auto 0; max-width: 560px; overflow: hidden; }
+      .counter-bar i { display: block; height: 100%; background: linear-gradient(90deg, #e50914, #ff5c5c); border-radius: 999px; transition: width .8s ease; }
+      .counter-note { font-size: .88rem; color: #a99f83; margin: .8rem auto 0; max-width: 44rem; }
+      .sim { margin-top: 1.6rem; border-top: 1px solid rgba(229,9,20,.25); padding-top: 1.4rem; }
+      .sim-flag {
+        display: inline-block; background: #e50914; color: #ffffff;
+        font-weight: 800; font-size: .82rem; letter-spacing: .06em;
+        padding: .35rem .8rem; border-radius: 999px; margin-bottom: .7rem;
+      }
+      .sim-grid { display: grid; gap: 1.1rem; grid-template-columns: 1fr; margin-top: .6rem; }
+      @media (min-width: 820px) { .sim-grid { grid-template-columns: 1.4fr 1fr; align-items: stretch; } }
+      .sim-field { margin-bottom: 1.05rem; }
+      .sim-field:last-child { margin-bottom: 0; }
+      .sim-field label { display: flex; justify-content: space-between; gap: 1rem; font-weight: 700; font-size: .95rem; color: #ecdfc0; margin-bottom: .35rem; }
+      .sim-field label output { color: #ff5c5c; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .sim-field input[type="range"] { width: 100%; accent-color: #e50914; min-height: 2rem; }
+      .sim-total {
+        border: 1px solid rgba(229,9,20,.4); border-radius: 16px; background: rgba(229,9,20,.06);
+        display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        padding: 1.2rem 1rem; gap: .3rem;
+      }
+      .sim-total .sim-total-label { font-family: "Cinzel", Georgia, serif; letter-spacing: .1em; font-size: .85rem; color: #ff5c5c; margin: 0; }
+      .sim-total .sim-total-value { font-family: "Cinzel", Georgia, serif; font-weight: 900; font-size: clamp(1.7rem, 6vw, 2.6rem); color: #fff6dd; margin: 0; font-variant-numeric: tabular-nums; }
+      .sim-total .sim-total-detail { color: #b9b09a; font-size: .9rem; margin: 0; }
+
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 3.5rem;
+        padding: 1.8rem 1.1rem 2.4rem;
+        text-align: center;
+        color: var(--muted);
+        background: var(--bg-deep);
+      }
+      footer .f-logo { width: 92px; margin: 0 auto .7rem; }
+      footer p { margin: .25rem 0; }
+      footer .f-title { font-family: "Cinzel", Georgia, serif; font-weight: 700; color: var(--ink); font-size: 1.05rem; }
+
+      /* ---------- Player overlay ---------- */
+      .player-overlay {
+        position: fixed; inset: 0; z-index: 50;
+        background: rgba(3, 4, 8, .93);
+        display: none;
+        align-items: center; justify-content: center;
+        padding: 1rem;
+      }
+      .player-overlay.open { display: flex; }
+      .player-box { width: min(960px, 100%); }
+      .player-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        margin-bottom: .7rem;
+      }
+      .player-head h3 { color: #f6ecd7; font-family: "Cinzel", Georgia, serif; margin: 0; font-size: 1.1rem; }
+      .player-close {
+        min-width: 44px; min-height: 44px;
+        border-radius: 50%;
+        border: 1px solid rgba(242, 198, 109, .5);
+        background: rgba(242, 198, 109, .12);
+        color: #f6ecd7; font-size: 1.25rem; line-height: 1;
+        cursor: pointer;
+      }
+      .player-frame { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; }
+      .player-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    </style>
+  </head>
+  <body>
+
+    <header class="hero">
+      <div class="hero-inner">
+        <img class="logo" src="asset-ca3ea59f99.webp" alt="Logo du site : André JM et Nino en ninjas masqués, avec de grandes ailes d'ange blanches, dans un cadre doré orné d'une couronne" />
+        <h1>Le Serveur de <span class="gold">André JM</span> Ninja</h1>
+        <p class="archangel"><strong>AndréJM et Nino Archangel</strong></p>
+        <p class="tagline">La plateforme d'André JM : ses films d'aventure en famille, avec Nino, Léa et Léo — à regarder en streaming dans le lecteur du site, et à télécharger pour les garder. Entièrement en français.</p>
+        <p class="featured-badge" style="margin:0 auto 1.2rem">STREAMING &amp; TÉLÉCHARGEMENT</p>
+        <div class="featured">
+          <span class="featured-badge">N° 1 DES TENDANCES · LE FILM À LA UNE</span>
+          <h2 class="featured-title">L'Île en Forme de Crâne</h2>
+          <p class="featured-hook">Sous l'océan, le mégalodon de diamant garde un coffre magique et sa lampe à frotter. Appuie sur Lecture : l'épisode se regarde ici, dans le lecteur du serveur. Et bientôt, la suite : qui est <strong>l'homme en capuche</strong> qui a glissé une lettre à la croix rouge sous la porte ? La réponse va vous surprendre…</p>
+          <div class="featured-actions">
+            <button class="btn btn-play btn-xl" type="button" data-youtube="de8Ujwowv8s" data-title="Épisode 3 — L'Île en Forme de Crâne">▶ Lecture</button>
+            <button class="btn btn-glass" type="button" data-demo="trolls">Démo du prochain épisode</button>
+          </div>
+          <p class="countdown-line">Le prochain film arrive dans <strong class="countdown-value">…</strong> — de nouveaux films <strong>TOUS LES JOURS</strong>, sans jamais s'arrêter.</p>
+        </div>
+        <div class="hero-stats">
+          <span>3 épisodes en ligne</span>
+          <span>Épisode 4 en production</span>
+          <span>3 films en préparation</span>
+          <span>25 films à venir</span>
+          <span>100 % en français</span>
+          <span>De nouveaux films TOUS LES JOURS</span>
+        </div>
+        <nav class="hero-nav" aria-label="Sommaire du site">
+          <a href="#pour-vous">Pour vous</a>
+          <a href="#tendances">Tendances</a>
+          <a href="#serie">La série</a>
+          <a href="#films">Les films</a>
+          <a href="#a-venir">Films à venir</a>
+          <a href="#studio">Studio H24</a>
+          <a href="#telechargements">Téléchargements</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= POUR VOUS : ALGORITHME ================= -->
+      <section id="pour-vous" class="reco-zone">
+        <div class="section-head">
+          <h2>Pour <span class="gold">vous</span> — choisi par l'algorithme du serveur</h2>
+          <p>L'algorithme de recommandation du serveur tourne ici, dans ta page : il observe les films et les démos que tu ouvres pendant ta visite, repère tes univers préférés et re classe cette rangée en direct. Rien n'est envoyé nulle part, et tout est oublié quand tu fermes la page.</p>
+        </div>
+        <p style="font-weight:700;margin:0 0 .6rem">J'aime…</p>
+        <div class="chips" id="tasteChips" role="group" aria-label="Choisis tes univers préférés">
+          <button class="chip" type="button" data-tag="mer" aria-pressed="false">La mer</button>
+          <button class="chip" type="button" data-tag="geants" aria-pressed="false">Les géants</button>
+          <button class="chip" type="button" data-tag="glace" aria-pressed="false">La glace</button>
+          <button class="chip" type="button" data-tag="feu" aria-pressed="false">Le feu</button>
+          <button class="chip" type="button" data-tag="pirates" aria-pressed="false">Les pirates</button>
+          <button class="chip" type="button" data-tag="magie" aria-pressed="false">La magie</button>
+          <button class="chip" type="button" data-tag="creatures" aria-pressed="false">Les créatures</button>
+          <button class="chip" type="button" data-tag="ciel" aria-pressed="false">Le ciel</button>
+          <button class="chip" type="button" data-tag="tresor" aria-pressed="false">Les trésors</button>
+        </div>
+        <p class="reco-status" id="recoStatus" aria-live="polite">Touche un film, une démo, un ❤ J'aime ou une pastille de goût : l'algorithme de la plateforme apprend tes goûts pendant ta visite et re classe la rangée pour toi, en direct.</p>
+        <div class="rail">
+          <div class="rail-track" id="pourVousTrack"></div>
+        </div>
+        <div class="rail" id="parceQueRail" hidden>
+          <div class="rail-head">
+            <h3 id="parceQueTitle">Parce que vous avez regardé…</h3>
+            <p>Même univers, même frisson : la suite logique de ton dernier film.</p>
+          </div>
+          <div class="rail-track" id="parceQueTrack"></div>
+        </div>
+      </section>
+
+      <!-- ================= TENDANCES ================= -->
+      <section id="tendances">
+        <div class="section-head">
+          <h2>Le serveur a <span class="gold">sélectionné pour toi</span></h2>
+          <p>Les rangées qui donnent envie de tout regarder — et de revenir demain. Chaque film cache un secret, une lettre, une croix rouge…</p>
+        </div>
+
+        <div class="rail">
+          <div class="rail-head">
+            <h3>Tendances actuelles <span class="gold">sur le serveur</span></h3>
+            <p>Ce que tout le monde regarde en ce moment.</p>
+          </div>
+          <div class="rail-track">
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-acb307c92a.jpg" alt="Affiche de l'épisode 3 : la famille sous l'océan face au mégalodon de diamant" loading="lazy" />
+                <span class="badge hot">N° 1</span>
+              </div>
+              <div class="mini-body">
+                <h3>L'Île en Forme de Crâne</h3>
+                <p>Le mégalodon de diamant garde un coffre magique… et une lampe qui exauce un vœu. Le plus regardé du serveur.</p>
+                <button class="btn btn-play" type="button" data-youtube="de8Ujwowv8s" data-title="Épisode 3 — L'Île en Forme de Crâne">▶ Regarder</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-15c7cd7a94.jpg" alt="Affiche de l'épisode 1 : André et Léa devant un temple perdu dans la jungle" loading="lazy" />
+                <span class="badge hot">N° 2</span>
+              </div>
+              <div class="mini-body">
+                <h3>Le Diamant de l'Île des Géants</h3>
+                <p>Tout commence par une carte mystérieuse et un temple perdu. Le premier épisode, celui par qui tout arrive.</p>
+                <button class="btn btn-play" type="button" data-youtube="3h3AVaTPdJ4" data-title="Épisode 1 — Le Diamant de l'Île des Géants">▶ Regarder</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-29ca3d8dc5.jpg" alt="Affiche de l'épisode 2 : la famille face à une île en forme de crâne" loading="lazy" />
+                <span class="badge hot">N° 3</span>
+              </div>
+              <div class="mini-body">
+                <h3>L'Île-Crâne</h3>
+                <p>Pirates, mer déchaînée et trésor sous les flots : l'épisode qui a mis le feu aux poudres.</p>
+                <button class="btn btn-play" type="button" data-youtube="zqD8yTkghRc" data-title="Épisode 2 — L'Île-Crâne">▶ Regarder</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-63d7b03821.jpg" alt="Affiche de l'épisode 4 : André face au troll géant sur l'île des Trolls" loading="lazy" />
+                <span class="badge soon">BIENTÔT</span>
+              </div>
+              <div class="mini-body">
+                <h3>L'Île des Trolls</h3>
+                <p>Qui est l'homme en capuche ? La réponse approche… et elle va te surprendre. À suivre la semaine prochaine.</p>
+                <button class="btn btn-play" type="button" data-demo="trolls">▶ Démo</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-824e739332.webp" alt="Affiche du Voleur de Lune : le navire volant d'André et Nino face à la Lune" loading="lazy" />
+                <span class="badge soon">À SUIVRE</span>
+              </div>
+              <div class="mini-body">
+                <h3>Le Voleur de Lune</h3>
+                <p>Ils ont volé la Lune… et l'ont mise dans un caddie. La première scène est déjà là, le film grandit chaque jour.</p>
+                <a class="btn btn-play" href="#telechargements">▶ Voir la scène</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="rail">
+          <div class="rail-head">
+            <h3>Parce que vous aimez <span class="gold">l'aventure</span></h3>
+            <p>Des mondes immenses, des créatures légendaires, des trésors impossibles.</p>
+          </div>
+          <div class="rail-track">
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-83dbf4fee2.webp" alt="Affiche du Monde des Géants : André et Nino face à un géant bienveillant" loading="lazy" />
+                <span class="badge soon">BIENTÔT</span>
+              </div>
+              <div class="mini-body">
+                <h3>Le Monde des Géants</h3>
+                <p>Le plus grand des géants garde un secret sur les îles interdites. Tu ne devineras jamais lequel.</p>
+                <button class="btn btn-play" type="button" data-demo="geants">▶ Démo</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-f2b5b6590e.webp" alt="Affiche du Palais du Diamant : le palais de diamants gardé par un ours géant" loading="lazy" />
+                <span class="badge soon">BIENTÔT</span>
+              </div>
+              <div class="mini-body">
+                <h3>Le Palais du Diamant</h3>
+                <p>Un ours géant garde la porte. Pour entrer, pas d'épée : il faut un cœur pur. Oseras-tu essayer ?</p>
+                <button class="btn btn-play" type="button" data-demo="diamant">▶ Démo</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-dbb6fa9b22.webp" alt="Affiche des Chevaux de Cristal : André et Nino chevauchent des chevaux de cristal" loading="lazy" />
+                <span class="badge soon">BIENTÔT</span>
+              </div>
+              <div class="mini-body">
+                <h3>Les Chevaux de Cristal</h3>
+                <p>Ils galopent sur l'eau. La tempête arrive. Une seule traversée possible — la plus belle du serveur.</p>
+                <button class="btn btn-play" type="button" data-demo="chevaux">▶ Démo</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-29ca3d8dc5.jpg" alt="Affiche de L'Île des Pirates : la famille face à l'île en forme de crâne" loading="lazy" />
+                <span class="badge soon">BIENTÔT</span>
+              </div>
+              <div class="mini-body">
+                <h3>L'Île des Pirates</h3>
+                <p>Trois navires pirates encerclent André. Ils réclament la carte… ou la bataille.</p>
+                <button class="btn btn-play" type="button" data-demo="pirates">▶ Démo</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-43df796a9f.webp" alt="Affiche de Jack le Magicien : le magicien et ses cartes volantes" loading="lazy" />
+                <span class="badge soon">BIENTÔT</span>
+              </div>
+              <div class="mini-body">
+                <h3>Jack le Magicien</h3>
+                <p>Il fait disparaître la carte au trésor sous tes yeux. Sa dernière carte reste face cachée…</p>
+                <button class="btn btn-play" type="button" data-demo="jack">▶ Démo</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="rail">
+          <div class="rail-head">
+            <h3>Les nouveautés <span class="gold">qui viennent d'arriver</span></h3>
+            <p>Le lot 2 vient de débarquer sur le serveur : six mondes tout neufs.</p>
+          </div>
+          <div class="rail-track">
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-360f8e6f71.webp" alt="Affiche du Jardin des Quatre Saisons : les quatre saisons côte à côte" loading="lazy" />
+                <span class="badge hot">NOUVEAU</span>
+              </div>
+              <div class="mini-body">
+                <h3>Le Jardin des Quatre Saisons</h3>
+                <p>Un pas dans les fleurs, le suivant dans la neige. Mais l'hiver avance, et il veut tout recouvrir.</p>
+                <button class="btn btn-play" type="button" data-demo="jardin">▶ Démo</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-d0563eb009.webp" alt="Affiche du Chant de la Baleine des Abysses : la baleine géante lumineuse" loading="lazy" />
+                <span class="badge hot">NOUVEAU</span>
+              </div>
+              <div class="mini-body">
+                <h3>Le Chant de la Baleine des Abysses</h3>
+                <p>Son chant fait vibrer la coque du navire. Elle appelle les voyageurs perdus… écoute.</p>
+                <button class="btn btn-play" type="button" data-demo="baleine">▶ Démo</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-b0b2fbe9cc.webp" alt="Affiche du Dragon des Nuages : le dragon gentil fait de nuages et de pluie" loading="lazy" />
+                <span class="badge hot">NOUVEAU</span>
+              </div>
+              <div class="mini-body">
+                <h3>Le Dragon des Nuages</h3>
+                <p>Sans sa perle de pluie, les îles se dessèchent. Le compte à rebours a commencé dans le ciel.</p>
+                <button class="btn btn-play" type="button" data-demo="dragon">▶ Démo</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-8544a0f437.webp" alt="Affiche du Royaume des Méduses Lumineuses : les méduses géantes aux mille couleurs" loading="lazy" />
+                <span class="badge hot">NOUVEAU</span>
+              </div>
+              <div class="mini-body">
+                <h3>Le Royaume des Méduses Lumineuses</h3>
+                <p>Une lumière palpite comme un cœur au fond de la grotte. Personne ne sait ce qui va se réveiller.</p>
+                <button class="btn btn-play" type="button" data-demo="meduses">▶ Démo</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-bc316dd127.webp" alt="Affiche du Lac des Lanternes Volantes : mille lanternes s'envolent au-dessus du lac" loading="lazy" />
+                <span class="badge hot">NOUVEAU</span>
+              </div>
+              <div class="mini-body">
+                <h3>Le Lac des Lanternes Volantes</h3>
+                <p>Mille lanternes s'envolent… et la plus grande emporte la carte au trésor. La poursuite commence.</p>
+                <button class="btn btn-play" type="button" data-demo="lanternes">▶ Démo</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="rail">
+          <div class="rail-head">
+            <h3>Bientôt : <span class="gold">vous allez adorer</span></h3>
+            <p>Ils arrivent, un par un, tous les jours. Reviens les voir grandir.</p>
+          </div>
+          <div class="rail-track">
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-f85737f5b6.webp" alt="Affiche de la Reine de Feux : le pont de pierre au-dessus des rivières de lave dorée" loading="lazy" />
+                <span class="badge soon">BIENTÔT</span>
+              </div>
+              <div class="mini-body">
+                <h3>La Reine de Feux</h3>
+                <p>La sœur de la Reine des Glaces détient l'autre moitié de la carte. Les deux moitiés vont enfin se rejoindre.</p>
+                <button class="btn btn-play" type="button" data-demo="feux">▶ Démo</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-e1f91c1cec.webp" alt="Affiche du Temple du Soleil Levant : les mille marches vers le temple d'or" loading="lazy" />
+                <span class="badge soon">BIENTÔT</span>
+              </div>
+              <div class="mini-body">
+                <h3>Le Temple du Soleil Levant</h3>
+                <p>Mille marches avant l'aube. Si le premier rayon les devance, les portes resteront fermées cent ans.</p>
+                <button class="btn btn-play" type="button" data-demo="temple">▶ Démo</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <div class="art-poster art-volcan">
+                  <svg aria-hidden="true"><use href="#ic-volcano"></use></svg>
+                  <span class="art-title">L'Île du Volcan</span>
+                </div>
+                <span class="badge soon">BIENTÔT</span>
+              </div>
+              <div class="mini-body">
+                <h3>L'Île du Volcan</h3>
+                <p>La croix rouge brille en plein cratère. Quelqu'un y a caché un coffre… il n'y a pas longtemps.</p>
+                <button class="btn btn-play" type="button" data-demo="volcan">▶ Démo</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <div class="art-poster art-etoiles">
+                  <svg aria-hidden="true"><use href="#ic-star"></use></svg>
+                  <span class="art-title">L'Île des Étoiles</span>
+                </div>
+                <span class="badge soon">À SUIVRE</span>
+              </div>
+              <div class="mini-body">
+                <h3>L'Île des Étoiles</h3>
+                <p>Elle n'apparaît que la nuit, quand les constellations s'alignent. Lueur connaît le chemin.</p>
+                <button class="btn btn-play" type="button" data-demo="etoiles">▶ Démo</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <div class="art-poster art-oeuf">
+                  <svg aria-hidden="true"><use href="#ic-egg"></use></svg>
+                  <span class="art-title">La Poule aux Œufs d'Or</span>
+                </div>
+                <span class="badge soon">BIENTÔT</span>
+              </div>
+              <div class="mini-body">
+                <h3>La Poule aux Œufs d'Or</h3>
+                <p>Un chasseur grimpe vers son nid, filet à la main. La famille monte la garde, là-haut dans les nuages.</p>
+                <button class="btn btn-play" type="button" data-demo="poule">▶ Démo</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LA SÉRIE ================= -->
+      <section id="serie">
+        <div class="section-head">
+          <h2>À voir absolument — La Carte au Trésor, <span class="gold">la série</span></h2>
+          <p>Chaque semaine, une lettre anonyme glissée sous la porte relance l'aventure : André part défendre sa famille sur une nouvelle île interdite, carte au trésor à la main.</p>
+        </div>
+        <div class="grid">
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-15c7cd7a94.jpg" alt="Affiche de l'épisode 1 : André et Léa devant un temple perdu dans la jungle" loading="lazy" />
+              <span class="badge">ÉPISODE 1</span>
+              <span class="duration">8 min 32</span>
+            </div>
+            <div class="card-body">
+              <h3>Le Diamant de l'Île des Géants</h3>
+              <p>Une carte mystérieuse mène André, Léa et Léo jusqu'à un temple perdu dans la jungle, sur la piste d'un diamant légendaire.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-youtube="3h3AVaTPdJ4" data-title="Épisode 1 — Le Diamant de l'Île des Géants">▶ Regarder</button>
+                <a class="btn btn-ghost" href="https://youtu.be/3h3AVaTPdJ4" target="_blank" rel="noopener">YouTube ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-29ca3d8dc5.jpg" alt="Affiche de l'épisode 2 : André et Léa, carte à la main, face à une île en forme de crâne" loading="lazy" />
+              <span class="badge">ÉPISODE 2</span>
+              <span class="duration">8 min 02</span>
+            </div>
+            <div class="card-body">
+              <h3>L'Île-Crâne</h3>
+              <p>Cap sur une île en forme de crâne : pirates, mer déchaînée et un trésor caché sous les flots attendent la famille.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-youtube="zqD8yTkghRc" data-title="Épisode 2 — L'Île-Crâne">▶ Regarder</button>
+                <a class="btn btn-ghost" href="https://youtu.be/zqD8yTkghRc" target="_blank" rel="noopener">YouTube ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-acb307c92a.jpg" alt="Affiche de l'épisode 3 : André, Léa et Léo sous l'océan face au mégalodon de diamant, avec Lueur la fée" loading="lazy" />
+              <span class="badge">ÉPISODE 3</span>
+              <span class="duration">12 min 12</span>
+            </div>
+            <div class="card-body">
+              <h3>L'Île en Forme de Crâne</h3>
+              <p>Sous l'océan, la famille affronte le mégalodon de diamant et d'émeraude, avec l'aide de Lueur la fée et de son coffre magique.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-youtube="de8Ujwowv8s" data-title="Épisode 3 — L'Île en Forme de Crâne">▶ Regarder</button>
+                <a class="btn btn-ghost" href="https://youtu.be/de8Ujwowv8s" target="_blank" rel="noopener">YouTube ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-63d7b03821.jpg" alt="Affiche de l'épisode 4 : André face au troll géant sur l'île des Trolls, Léa et Léo en arrière-plan" loading="lazy" />
+              <span class="badge soon">ÉPISODE 4 · BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>L'Île des Trolls</h3>
+              <p>Un troll solitaire barre la route du trésor… et un homme en capuche rôde autour de la famille. Qui se cache sous la capuche ? Le suspense reste entier jusqu'au bout.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>En production</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= LES FILMS ================= -->
+      <section id="films">
+        <div class="section-head">
+          <h2>Les <span class="gold">films</span></h2>
+          <p>Les grandes aventures d'André JM, en plus des épisodes de la série : des histoires complètes, différentes à chaque fois.</p>
+        </div>
+        <div class="grid">
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-824e739332.webp" alt="Affiche du Voleur de Lune : André à la barre du navire volant, Nino à ses côtés, face à la pleine Lune" loading="lazy" />
+              <span class="badge soon">EN PRODUCTION</span>
+            </div>
+            <div class="card-body">
+              <h3>Le Voleur de Lune</h3>
+              <p>Le navire d'André s'envole jusqu'à la Lune grâce à la poussière de fée… pour la rapporter dans un caddie, avec Nino à ses côtés. Le long film de 90 minutes se construit scène par scène.</p>
+              <div class="card-actions">
+                <a class="btn btn-play" href="#telechargements">▶ Voir la scène exclusive</a>
+                <a class="btn btn-ghost" href="asset-341829dca1.mp4" download="le-voleur-de-lune-scene-du-voyage.mp4">⬇ Télécharger</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-fa9aa199eb.jpg" alt="Affiche de La Tour aux Cheveux d'Or : André grimpe vers la fenêtre où une jeune femme laisse tomber ses longs cheveux dorés" loading="lazy" />
+              <span class="badge soon">EN PRODUCTION</span>
+            </div>
+            <div class="card-body">
+              <h3>La Tour aux Cheveux d'Or</h3>
+              <p>Une jeune femme aux très longs cheveux d'or est enfermée tout en haut d'une tour. André part la délivrer.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>En production</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-4d2dd22323.jpg" alt="André, Léa et Léo émerveillés au milieu de fleurs géantes plus hautes que les arbres" loading="lazy" />
+              <span class="badge soon">EN PRODUCTION</span>
+            </div>
+            <div class="card-body">
+              <h3>L'Île des Fleurs Géantes</h3>
+              <p>Une île où les fleurs sont plus grandes que les arbres : la famille la découvre, carte au trésor à la main, avec Léa et Léo.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>En production</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= FILMS À VENIR ================= -->
+      <section id="a-venir">
+        <div class="section-head">
+          <h2>Films <span class="gold">à venir</span> — le grand programme</h2>
+          <p>Le programme imaginé pour la suite : le premier programme, Jack le Magicien, et le lot 2 avec douze films de plus — des aventures avec AndréJM et Nino en héros, Léa et Léo à leurs côtés. Chaque film est déjà à l'affiche — touche « Démo » pour découvrir son histoire en trois scènes, en avant-première. Les affiches cinéma arrivent au fur et à mesure, et chaque démo grandira avec la première scène du film dès qu'elle sera produite.</p>
+        </div>
+
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <symbol id="ic-horse" viewBox="0 0 24 24"><path fill="#ffffff" d="M21.2 4.1c-.3-.5-1-.6-1.5-.3-.4.3-.9.4-1.4.3C17 3.7 15.5 4.3 14.6 5.5l-.7 1-2.5-.6c-.6-.1-1.2.1-1.6.6L6 11.1c-.3.4-.4.9-.3 1.4l.9 3.7-1.9 3.2c-.3.5-.1 1.2.4 1.5.5.3 1.2.1 1.5-.4l2.1-3.6c.2-.3.2-.7.1-1l-.5-2.1 2.3-2.9 2.9.7 1.2 3.4-1.5 4.4c-.2.6.1 1.2.7 1.4.6.2 1.2-.1 1.4-.7l1.7-4.9c.1-.3.1-.6 0-.9l-1.1-3.1c1.2-.3 2.2-1.1 2.8-2.2l1.5-2.9c.2-.4.7-.6 1.1-.4l.6.3c.5.2 1.1 0 1.3-.5.2-.5 0-1-.5-1.3l-.4-.2c.1-.5 0-1-.2-1.4z"/></symbol>
+            <symbol id="ic-volcano" viewBox="0 0 24 24"><path fill="#ffffff" d="M12 2c-.6 1.2.4 1.8 1.1 2.4.6.5 1 1.1.7 1.9-.2.6-.8 1-1.5 1 .4.3 1.1.4 1.7.1.9-.4 1.3-1.4 1-2.4-.2-.8-.9-1.3-1.4-1.9C12.9 2.4 12.6 2 12 2zM9.4 4.6C8.7 5.4 8.9 6.5 9.6 7.2c.5.5 1.3.6 1.9.3-.6-.2-1-.7-1-1.3 0-.7-.4-1.3-1.1-1.6zm4.9 2.2c-.1.8-.6 1.5-1.3 1.9l6.9 12.1c.3.6-.1 1.2-.8 1.2H4.9c-.7 0-1.1-.6-.8-1.2L10.6 8.7c-.5-.3-1.2-.2-1.7.2L3 20.4h18L15.9 8.9c-.4-.8-1-1.5-1.6-2.1zM12 11.2c-.9 1.5-2.6 2.2-2.6 4 0 1.4 1.2 2.6 2.6 2.6s2.6-1.2 2.6-2.6c0-1.8-1.7-2.5-2.6-4z"/></symbol>
+            <symbol id="ic-star" viewBox="0 0 24 24"><path fill="#ffffff" d="M12 1.8l3.1 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.6 3.8L7 14.4 1.4 9.4l7.5-.7L12 1.8z"/></symbol>
+            <symbol id="ic-dune" viewBox="0 0 24 24"><path fill="#ffffff" d="M2 18.5c3.5-3.8 7.5-5.4 11-4.6 2.9.6 5.4 2.2 9 1.4v3.9c0 .5-.4.8-.9.8H2.9c-.5 0-.9-.4-.9-.9v-.6zm15.6-9.2c.9-1.9.6-4-.8-5.6-.3-.4-.9-.4-1.3-.1-.4.3-.4.9-.1 1.3.9 1.1 1.1 2.5.5 3.8-.2.4 0 .9.4 1.1.5.3 1 .1 1.3-.4zM12 5.2c.3-1.2 1.3-2 2.5-2.1.5 0 .9.3.9.8 0 .5-.3.9-.8.9-.6.1-1.1.5-1.3 1.1-.1.5-.7.8-1.2.6-.4-.2-.6-.7-.5-1.1l.4-.2zM5.8 20c2.8-2.3 6-3.3 9.2-2.8 2.3.4 4.3 1.4 7 1.2v1.2c0 .5-.4.9-.9.9H5.8z" opacity=".95"/></symbol>
+            <symbol id="ic-egg" viewBox="0 0 24 24"><path fill="#ffffff" d="M12 2c3.3 0 6.5 5.4 6.5 11a6.5 6.5 0 1 1-13 0C5.5 7.4 8.7 2 12 2zm-2.2 6.2c-.4-.5-1.1-.6-1.6-.2-.5.4-.6 1.1-.2 1.6l1.2 1.5c.4.5 1.1.6 1.6.2.5-.4.6-1.1.2-1.6l-1.2-1.5zM3 21.2c2.9 1 6 1.5 9 1.5s6.1-.5 9-1.5c.5-.2.7-.7.6-1.2-.2-.5-.7-.7-1.2-.6-2.7.9-5.5 1.4-8.4 1.4s-5.7-.5-8.4-1.4c-.5-.2-1 .1-1.2.6-.1.5.1 1 .6 1.2z"/></symbol>
+            <symbol id="ic-waterfall" viewBox="0 0 24 24"><path fill="#ffffff" d="M12 1.8l4.6 5.2h-3v6h-3.2V7h-3L12 1.8zM3 18.6c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0v2.3c-2-1.4-4-1.4-6 0s-4 1.4-6 0-4-1.4-6 0v-2.3zm0-3.6c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0v2.3c-2-1.4-4-1.4-6 0s-4 1.4-6 0-4-1.4-6 0v-2.3z"/></symbol>
+            <symbol id="ic-snowman" viewBox="0 0 24 24"><path fill="#ffffff" d="M8.2 3.4h7.6v1.7H8.2zM9.7 1.6h4.6v1.8H9.7z"/><circle cx="12" cy="8.6" r="3.6" fill="#ffffff"/><circle cx="12" cy="17.6" r="5" fill="#ffffff"/></symbol>
+            <symbol id="ic-wind" viewBox="0 0 24 24"><path fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" d="M3 8.2h9.3a2.6 2.6 0 1 0-2.5-3.4M2 12.6h13.4a2.8 2.8 0 1 1-2.7 3.7M4.5 17.2H10"/></symbol>
+            <symbol id="ic-echo" viewBox="0 0 24 24"><path fill="#ffffff" d="M3.5 9.2v5.6h3.6L12 18.6V5.4L7.1 9.2H3.5z"/><path fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" d="M15.3 9.6a3.8 3.8 0 0 1 0 4.8M17.9 7.2a7.2 7.2 0 0 1 0 9.6"/></symbol>
+            <symbol id="ic-butterfly" viewBox="0 0 24 24"><path fill="#ffffff" d="M12 6.2C11.3 4.2 9.5 2.8 7.5 2.8 5 2.8 3 4.8 3 7.3c0 1.9 1.2 3.5 3 4.1l6 1.7 6-1.7c1.8-.6 3-2.2 3-4.1 0-2.5-2-4.5-4.5-4.5-2 0-3.8 1.4-4.5 3.4zm0 8.4l-5.2.8c-1.6.3-2.8 1.7-2.8 3.4C4 20.6 5.5 22 7.3 22c1.8 0 3.4-1.4 3.7-3.2l1-4.2zm0 0l5.2.8c1.6.3 2.8 1.7 2.8 3.4 0 1.8-1.5 3.2-3.3 3.2-1.8 0-3.4-1.4-3.7-3.2l-1-4.2z"/><rect x="11.1" y="4.6" width="1.8" height="14.6" rx=".9" fill="#ffffff"/></symbol>
+            <symbol id="ic-tree" viewBox="0 0 24 24"><path fill="#ffffff" d="M12 1.6L6.8 8h2.7L4.8 13.6h5.4v6.6h3.6v-6.6h5.4L14.5 8h2.7L12 1.6zM7 21.4h10v1.8H7z"/></symbol>
+          </defs>
+        </svg>
+
+        <div class="grid">
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-83dbf4fee2.webp" alt="Affiche du Monde des Géants : André et Nino, cartes à la main sur une falaise, face à un géant bienveillant couvert de mousse au milieu des montagnes" loading="lazy" />
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>Le Monde des Géants</h3>
+              <p>Au-delà des montagnes de brume vivent les géants. André et Nino partent à leur rencontre, cartes à la main — et le plus grand d'entre eux garde un secret sur les îles interdites.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="geants">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-c53306f0d3.webp" alt="Affiche de la Reine des Glaces : le navire d'André et Nino approche du palais de glace sous les aurores boréales, la Reine des Glaces les accueille" loading="lazy" />
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>La Reine des Glaces</h3>
+              <p>Le navire fend les glaces vers un palais de cristal bleu, sous les aurores boréales. La Reine des Glaces attend André et Nino : son royaume fond, et seule une carte ancienne peut le sauver.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="glaces">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-f85737f5b6.webp" alt="Affiche de la Reine de Feux : André et Nino traversent un pont de pierre au-dessus des rivières de lave dorée, vers la Reine de Feux dans son palais de roche noire et d'or" loading="lazy" />
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>La Reine de Feux</h3>
+              <p>La sœur de la Reine des Glaces règne sur un royaume de lave et de flammes dorées. André et Nino traversent le pont de pierre pour lui demander l'autre moitié de la carte des îles interdites.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="feux">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-f2b5b6590e.webp" alt="Affiche du Palais du Diamant : un palais entièrement fait de diamants scintille sous un arc-en-ciel, gardé par un ours géant blanc, André et Nino s'approchent émerveillés" loading="lazy" />
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>Le Palais du Diamant</h3>
+              <p>Un palais bâti en diamants géants, gardé par un ours immense au collier de cristal. Pour entrer, pas d'épée : il faut prouver un cœur pur. L'événement le plus étincelant de la saison.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="diamant">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-dbb6fa9b22.webp" alt="Affiche des Chevaux de Cristal : André et Nino chevauchent des chevaux de cristal étincelants devant un château de cristal et ses cascades" loading="lazy" />
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>Les Chevaux de Cristal</h3>
+              <p>Dans une vallée cachée galopent des chevaux de cristal qui courent sur l'eau. André et Nino devront gagner leur confiance pour traverser le lac interdit avant la tempête.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="chevaux">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-43df796a9f.webp" alt="Affiche de Jack le Magicien : André et Nino émerveillés devant le magicien en haut-de-forme, ses cartes volantes et un coffre au trésor, dans une fête foraine illuminée" loading="lazy" />
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>Jack le Magicien</h3>
+              <p>Un magicien farceur aux cartes volantes défie André et Nino dans un spectacle de tours impossibles… où le vrai trésor se gagne par le cœur.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="jack">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-29ca3d8dc5.jpg" alt="Affiche de L'Île des Pirates : André et Léa, carte à la main, face à une île en forme de crâne où attendent les pirates" loading="lazy" />
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>L'Île des Pirates</h3>
+              <p>Une flotte pirate barre la route du trésor et réclame la carte. Bataille navale, abordages et trésor sous les flots : André et Nino défendent le navire et la famille.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="pirates">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <div class="art-poster art-volcan">
+                <svg aria-hidden="true"><use href="#ic-volcano"></use></svg>
+                <span class="art-title">L'Île du Volcan</span>
+              </div>
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>L'Île du Volcan</h3>
+              <p>Le volcan de l'île gronde et la croix rouge de la carte se trouve en plein cratère. André et Nino escaladent la montagne de feu pour y cacher… ou en sauver le trésor.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="volcan">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <div class="art-poster art-etoiles">
+                <svg aria-hidden="true"><use href="#ic-star"></use></svg>
+                <span class="art-title">L'Île des Étoiles</span>
+              </div>
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>L'Île des Étoiles</h3>
+              <p>Une île qui n'apparaît que la nuit, quand les étoiles se reflètent dans la mer. Guidés par Lueur et sa poussière de fée, André et Nino naviguent entre les constellations.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="etoiles">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-15c7cd7a94.jpg" alt="Affiche de La Jungle du Ciel : André et Léa devant un temple perdu dans la jungle, première étape vers la jungle suspendue dans les nuages" loading="lazy" />
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>La Jungle du Ciel</h3>
+              <p>Au-dessus des nuages pousse une jungle entière, portée par des îles flottantes. Des géants y vivent… et une poule y pond des œufs d'or. André et Nino grimpent jusqu'au ciel.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="jungle">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <div class="art-poster art-sables">
+                <svg aria-hidden="true"><use href="#ic-dune"></use></svg>
+                <span class="art-title">L'Île des Sables d'Or</span>
+              </div>
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>L'Île des Sables d'Or</h3>
+              <p>Une île-désert où le sable brille comme de l'or et où les dunes bougent toutes seules. Sous la plus grande dune dort une cité engloutie — et sa cloche d'or réveille les tempêtes.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="sables">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-acb307c92a.jpg" alt="Affiche du Royaume des Orques : André, Léa et Léo sous l'océan avec Lueur la fée, dans le royaume des dauphins et des orques" loading="lazy" />
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>Le Royaume des Orques</h3>
+              <p>Sous l'océan, dauphins et orques gardent une cité de corail et de lumière. André et Nino plongent avec Lueur pour y retrouver le coffre magique et sa lampe à frotter.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="orques">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <div class="art-poster art-oeuf">
+                <svg aria-hidden="true"><use href="#ic-egg"></use></svg>
+                <span class="art-title">La Poule aux Œufs d'Or</span>
+              </div>
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>La Poule aux Œufs d'Or</h3>
+              <p>Dans la jungle du ciel, une poule merveilleuse pond des œufs d'or pur. Un chasseur la convoite : André, Nino et Léo montent la garde pour la protéger… et découvrir ce que l'or ne peut pas acheter.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="poule">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="lot-head">
+          <h3>Lot 2 — <span class="gold">douze nouveaux films</span></h3>
+          <p>Le deuxième programme, avec des univers encore jamais vus : les quatre saisons, la baleine des abysses, le dragon des nuages… Les six premières affiches cinéma sont déjà là ; les six autres films portent une affiche illustrée en attendant la leur.</p>
+        </div>
+
+        <div class="grid">
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-360f8e6f71.webp" alt="Affiche du Jardin des Quatre Saisons : André et Nino traversent un jardin extraordinaire où le printemps, l'été, l'automne et l'hiver vivent côte à côte" loading="lazy" />
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>Le Jardin des Quatre Saisons</h3>
+              <p>Sur une île extraordinaire, le printemps, l'été, l'automne et l'hiver vivent côte à côte : André et Nino traversent neige, fleurs et feuilles d'or pour retrouver la clé qui empêchera l'hiver de tout recouvrir.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="jardin">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-d0563eb009.webp" alt="Affiche du Chant de la Baleine des Abysses : André et Nino plongent aux côtés d'une baleine géante lumineuse dans les profondeurs de l'océan" loading="lazy" />
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>Le Chant de la Baleine des Abysses</h3>
+              <p>Dans les profondeurs lumineuses de l'océan, une baleine géante douce comme une montagne chante pour guider les navires perdus : les deux héros plongent avec elle jusqu'à la cité de lumière qu'elle protège depuis toujours.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="baleine">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-e1f91c1cec.webp" alt="Affiche du Temple du Soleil Levant : André et Nino gravissent les mille marches vers un temple d'or au sommet d'une montagne, au-dessus des nuages" loading="lazy" />
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>Le Temple du Soleil Levant</h3>
+              <p>Au sommet d'une montagne sacrée, un temple d'or ne s'ouvre qu'au premier rayon du soleil : André et Nino gravissent les mille marches avant l'aube pour réveiller sa cloche d'or.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="temple">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-bc316dd127.webp" alt="Affiche du Lac des Lanternes Volantes : mille lanternes lumineuses s'envolent au-dessus du lac dans la nuit, André et Nino les regardent partir" loading="lazy" />
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>Le Lac des Lanternes Volantes</h3>
+              <p>La nuit de la grande fête, mille lanternes s'envolent au-dessus du lac… et la plus grande d'entre elles emporte la carte au trésor : les deux héros partent à sa poursuite sous un ciel de lumières.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="lanternes">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-b0b2fbe9cc.webp" alt="Affiche du Dragon des Nuages : André et Nino volent aux côtés d'un dragon gentil fait de nuages et de pluie, au-dessus des mers" loading="lazy" />
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>Le Dragon des Nuages</h3>
+              <p>Un dragon gentil fait de nuages et de pluie a perdu sa perle de pluie, et sans elle les îles se dessèchent : André et Nino volent à ses côtés, au-dessus des mers, pour la retrouver.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="dragon">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-8544a0f437.webp" alt="Affiche du Royaume des Méduses Lumineuses : André et Nino nagent parmi des méduses géantes aux mille couleurs au-dessus d'une grotte de corail" loading="lazy" />
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>Le Royaume des Méduses Lumineuses</h3>
+              <p>Sous la mer, un royaume de méduses géantes éclaire de mille couleurs une grotte de corail endormie : les deux héros y suivent une lumière qui palpite comme un cœur.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="meduses">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <div class="art-poster art-cascade">
+                <svg aria-hidden="true"><use href="#ic-waterfall"></use></svg>
+                <span class="art-title">La Cascade qui Monte au Ciel</span>
+              </div>
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>La Cascade qui Monte au Ciel</h3>
+              <p>Sur cette île impossible, l'eau coule à l'envers et la grande cascade monte jusqu'aux nuages : André et Nino remontent le courant vers le trésor caché là-haut.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="cascade">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <div class="art-poster art-neige">
+                <svg aria-hidden="true"><use href="#ic-snowman"></use></svg>
+                <span class="art-title">Le Géant de Neige</span>
+              </div>
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>Le Géant de Neige</h3>
+              <p>Au pays de l'hiver éternel, un bonhomme de neige géant au grand cœur garde un village figé par le froid : les deux héros l'aident à retrouver le soleil caché, sans jamais le laisser fondre.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="neige">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <div class="art-poster art-vents">
+                <svg aria-hidden="true"><use href="#ic-wind"></use></svg>
+                <span class="art-title">Le Labyrinthe des Quatre Vents</span>
+              </div>
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>Le Labyrinthe des Quatre Vents</h3>
+              <p>Quatre vents farceurs ont caché le trésor au centre d'un labyrinthe de courants d'air : André et Nino y naviguent à la voile, guidés par les girouettes d'or.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="labyrinthe">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <div class="art-poster art-echos">
+                <svg aria-hidden="true"><use href="#ic-echo"></use></svg>
+                <span class="art-title">La Vallée des Échos</span>
+              </div>
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>La Vallée des Échos</h3>
+              <p>Dans un canyon rouge immense, les voix reviennent du passé : un écho ancien garde le secret de la carte, et seuls ceux qui écoutent avec le cœur peuvent l'entendre.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="echos">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <div class="art-poster art-papillons">
+                <svg aria-hidden="true"><use href="#ic-butterfly"></use></svg>
+                <span class="art-title">L'Île des Papillons Géants</span>
+              </div>
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>L'Île des Papillons Géants</h3>
+              <p>Des papillons géants aux ailes de mille couleurs portent les voyageurs au-dessus des vallées : André et Nino chevauchent le plus grand d'entre eux jusqu'au jardin secret des hauteurs.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="papillons">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <div class="art-poster art-arbre">
+                <svg aria-hidden="true"><use href="#ic-tree"></use></svg>
+                <span class="art-title">Le Grand Arbre des Cieux</span>
+              </div>
+              <span class="badge soon">BIENTÔT</span>
+            </div>
+            <div class="card-body">
+              <h3>Le Grand Arbre des Cieux</h3>
+              <p>Un arbre si immense que des villages vivent sur ses branches : les deux héros grimpent jusqu'à sa cime, où un aigle géant bienveillant garde le nid du trésor de lumière.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-demo="arbre">▶ Démo</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= STUDIO H24 ================= -->
+      <section id="studio">
+        <div class="section-head">
+          <h2>Le Studio <span class="gold">H24</span></h2>
+          <p>La machine à films d'André ne s'arrête jamais : voici son compteur d'objectif qui tourne en direct — même après les 10 milliards, un nouvel objectif de 10 milliards repart chaque jour, sans fin — et le simulateur pour rêver des bénéfices en chiffres.</p>
+        </div>
+
+        <div class="studio">
+          <h3>Le compteur de l'objectif</h3>
+          <p class="studio-sub">André vise le plus grand catalogue du monde. Ce compteur est celui de son objectif — la machine à films tourne 24 h/24 et le compteur grimpe en direct tant que cette page est ouverte. Et il ne s'arrête jamais : quand l'objectif du jour est atteint, un nouvel objectif de 10 milliards de films démarre aussitôt, jour après jour, pour toujours.</p>
+
+          <div class="counter-wrap">
+            <p class="counter-label">FILMS EN ROUTE VERS L'OBJECTIF</p>
+            <div class="counter-number" id="filmCounter">31</div>
+            <p class="counter-cycle" id="counterCycle">Jour 1 — objectif n° 1</p>
+            <p class="counter-goal">Objectif du jour : <strong>10 000 000 000 de films</strong></p>
+            <div class="counter-live">
+              <span><span class="dot" aria-hidden="true"></span>En direct — la machine tourne, sans jamais s'arrêter</span>
+              <span id="counterSession">+0 film depuis l'ouverture de la page</span>
+              <span id="counterTotal">Total tous jours confondus : 31 films</span>
+              <span id="counterCatalogue">Catalogue réel du site : 31 films</span>
+            </div>
+            <div class="counter-bar" aria-hidden="true"><i id="counterBar" style="width:0%"></i></div>
+            <p class="counter-note" id="counterPct">Course du jour accomplie : 0,00000019 % de l'objectif du jour.</p>
+            <p class="counter-note" id="counterRollover" aria-live="polite">Et après les 10 milliards ? Le compteur ne s'arrête pas : un nouveau jour commence, avec un nouvel objectif de 10 milliards de films — puis encore un autre le lendemain, et ainsi de suite, sans plus jamais s'arrêter.</p>
+            <p class="counter-note">Le compteur montre la course vers l'objectif d'André, pas un catalogue déjà réel : les films qui existent vraiment sont ceux des sections ci-dessus — 3 épisodes en ligne, l'épisode 4, 3 films en préparation et les films à venir des lots 1 et 2. C'est de là que le compteur démarre : 31.</p>
+          </div>
+
+          <div class="sim">
+            <span class="sim-flag">SIMULATION — bénéfices estimés, ce n'est pas de l'argent réel</span>
+            <h3>Simulateur de bénéfices estimés</h3>
+            <p class="studio-sub">Bouge les curseurs pour imaginer : si les films faisaient autant de vues, à tel prix pour 1 000 vues, voilà ce que ça représenterait. C'est un calcul de rêve pour s'amuser — aucune plateforme ne verse ces montants ici.</p>
+            <div class="sim-grid">
+              <div>
+                <div class="sim-field">
+                  <label for="simFilms">Nombre de films <output id="simFilmsOut" for="simFilms">100 films</output></label>
+                  <input type="range" id="simFilms" min="1" max="10000" step="1" value="100" />
+                </div>
+                <div class="sim-field">
+                  <label for="simVues">Vues par film <output id="simVuesOut" for="simVues">10 000 vues</output></label>
+                  <input type="range" id="simVues" min="0" max="1000000" step="1000" value="10000" />
+                </div>
+                <div class="sim-field">
+                  <label for="simTaux">Euros pour 1 000 vues <output id="simTauxOut" for="simTaux">2,00 €</output></label>
+                  <input type="range" id="simTaux" min="0" max="20" step="0.1" value="2" />
+                </div>
+              </div>
+              <div class="sim-total" aria-live="polite">
+                <p class="sim-total-label">BÉNÉFICE ESTIMÉ (SIMULATION)</p>
+                <p class="sim-total-value" id="simTotal">2 000 €</p>
+                <p class="sim-total-detail" id="simDetail">100 films × 10 000 vues × 2,00 € / 1 000 vues</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RENDEZ-VOUS QUOTIDIEN ================= -->
+      <section id="rendez-vous">
+        <div class="rdv">
+          <h2>Reviens demain à 7 h : <span class="gold">un nouveau film t'attend</span></h2>
+          <p class="rdv-count">Plus que <span class="countdown-value">…</span></p>
+          <p>Chaque matin, le serveur s'enrichit : un nouveau film, une nouvelle affiche, une nouvelle démo. Et l'histoire continue — la lettre à la croix rouge, l'homme en capuche, le trésor des îles interdites… <span class="rdv-suite">À suivre la semaine prochaine…</span></p>
+        </div>
+      </section>
+
+      <!-- ================= TÉLÉCHARGEMENTS ================= -->
+      <section id="telechargements">
+        <div class="section-head">
+          <h2>À <span class="gold">télécharger</span></h2>
+          <p>La scène exclusive du « Voleur de Lune » avec André et Nino, à regarder ici même ou à garder sur ton appareil, et les affiches officielles en grand format.</p>
+        </div>
+
+        <div class="feature">
+          <div class="screen">
+            <video controls preload="metadata" poster="asset-824e739332.webp" playsinline>
+              <source src="asset-341829dca1.mp4" type="video/mp4" />
+              Ton navigateur ne peut pas lire cette vidéo.
+            </video>
+          </div>
+          <div class="feature-body">
+            <h3>Le Voleur de Lune — la scène du voyage</h3>
+            <p>Le navire vole au-dessus des nuages, droit vers la Lune immense : André à la barre, Nino à ses côtés. La première scène du film avec les deux acteurs réunis.</p>
+            <p class="file-meta">Vidéo MP4 · 8 secondes · avec le son</p>
+            <div class="card-actions">
+              <a class="btn btn-play" href="asset-341829dca1.mp4" download="le-voleur-de-lune-scene-du-voyage.mp4">⬇ Télécharger la scène</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="dl-list">
+          <article class="dl-card">
+            <video controls preload="metadata" playsinline muted loop>
+              <source src="asset-52752177e9.mp4" type="video/mp4" />
+            </video>
+            <div class="dl-body">
+              <h3>L'affiche animée</h3>
+              <p>L'affiche du « Voleur de Lune » qui prend vie : le navire avance vers la Lune, André et Nino à bord.</p>
+              <a class="btn btn-ghost" href="asset-52752177e9.mp4" download="le-voleur-de-lune-affiche-animee.mp4">⬇ Télécharger</a>
+            </div>
+          </article>
+
+          <article class="dl-card">
+            <div class="poster-sm">
+              <img src="asset-824e739332.webp" alt="Affiche officielle du Voleur de Lune en grand format" loading="lazy" />
+            </div>
+            <div class="dl-body">
+              <h3>L'affiche officielle</h3>
+              <p>« Le Voleur de Lune » : André à la barre, Nino à ses côtés, la Lune devant eux. Grand format 2048 × 1152.</p>
+              <a class="btn btn-ghost" href="asset-824e739332.webp" download="affiche-le-voleur-de-lune.webp">⬇ Télécharger</a>
+            </div>
+          </article>
+
+          <article class="dl-card">
+            <div class="poster-sm">
+              <img src="asset-ca3ea59f99.webp" alt="Le logo officiel du Serveur de André JM Ninja" loading="lazy" />
+            </div>
+            <div class="dl-body">
+              <h3>Le logo Ninja</h3>
+              <p>André et Nino en ninjas masqués, ailes d'ange déployées : l'emblème officiel du serveur, en pleine qualité.</p>
+              <a class="btn btn-ghost" href="asset-ca3ea59f99.webp" download="logo-andrejm-ninja.webp">⬇ Télécharger</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <img class="f-logo" src="asset-ca3ea59f99.webp" alt="" />
+      <p class="f-title">Le Serveur de André JM Ninja</p>
+      <p>Les films d'André JM — avec Nino, Léa et Léo. Tous les films sont en français.</p>
+      <p>La série « La Carte au Trésor » est aussi sur la chaîne YouTube AndréJm Officiel.</p>
+    </footer>
+
+    <!-- Démo des films à venir -->
+    <div class="demo-overlay" id="demoOverlay" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+      <div class="demo-box">
+        <div class="player-head">
+          <h3 id="demoTitle">Démo</h3>
+          <button class="player-close" id="demoClose" type="button" aria-label="Fermer la démo">✕</button>
+        </div>
+        <div class="demo-poster" id="demoPoster"></div>
+        <div class="demo-body">
+          <p class="demo-pitch" id="demoPitch"></p>
+          <div class="demo-scenes" id="demoScenes"></div>
+          <p class="demo-note">Démo en avant-première : l'affiche et l'histoire du film. La première scène vidéo du film rejoindra cette démo dès qu'elle sera produite, comme la scène du voyage du « Voleur de Lune » dans les Téléchargements.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lecteur streaming -->
+    <div class="player-overlay" id="playerOverlay" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+      <div class="player-box">
+        <div class="player-head">
+          <h3 id="playerTitle">Lecture</h3>
+          <button class="player-close" id="playerClose" type="button" aria-label="Fermer le lecteur">✕</button>
+        </div>
+        <div class="player-frame">
+          <iframe id="playerFrame" title="Lecteur vidéo" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var overlay = document.getElementById('playerOverlay');
+        var frame = document.getElementById('playerFrame');
+        var title = document.getElementById('playerTitle');
+        var closeBtn = document.getElementById('playerClose');
+        var lastFocus = null;
+
+        function openPlayer(id, label) {
+          lastFocus = document.activeElement;
+          title.textContent = label;
+          frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+          overlay.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          closeBtn.focus();
+        }
+        function closePlayer() {
+          overlay.classList.remove('open');
+          frame.src = '';
+          document.body.style.overflow = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        var buttons = document.querySelectorAll('[data-youtube]');
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].addEventListener('click', function () {
+            openPlayer(this.getAttribute('data-youtube'), this.getAttribute('data-title'));
+          });
+        }
+        closeBtn.addEventListener('click', closePlayer);
+        overlay.addEventListener('click', function (e) { if (e.target === overlay) closePlayer(); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && overlay.classList.contains('open')) closePlayer();
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        /* ================= Démos des films à venir ================= */
+        var DEMOS = {
+          geants: { title: "Le Monde des Géants", img: "asset-83dbf4fee2.webp", alt: "Affiche du Monde des Géants : André et Nino face à un géant bienveillant dans les montagnes",
+            pitch: "Au-delà des montagnes de brume vivent les géants. André et Nino partent à leur rencontre, cartes à la main — et le plus grand d'entre eux garde un secret sur les îles interdites.",
+            scenes: [["Scène 1 — La vallée immense", "Le navire accoste au pied de montagnes si hautes que les nuages s'y accrochent. Tout est géant : les arbres, les fleurs, les empreintes dans la boue."], ["Scène 2 — La rencontre", "Un géant bienveillant, couvert de mousse et de fleurs, se penche vers André et Nino. Il n'a pas vu d'humains depuis cent ans."], ["Scène 3 — Le secret", "Le géant confie aux deux héros où se cache la première des îles interdites… et pourquoi personne ne doit y aller seul."]] },
+          glaces: { title: "La Reine des Glaces", img: "asset-c53306f0d3.webp", alt: "Affiche de la Reine des Glaces : le navire approche du palais de glace sous les aurores boréales",
+            pitch: "Le navire fend les glaces vers un palais de cristal bleu, sous les aurores boréales. La Reine des Glaces attend André et Nino : son royaume fond, et seule une carte ancienne peut le sauver.",
+            scenes: [["Scène 1 — La mer de glace", "Le navire avance entre les icebergs, lanternes allumées, pendant que la neige tombe sur les voiles."], ["Scène 2 — Le palais de cristal", "La Reine des Glaces accueille André et Nino dans son palais scintillant et leur montre la glace qui recule chaque année."], ["Scène 3 — La carte ancienne", "Dans la salle du trône, une carte gravée dans la glace désigne la source du printemps éternel. La quête commence."]] },
+          feux: { title: "La Reine de Feux", img: "asset-f85737f5b6.webp", alt: "Affiche de la Reine de Feux : André et Nino traversent le pont de pierre vers le palais de lave et d'or",
+            pitch: "La sœur de la Reine des Glaces règne sur un royaume de lave et de flammes dorées. André et Nino traversent le pont de pierre pour lui demander l'autre moitié de la carte des îles interdites.",
+            scenes: [["Scène 1 — Le pont de pierre", "André et Nino traversent le grand pont au-dessus des rivières de lave dorée, torches allumées."], ["Scène 2 — La Reine de Feux", "Dans son palais de roche noire et d'or, la Reine de Feux écoute les deux héros : sa sœur la Reine des Glaces les envoie."], ["Scène 3 — Les deux moitiés", "Les deux moitiés de la carte se rejoignent enfin — et dessinent une île qui n'existe sur aucune carte du monde."]] },
+          diamant: { title: "Le Palais du Diamant", img: "asset-f2b5b6590e.webp", alt: "Affiche du Palais du Diamant : le palais de diamants gardé par un ours géant blanc",
+            pitch: "Un palais bâti en diamants géants, gardé par un ours immense au collier de cristal. Pour entrer, pas d'épée : il faut prouver un cœur pur. L'événement le plus étincelant de la saison.",
+            scenes: [["Scène 1 — La vallée qui brille", "Des arcs-en-ciel dansent sur les cristaux géants. André et Nino avancent, émerveillés, sur le chemin de lumière."], ["Scène 2 — L'ours gardien", "L'ours géant se dresse devant la porte. Il ne laisse passer que ceux qui viennent sans vouloir voler."], ["Scène 3 — La salle du cœur", "Au centre du palais, un seul diamant bat comme un cœur. Il choisit lui-même à qui il se confie."]] },
+          chevaux: { title: "Les Chevaux de Cristal", img: "asset-dbb6fa9b22.webp", alt: "Affiche des Chevaux de Cristal : André et Nino chevauchent des chevaux de cristal devant un château de cristal",
+            pitch: "Dans une vallée cachée galopent des chevaux de cristal qui courent sur l'eau. André et Nino devront gagner leur confiance pour traverser le lac interdit avant la tempête.",
+            scenes: [["Scène 1 — La vallée cachée", "Derrière une cascade, une vallée secrète où l'herbe brille comme du verre au soleil."], ["Scène 2 — Le troupeau de cristal", "Les chevaux de cristal galopent sur le lac sans couler. Nino tend la main au plus jeune d'entre eux."], ["Scène 3 — La traversée", "La tempête arrive : portés par les chevaux, André et Nino traversent le lac interdit au grand galop."]] },
+          jack: { title: "Jack le Magicien", img: "asset-43df796a9f.webp", alt: "Affiche de Jack le Magicien : André et Nino devant le magicien en haut-de-forme, ses cartes volantes et un coffre au trésor",
+            pitch: "Un magicien farceur aux cartes volantes défie André et Nino dans un spectacle de tours impossibles… où le vrai trésor se gagne par le cœur.",
+            scenes: [["Scène 1 — La fête foraine", "Entre la grande roue et les manèges illuminés, un magicien en haut-de-forme fait voler ses cartes au-dessus de la foule ébahie."], ["Scène 2 — Les tours impossibles", "Jack fait disparaître la carte au trésor sous les yeux des deux héros… puis la fait réapparaître au fond d'un coffre plein d'or et de couronnes."], ["Scène 3 — La dernière carte", "Une seule carte reste face cachée. Jack sourit : le vrai trésor ne se gagne ni par la ruse ni par la force, mais par le cœur."]] },
+          pirates: { title: "L'Île des Pirates", img: "asset-29ca3d8dc5.jpg", alt: "Affiche de L'Île des Pirates : André et Léa face à l'île en forme de crâne",
+            pitch: "Une flotte pirate barre la route du trésor et réclame la carte. Bataille navale, abordages et trésor sous les flots : André et Nino défendent le navire et la famille.",
+            scenes: [["Scène 1 — La flotte à l'horizon", "Trois navires pirates surgissent de la brume et encerclent le navire d'André."], ["Scène 2 — La bataille navale", "Canons d'eau, cordages et abordages : André et Nino défendent le pont sans jamais perdre le sourire."], ["Scène 3 — Le trésor sous les flots", "Les pirates repartent bredouilles : le vrai trésor dormait sous les flots, gardé par les dauphins."]] },
+          volcan: { title: "L'Île du Volcan", art: "art-volcan", icon: "#ic-volcano",
+            pitch: "Le volcan de l'île gronde et la croix rouge de la carte se trouve en plein cratère. André et Nino escaladent la montagne de feu pour y cacher… ou en sauver le trésor.",
+            scenes: [["Scène 1 — L'île qui gronde", "Le navire accoste sur une plage de sable noir. Au loin, le volcan fume et la terre tremble doucement."], ["Scène 2 — L'escalade", "André et Nino grimpent la montagne de feu, enjambant les rivières de lave refroidie."], ["Scène 3 — Le cratère", "Au bord du cratère, la croix rouge brille dans la roche : quelqu'un y a caché un coffre… il n'y a pas longtemps."]] },
+          etoiles: { title: "L'Île des Étoiles", art: "art-etoiles", icon: "#ic-star",
+            pitch: "Une île qui n'apparaît que la nuit, quand les étoiles se reflètent dans la mer. Guidés par Lueur et sa poussière de fée, André et Nino naviguent entre les constellations.",
+            scenes: [["Scène 1 — La nuit tombe", "Le navire lève l'ancre au crépuscule. Lueur ouvre la marche avec sa baguette et sa poussière de fée."], ["Scène 2 — La mer miroir", "La mer devient un miroir parfait : les étoiles brillent au-dessus et au-dessous du navire."], ["Scène 3 — L'île apparaît", "Quand les constellations s'alignent, une île de lumière monte lentement des flots."]] },
+          jungle: { title: "La Jungle du Ciel", img: "asset-15c7cd7a94.jpg", alt: "Affiche de La Jungle du Ciel : André et Léa devant un temple perdu dans la jungle",
+            pitch: "Au-dessus des nuages pousse une jungle entière, portée par des îles flottantes. Des géants y vivent… et une poule y pond des œufs d'or. André et Nino grimpent jusqu'au ciel.",
+            scenes: [["Scène 1 — Le temple perdu", "Au cœur de la jungle, un temple ancien indique le chemin : une échelle de lianes monte vers les nuages."], ["Scène 2 — Les îles flottantes", "André et Nino sautent d'île volante en île volante, au-dessus d'une mer de nuages dorés."], ["Scène 3 — La jungle des géants", "Des pas énormes font trembler les feuilles : les géants du ciel approchent, curieux et bienveillants."]] },
+          sables: { title: "L'Île des Sables d'Or", art: "art-sables", icon: "#ic-dune",
+            pitch: "Une île-désert où le sable brille comme de l'or et où les dunes bougent toutes seules. Sous la plus grande dune dort une cité engloutie — et sa cloche d'or réveille les tempêtes.",
+            scenes: [["Scène 1 — La mer de dunes", "Le navire échoué sur le sable d'or, André et Nino partent à pied, gourdes pleines et carte à la main."], ["Scène 2 — Les dunes vivantes", "Les dunes se déplacent pendant la nuit et redessinent l'île : impossible de suivre deux fois le même chemin."], ["Scène 3 — La cité engloutie", "Sous la plus grande dune, une cité endormie — et une cloche d'or qu'il ne faut surtout pas sonner deux fois."]] },
+          orques: { title: "Le Royaume des Orques", img: "asset-acb307c92a.jpg", alt: "Affiche du Royaume des Orques : la famille sous l'océan avec Lueur la fée",
+            pitch: "Sous l'océan, dauphins et orques gardent une cité de corail et de lumière. André et Nino plongent avec Lueur pour y retrouver le coffre magique et sa lampe à frotter.",
+            scenes: [["Scène 1 — La plongée", "Lueur protège les héros de sa poussière de fée : André et Nino respirent sous l'eau comme des poissons."], ["Scène 2 — La cité de corail", "Les orques escortent les visiteurs jusqu'à la cité de corail, où les dauphins dansent autour des tours."], ["Scène 3 — Le coffre magique", "Dans la grande coquille du palais dort le coffre magique. À l'intérieur : une lampe à frotter, et un vœu à faire."]] },
+          poule: { title: "La Poule aux Œufs d'Or", art: "art-oeuf", icon: "#ic-egg",
+            pitch: "Dans la jungle du ciel, une poule merveilleuse pond des œufs d'or pur. Un chasseur la convoite : André, Nino et Léo montent la garde pour la protéger… et découvrir ce que l'or ne peut pas acheter.",
+            scenes: [["Scène 1 — Le nid dans les nuages", "Tout en haut de la jungle du ciel, une poule aux plumes dorées couve un nid posé sur un nuage."], ["Scène 2 — Le chasseur", "Un chasseur grimpe à son tour vers le ciel, filet à la main, les yeux brillants d'avidité."], ["Scène 3 — Le vrai trésor", "Protégée par la famille, la poule pond son œuf d'or… et le donne à qui l'a défendue sans rien demander."]] },
+          trolls: { title: "L'Île des Trolls — Épisode 4", img: "asset-63d7b03821.jpg", alt: "Affiche de l'épisode 4 : André face au troll géant sur l'île des Trolls",
+            pitch: "Un troll solitaire barre la route du trésor… et un homme en capuche rôde autour de la famille. Qui se cache sous la capuche ? Le suspense reste entier jusqu'au bout.",
+            scenes: [["Scène 1 — La lettre à la croix rouge", "De retour à la maison, une lettre anonyme glisse sous la porte, derrière laquelle une voix menace : « Si tu ne continues pas à chercher des trésors dans les îles interdites, on fera du mal à toi et à ta famille. » Sur l'enveloppe, une croix rouge — celle des îles interdites."], ["Scène 2 — Le troll barre le passage", "Sur l'île des Trolls, un troll géant lance des troncs et barre le passage. Le combat est immense… jusqu'au moment où André comprend que le troll est seul, sans famille."], ["Scène 3 — La capuche tombe", "L'homme en capuche a suivi André jusqu'au bout de l'île. Il enlève enfin sa capuche… et la réponse va vous surprendre. À suivre la semaine prochaine."]] },
+          jardin: { title: "Le Jardin des Quatre Saisons", img: "asset-360f8e6f71.webp", alt: "Affiche du Jardin des Quatre Saisons : André et Nino traversent un jardin où les quatre saisons vivent côte à côte",
+            pitch: "Sur une île extraordinaire, le printemps, l'été, l'automne et l'hiver vivent côte à côte : André et Nino traversent neige, fleurs et feuilles d'or pour retrouver la clé qui empêchera l'hiver de tout recouvrir.",
+            scenes: [["Scène 1 — Quatre saisons en un pas", "Un pas dans les fleurs du printemps, le suivant dans la neige : sur cette île, les saisons vivent côte à côte, séparées par de simples haies de lumière."], ["Scène 2 — L'hiver avance", "Mais l'hiver grignote le jardin saison après saison. Les fontaines gèlent et les pommiers d'or s'endorment sous le givre."], ["Scène 3 — La clé des saisons", "Au centre du jardin, sous le plus vieux cerisier, dort la clé qui tient les saisons en équilibre. Il faut la retrouver avant la grande gelée."]] },
+          baleine: { title: "Le Chant de la Baleine des Abysses", img: "asset-d0563eb009.webp", alt: "Affiche du Chant de la Baleine des Abysses : André et Nino plongent aux côtés d'une baleine géante lumineuse",
+            pitch: "Dans les profondeurs lumineuses de l'océan, une baleine géante douce comme une montagne chante pour guider les navires perdus : les deux héros plongent avec elle jusqu'à la cité de lumière qu'elle protège depuis toujours.",
+            scenes: [["Scène 1 — Le chant dans la nuit", "Un chant immense monte des profondeurs et fait vibrer la coque du navire : la baleine des abysses appelle les voyageurs perdus."], ["Scène 2 — La plongée", "Guidés par Lueur, André et Nino plongent aux côtés de la baleine, douce comme une montagne, entre les forêts de corail lumineux."], ["Scène 3 — La cité de lumière", "Tout au fond, la cité de lumière que la baleine protège depuis toujours ouvre ses portes de nacre aux deux héros."]] },
+          temple: { title: "Le Temple du Soleil Levant", img: "asset-e1f91c1cec.webp", alt: "Affiche du Temple du Soleil Levant : André et Nino gravissent les mille marches vers un temple d'or au-dessus des nuages",
+            pitch: "Au sommet d'une montagne sacrée, un temple d'or ne s'ouvre qu'au premier rayon du soleil : André et Nino gravissent les mille marches avant l'aube pour réveiller sa cloche d'or.",
+            scenes: [["Scène 1 — Les mille marches", "Avant l'aube, André et Nino gravissent les mille marches de la montagne sacrée, lanternes à la main, au-dessus d'une mer de nuages."], ["Scène 2 — La course contre le soleil", "Le ciel pâlit à l'horizon : si le premier rayon touche le temple avant eux, ses portes d'or resteront fermées pour cent ans."], ["Scène 3 — La cloche d'or", "Au sommet, le premier rayon frappe la cloche d'or. Son chant réveille la montagne entière — et dessine une nouvelle croix sur la carte."]] },
+          lanternes: { title: "Le Lac des Lanternes Volantes", img: "asset-bc316dd127.webp", alt: "Affiche du Lac des Lanternes Volantes : mille lanternes s'envolent au-dessus du lac dans la nuit",
+            pitch: "La nuit de la grande fête, mille lanternes s'envolent au-dessus du lac… et la plus grande d'entre elles emporte la carte au trésor : les deux héros partent à sa poursuite sous un ciel de lumières.",
+            scenes: [["Scène 1 — La nuit de la grande fête", "Mille lanternes s'élèvent au-dessus du lac, et tout le village fait un vœu en les regardant monter vers les étoiles."], ["Scène 2 — La carte s'envole", "La plus grande des lanternes accroche la carte au trésor au passage et l'emporte dans le ciel de lumières."], ["Scène 3 — La poursuite", "En barque volante, André et Nino poursuivent la lanterne géante entre les constellations de papier et de feu doux."]] },
+          dragon: { title: "Le Dragon des Nuages", img: "asset-b0b2fbe9cc.webp", alt: "Affiche du Dragon des Nuages : André et Nino volent aux côtés d'un dragon gentil fait de nuages et de pluie",
+            pitch: "Un dragon gentil fait de nuages et de pluie a perdu sa perle de pluie, et sans elle les îles se dessèchent : André et Nino volent à ses côtés, au-dessus des mers, pour la retrouver.",
+            scenes: [["Scène 1 — Le dragon de pluie", "Un dragon gentil, fait de nuages et de pluie fine, survole les îles assoiffées : sans sa perle de pluie, plus une goutte ne tombe."], ["Scène 2 — Le vol", "Sur le dos du dragon, André et Nino traversent les mers de nuages à la recherche de la perle perdue."], ["Scène 3 — La perle retrouvée", "La perle brillait au fond du nid d'un oiseau de tempête. La pluie revient sur les îles, et le dragon danse dans l'arc-en-ciel."]] },
+          meduses: { title: "Le Royaume des Méduses Lumineuses", img: "asset-8544a0f437.webp", alt: "Affiche du Royaume des Méduses Lumineuses : André et Nino nagent parmi des méduses géantes aux mille couleurs",
+            pitch: "Sous la mer, un royaume de méduses géantes éclaire de mille couleurs une grotte de corail endormie : les deux héros y suivent une lumière qui palpite comme un cœur.",
+            scenes: [["Scène 1 — La mer qui s'allume", "La nuit, la mer s'illumine de mille couleurs : le royaume des méduses lumineuses s'éveille sous le navire."], ["Scène 2 — La lumière-cœur", "Une lumière palpite comme un cœur au fond de la grotte de corail endormie. Les méduses géantes ouvrent le passage aux deux héros."], ["Scène 3 — Le réveil de la grotte", "La lumière-cœur se réveille et la grotte entière s'embrase de couleurs : c'est le signal que la carte attendait."]] },
+          cascade: { title: "La Cascade qui Monte au Ciel", art: "art-cascade", icon: "#ic-waterfall",
+            pitch: "Sur cette île impossible, l'eau coule à l'envers et la grande cascade monte jusqu'aux nuages : André et Nino remontent le courant vers le trésor caché là-haut.",
+            scenes: [["Scène 1 — L'île à l'envers", "Sur cette île impossible, les rivières coulent vers le ciel et la grande cascade monte jusqu'aux nuages."], ["Scène 2 — Remonter le courant", "Portés par des bulles géantes, André et Nino remontent la cascade à contre-courant, entre les poissons volants."], ["Scène 3 — Le trésor des nuages", "Là-haut, caché dans un palais de brume, le trésor de l'île les attend — gardé par le peuple des nuages."]] },
+          neige: { title: "Le Géant de Neige", art: "art-neige", icon: "#ic-snowman",
+            pitch: "Au pays de l'hiver éternel, un bonhomme de neige géant au grand cœur garde un village figé par le froid : les deux héros l'aident à retrouver le soleil caché, sans jamais le laisser fondre.",
+            scenes: [["Scène 1 — Le village figé", "Au pays de l'hiver éternel, un village entier sommeille sous la glace, gardé par un bonhomme de neige géant au grand cœur."], ["Scène 2 — Le soleil caché", "Le géant de neige confie son secret : le soleil de la vallée a été caché au fond d'un lac gelé."], ["Scène 3 — Sans jamais fondre", "André et Nino rapportent le soleil sans laisser fondre leur ami : le village se réveille, et le géant rit sous les flocons."]] },
+          labyrinthe: { title: "Le Labyrinthe des Quatre Vents", art: "art-vents", icon: "#ic-wind",
+            pitch: "Quatre vents farceurs ont caché le trésor au centre d'un labyrinthe de courants d'air : André et Nino y naviguent à la voile, guidés par les girouettes d'or.",
+            scenes: [["Scène 1 — Les quatre vents farceurs", "Quatre vents espiègles ont caché le trésor au centre d'un labyrinthe de courants d'air et de voiles gonflées."], ["Scène 2 — Naviguer sans mer", "Sur un radeau à voile, André et Nino slaloment entre les couloirs de vent, guidés par les girouettes d'or."], ["Scène 3 — Le centre du labyrinthe", "Au centre, les quatre vents se calment d'un coup : le trésor n'attendait que des marins assez patients pour écouter le ciel."]] },
+          echos: { title: "La Vallée des Échos", art: "art-echos", icon: "#ic-echo",
+            pitch: "Dans un canyon rouge immense, les voix reviennent du passé : un écho ancien garde le secret de la carte, et seuls ceux qui écoutent avec le cœur peuvent l'entendre.",
+            scenes: [["Scène 1 — Le canyon rouge", "Dans un canyon immense, chaque mot revient en écho… mais certains échos parlent d'un passé très ancien."], ["Scène 2 — La voix de la carte", "Un écho ancien garde le secret de la carte : il répète les paroles d'un explorateur disparu il y a cent ans."], ["Scène 3 — Écouter avec le cœur", "Ceux qui écoutent avec le cœur entendent la dernière phrase de l'écho — celle qui désigne la prochaine île."]] },
+          papillons: { title: "L'Île des Papillons Géants", art: "art-papillons", icon: "#ic-butterfly",
+            pitch: "Des papillons géants aux ailes de mille couleurs portent les voyageurs au-dessus des vallées : André et Nino chevauchent le plus grand d'entre eux jusqu'au jardin secret des hauteurs.",
+            scenes: [["Scène 1 — Les ailes géantes", "Des papillons grands comme des voiles de navire traversent les vallées en silence, dans un nuage de couleurs."], ["Scène 2 — La grande chevauchée", "Le plus grand des papillons accepte de porter André et Nino sur ses ailes, au-dessus des forêts et des rivières."], ["Scène 3 — Le jardin secret", "Tout là-haut, le jardin secret des hauteurs ouvre ses fleurs géantes à ceux qui arrivent sans bruit et sans peur."]] },
+          arbre: { title: "Le Grand Arbre des Cieux", art: "art-arbre", icon: "#ic-tree",
+            pitch: "Un arbre si immense que des villages vivent sur ses branches : les deux héros grimpent jusqu'à sa cime, où un aigle géant bienveillant garde le nid du trésor de lumière.",
+            scenes: [["Scène 1 — L'arbre-monde", "Un arbre si immense que des villages vivent sur ses branches, reliés par des ponts de lianes et des escaliers de lumière."], ["Scène 2 — La montée", "André et Nino grimpent de branche en branche, accueillis par les habitants des hauteurs et leurs lanternes de sève."], ["Scène 3 — Le nid de lumière", "À la cime, un aigle géant bienveillant garde le nid du trésor de lumière — et il attendait justement des visiteurs au cœur pur."]] }
+        };
+
+        var demoOverlay = document.getElementById('demoOverlay');
+        var demoTitle = document.getElementById('demoTitle');
+        var demoPoster = document.getElementById('demoPoster');
+        var demoPitch = document.getElementById('demoPitch');
+        var demoScenes = document.getElementById('demoScenes');
+        var demoClose = document.getElementById('demoClose');
+        var demoLastFocus = null;
+
+        function openDemo(key) {
+          var d = DEMOS[key];
+          if (!d) return;
+          demoLastFocus = document.activeElement;
+          demoTitle.textContent = 'Démo — ' + d.title;
+          demoPitch.textContent = d.pitch;
+          demoPoster.textContent = '';
+          if (d.img) {
+            var img = document.createElement('img');
+            img.src = d.img; img.alt = d.alt || '';
+            demoPoster.appendChild(img);
+          } else {
+            var art = document.createElement('div');
+            art.className = 'art-poster ' + d.art;
+            var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('aria-hidden', 'true');
+            var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+            use.setAttribute('href', d.icon);
+            svg.appendChild(use);
+            var t = document.createElement('span');
+            t.className = 'art-title'; t.textContent = d.title;
+            art.appendChild(svg); art.appendChild(t);
+            demoPoster.appendChild(art);
+          }
+          demoScenes.textContent = '';
+          for (var i = 0; i < d.scenes.length; i++) {
+            var box = document.createElement('div');
+            box.className = 'demo-scene';
+            var h = document.createElement('h4'); h.textContent = d.scenes[i][0];
+            var p = document.createElement('p'); p.textContent = d.scenes[i][1];
+            box.appendChild(h); box.appendChild(p);
+            demoScenes.appendChild(box);
+          }
+          demoOverlay.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          demoClose.focus();
+        }
+        function closeDemo() {
+          demoOverlay.classList.remove('open');
+          document.body.style.overflow = '';
+          if (demoLastFocus && demoLastFocus.focus) demoLastFocus.focus();
+        }
+        var demoButtons = document.querySelectorAll('[data-demo]');
+        for (var j = 0; j < demoButtons.length; j++) {
+          demoButtons[j].addEventListener('click', function () { openDemo(this.getAttribute('data-demo')); });
+        }
+        demoClose.addEventListener('click', closeDemo);
+        demoOverlay.addEventListener('click', function (e) { if (e.target === demoOverlay) closeDemo(); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && demoOverlay.classList.contains('open')) closeDemo();
+        });
+
+        /* ================= Compteur H24 de l'objectif — il ne s'arrête jamais =================
+           Objectif : 10 milliards de films par jour. Quand le compteur du jour
+           atteint les 10 milliards, il ne s'arrête pas : un nouveau jour commence
+           avec un nouvel objectif de 10 milliards, et ainsi de suite pour toujours.
+           Le total cumulé, lui, ne redescend jamais. */
+        var GOAL = 10000000000;
+        var START = 31; /* catalogue réel du site : épisodes, films en préparation et films à venir des lots 1 et 2 */
+        var count = START;   /* films du jour en cours, en route vers l'objectif du jour */
+        var cycle = 1;       /* jour / objectif n° 1, puis 2, 3, ... sans fin */
+        var total = START;   /* total cumulé, tous jours confondus : il ne fait que grimper */
+        var counterEl = document.getElementById('filmCounter');
+        var cycleEl = document.getElementById('counterCycle');
+        var sessionEl = document.getElementById('counterSession');
+        var totalEl = document.getElementById('counterTotal');
+        var rolloverEl = document.getElementById('counterRollover');
+        var barEl = document.getElementById('counterBar');
+        var pctEl = document.getElementById('counterPct');
+        var fmt = function (n) { return n.toLocaleString('fr-FR'); };
+        function renderCounter() {
+          counterEl.textContent = fmt(count);
+          cycleEl.textContent = 'Jour ' + fmt(cycle) + ' — objectif n° ' + fmt(cycle);
+          var added = total - START;
+          sessionEl.textContent = '+' + fmt(added) + (added > 1 ? ' films depuis l\u2019ouverture de la page' : ' film depuis l\u2019ouverture de la page');
+          totalEl.textContent = 'Total tous jours confondus : ' + fmt(total) + ' films';
+          var pct = (count / GOAL) * 100;
+          barEl.style.width = Math.max(pct, 0.02) + '%';
+          pctEl.textContent = 'Course du jour accomplie : ' + pct.toLocaleString('fr-FR', { maximumFractionDigits: 8 }) + ' % de l\u2019objectif du jour.';
+        }
+        renderCounter();
+        setInterval(function () {
+          var step = 1 + Math.floor(Math.random() * 3); /* la machine à films avance, pas à pas */
+          count += step;
+          total += step;
+          while (count >= GOAL) {
+            /* Objectif du jour atteint : jamais d'arrêt — nouveau jour, nouvel objectif de 10 milliards */
+            count -= GOAL;
+            cycle += 1;
+            rolloverEl.textContent = 'Objectif n° ' + fmt(cycle - 1) + ' atteint : 10 milliards de films ! Le compteur ne s\u2019arrête pas : jour ' + fmt(cycle) + ', nouvel objectif de 10 milliards de films — et ainsi de suite, pour toujours.';
+          }
+          renderCounter();
+        }, 1200);
+
+        /* ================= Simulateur de bénéfices estimés ================= */
+        var simFilms = document.getElementById('simFilms');
+        var simVues = document.getElementById('simVues');
+        var simTaux = document.getElementById('simTaux');
+        var simFilmsOut = document.getElementById('simFilmsOut');
+        var simVuesOut = document.getElementById('simVuesOut');
+        var simTauxOut = document.getElementById('simTauxOut');
+        var simTotal = document.getElementById('simTotal');
+        var simDetail = document.getElementById('simDetail');
+        var fmtEur = function (n) { return n.toLocaleString('fr-FR', { maximumFractionDigits: 0 }) + ' €'; };
+        var fmtEur2 = function (n) { return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; };
+        function renderSim() {
+          var f = parseInt(simFilms.value, 10);
+          var v = parseInt(simVues.value, 10);
+          var t = parseFloat(simTaux.value);
+          var total = f * (v / 1000) * t;
+          simFilmsOut.textContent = fmt(f) + (f > 1 ? ' films' : ' film');
+          simVuesOut.textContent = fmt(v) + ' vues';
+          simTauxOut.textContent = fmtEur2(t);
+          simTotal.textContent = fmtEur(total);
+          simDetail.textContent = fmt(f) + ' films × ' + fmt(v) + ' vues × ' + fmtEur2(t) + ' / 1 000 vues';
+        }
+        simFilms.addEventListener('input', renderSim);
+        simVues.addEventListener('input', renderSim);
+        simTaux.addEventListener('input', renderSim);
+        renderSim();
+      })();
+    </script>
+    <script>
+      (function () {
+        /* ================= Compte à rebours : prochain film, demain à 7 h ================= */
+        var cdEls = document.querySelectorAll('.countdown-value');
+        function pad(n) { return (n < 10 ? '0' : '') + n; }
+        function nextSeven() {
+          var now = new Date();
+          var t = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 7, 0, 0, 0);
+          if (now >= t) t.setDate(t.getDate() + 1);
+          return t;
+        }
+        function tickCountdown() {
+          var diff = nextSeven() - new Date();
+          var h = Math.floor(diff / 3600000);
+          var m = Math.floor((diff % 3600000) / 60000);
+          var s = Math.floor((diff % 60000) / 1000);
+          var txt = h + ' h ' + pad(m) + ' min ' + pad(s) + ' s';
+          for (var i = 0; i < cdEls.length; i++) cdEls[i].textContent = txt;
+        }
+        tickCountdown();
+        setInterval(tickCountdown, 1000);
+
+        /* ================= Algorithme de recommandation du serveur =================
+           Tourne entièrement dans la page : les goûts sont mémorisés en mémoire
+           pendant la visite uniquement (aucun envoi, aucun stockage durable). */
+        var CATALOG = [
+          { key: 'trolls', title: "L'Île des Trolls", img: 'asset-63d7b03821.jpg', tags: ['geants', 'creatures', 'tresor'], demo: 'trolls', badge: 'BIENTÔT', pop: 9, hook: "Qui est l'homme en capuche ? La réponse approche… et elle va te surprendre." },
+          { key: 'ep3', title: "L'Île en Forme de Crâne", img: 'asset-acb307c92a.jpg', tags: ['mer', 'creatures', 'magie', 'tresor'], yt: 'de8Ujwowv8s', badge: 'N° 1', pop: 10, hook: "Le mégalodon de diamant garde un coffre magique… et une lampe qui exauce un vœu." },
+          { key: 'ep1', title: "Le Diamant de l'Île des Géants", img: 'asset-15c7cd7a94.jpg', tags: ['tresor', 'geants'], yt: '3h3AVaTPdJ4', badge: 'N° 2', pop: 9, hook: "Tout commence par une carte mystérieuse et un temple perdu dans la jungle." },
+          { key: 'ep2', title: "L'Île-Crâne", img: 'asset-29ca3d8dc5.jpg', tags: ['mer', 'pirates', 'tresor'], yt: 'zqD8yTkghRc', badge: 'N° 3', pop: 8, hook: "Pirates, mer déchaînée et trésor sous les flots." },
+          { key: 'voleur', title: "Le Voleur de Lune", img: 'asset-824e739332.webp', tags: ['ciel', 'magie', 'tresor'], href: '#telechargements', badge: 'À SUIVRE', pop: 9, hook: "Ils ont volé la Lune… et l'ont mise dans un caddie. La première scène est déjà là." },
+          { key: 'geants', title: "Le Monde des Géants", img: 'asset-83dbf4fee2.webp', tags: ['geants', 'tresor', 'ciel'], demo: 'geants', badge: 'BIENTÔT', pop: 8, hook: "Le plus grand des géants garde un secret sur les îles interdites." },
+          { key: 'glaces', title: "La Reine des Glaces", img: 'asset-c53306f0d3.webp', tags: ['glace', 'mer', 'magie'], demo: 'glaces', badge: 'BIENTÔT', pop: 8, hook: "Son royaume fond. Seule une carte ancienne peut le sauver." },
+          { key: 'feux', title: "La Reine de Feux", img: 'asset-f85737f5b6.webp', tags: ['feu', 'magie', 'tresor'], demo: 'feux', badge: 'BIENTÔT', pop: 7, hook: "Elle détient l'autre moitié de la carte des îles interdites." },
+          { key: 'diamant', title: "Le Palais du Diamant", img: 'asset-f2b5b6590e.webp', tags: ['creatures', 'magie', 'tresor'], demo: 'diamant', badge: 'BIENTÔT', pop: 8, hook: "Un ours géant garde la porte. Pour entrer : un cœur pur, pas une épée." },
+          { key: 'chevaux', title: "Les Chevaux de Cristal", img: 'asset-dbb6fa9b22.webp', tags: ['creatures', 'magie', 'mer'], demo: 'chevaux', badge: 'BIENTÔT', pop: 7, hook: "Ils galopent sur l'eau. La tempête arrive. Une seule traversée possible." },
+          { key: 'jack', title: "Jack le Magicien", img: 'asset-43df796a9f.webp', tags: ['magie', 'tresor'], demo: 'jack', badge: 'BIENTÔT', pop: 7, hook: "Il fait disparaître la carte au trésor sous tes yeux. Sa dernière carte reste face cachée…" },
+          { key: 'pirates', title: "L'Île des Pirates", img: 'asset-29ca3d8dc5.jpg', tags: ['pirates', 'mer', 'tresor'], demo: 'pirates', badge: 'BIENTÔT', pop: 7, hook: "Trois navires pirates encerclent André. Ils réclament la carte… ou la bataille." },
+          { key: 'volcan', title: "L'Île du Volcan", art: 'art-volcan', icon: '#ic-volcano', tags: ['feu', 'tresor'], demo: 'volcan', badge: 'BIENTÔT', pop: 6, hook: "La croix rouge brille en plein cratère. Quelqu'un y a caché un coffre, il n'y a pas longtemps." },
+          { key: 'etoiles', title: "L'Île des Étoiles", art: 'art-etoiles', icon: '#ic-star', tags: ['ciel', 'magie', 'mer'], demo: 'etoiles', badge: 'À SUIVRE', pop: 6, hook: "Elle n'apparaît que la nuit, quand les constellations s'alignent." },
+          { key: 'jungle', title: "La Jungle du Ciel", img: 'asset-15c7cd7a94.jpg', tags: ['ciel', 'geants', 'tresor'], demo: 'jungle', badge: 'BIENTÔT', pop: 6, hook: "Une jungle entière flotte au-dessus des nuages, et des géants y vivent." },
+          { key: 'sables', title: "L'Île des Sables d'Or", art: 'art-sables', icon: '#ic-dune', tags: ['tresor', 'magie'], demo: 'sables', badge: 'BIENTÔT', pop: 5, hook: "Sous la plus grande dune dort une cité engloutie — et sa cloche d'or réveille les tempêtes." },
+          { key: 'orques', title: "Le Royaume des Orques", img: 'asset-acb307c92a.jpg', tags: ['mer', 'creatures', 'magie'], demo: 'orques', badge: 'BIENTÔT', pop: 6, hook: "Dauphins et orques gardent une cité de corail et de lumière, sous l'océan." },
+          { key: 'poule', title: "La Poule aux Œufs d'Or", art: 'art-oeuf', icon: '#ic-egg', tags: ['ciel', 'creatures', 'tresor'], demo: 'poule', badge: 'BIENTÔT', pop: 6, hook: "Un chasseur grimpe vers son nid. La famille monte la garde, là-haut dans les nuages." },
+          { key: 'jardin', title: "Le Jardin des Quatre Saisons", img: 'asset-360f8e6f71.webp', tags: ['magie', 'glace', 'ciel'], demo: 'jardin', badge: 'NOUVEAU', pop: 7, hook: "Un pas dans les fleurs, le suivant dans la neige. Mais l'hiver avance…" },
+          { key: 'baleine', title: "Le Chant de la Baleine des Abysses", img: 'asset-d0563eb009.webp', tags: ['mer', 'creatures'], demo: 'baleine', badge: 'NOUVEAU', pop: 7, hook: "Son chant fait vibrer la coque du navire. Elle appelle les voyageurs perdus." },
+          { key: 'temple', title: "Le Temple du Soleil Levant", img: 'asset-e1f91c1cec.webp', tags: ['ciel', 'tresor', 'magie'], demo: 'temple', badge: 'BIENTÔT', pop: 6, hook: "Mille marches avant l'aube, sinon les portes resteront fermées cent ans." },
+          { key: 'lanternes', title: "Le Lac des Lanternes Volantes", img: 'asset-bc316dd127.webp', tags: ['ciel', 'magie'], demo: 'lanternes', badge: 'NOUVEAU', pop: 7, hook: "Mille lanternes s'envolent… et la plus grande emporte la carte au trésor." },
+          { key: 'dragon', title: "Le Dragon des Nuages", img: 'asset-b0b2fbe9cc.webp', tags: ['ciel', 'creatures', 'magie'], demo: 'dragon', badge: 'NOUVEAU', pop: 7, hook: "Sans sa perle de pluie, les îles se dessèchent. Le compte à rebours a commencé." },
+          { key: 'meduses', title: "Le Royaume des Méduses Lumineuses", img: 'asset-8544a0f437.webp', tags: ['mer', 'creatures', 'magie'], demo: 'meduses', badge: 'NOUVEAU', pop: 7, hook: "Une lumière palpite comme un cœur au fond de la grotte endormie." },
+          { key: 'cascade', title: "La Cascade qui Monte au Ciel", art: 'art-cascade', icon: '#ic-waterfall', tags: ['ciel', 'tresor'], demo: 'cascade', badge: 'BIENTÔT', pop: 5, hook: "Sur cette île impossible, l'eau coule à l'envers et la cascade monte aux nuages." },
+          { key: 'neige', title: "Le Géant de Neige", art: 'art-neige', icon: '#ic-snowman', tags: ['glace', 'creatures'], demo: 'neige', badge: 'BIENTÔT', pop: 5, hook: "Un bonhomme de neige géant au grand cœur garde un village figé par le froid." },
+          { key: 'labyrinthe', title: "Le Labyrinthe des Quatre Vents", art: 'art-vents', icon: '#ic-wind', tags: ['ciel', 'magie', 'tresor'], demo: 'labyrinthe', badge: 'BIENTÔT', pop: 5, hook: "Quatre vents farceurs ont caché le trésor au centre d'un labyrinthe de courants d'air." },
+          { key: 'echos', title: "La Vallée des Échos", art: 'art-echos', icon: '#ic-echo', tags: ['tresor', 'magie'], demo: 'echos', badge: 'BIENTÔT', pop: 5, hook: "Dans ce canyon, certains échos parlent d'un passé très ancien…" },
+          { key: 'papillons', title: "L'Île des Papillons Géants", art: 'art-papillons', icon: '#ic-butterfly', tags: ['ciel', 'creatures'], demo: 'papillons', badge: 'BIENTÔT', pop: 5, hook: "Des papillons grands comme des voiles portent les voyageurs au-dessus des vallées." },
+          { key: 'arbre', title: "Le Grand Arbre des Cieux", art: 'art-arbre', icon: '#ic-tree', tags: ['ciel', 'geants', 'creatures'], demo: 'arbre', badge: 'BIENTÔT', pop: 5, hook: "Des villages vivent sur ses branches. À sa cime, un aigle géant garde un nid de lumière." }
+        ];
+        var TAG_LABELS = { mer: 'la mer', geants: 'les géants', glace: 'la glace', feu: 'le feu', pirates: 'les pirates', magie: 'la magie', creatures: 'les créatures', ciel: 'le ciel', tresor: 'les trésors' };
+        var tastes = {};        /* poids par univers, appris pendant la visite */
+        var likedKeys = {};     /* films marqués « J'aime » pendant la visite */
+        var chipTags = {};      /* univers choisis par les pastilles « J'aime » */
+        var lastWatched = null; /* dernier film ouvert par le visiteur */
+        var pourVousTrack = document.getElementById('pourVousTrack');
+        var parceQueRail = document.getElementById('parceQueRail');
+        var parceQueTrack = document.getElementById('parceQueTrack');
+        var parceQueTitle = document.getElementById('parceQueTitle');
+        var recoStatus = document.getElementById('recoStatus');
+
+        function scoreOf(f) {
+          var s = 0;
+          for (var i = 0; i < f.tags.length; i++) s += (tastes[f.tags[i]] || 0);
+          return s;
+        }
+        function pctOf(f) {
+          var s = scoreOf(f);
+          var base = Math.round(74 + f.pop * 2.2);
+          var pct = s > 0 ? Math.max(base, Math.round(70 + s * 6 + f.pop * 0.9)) : base;
+          return Math.min(99, pct);
+        }
+        function findTrigger(attr, value) {
+          var all = document.querySelectorAll('[' + attr + '="' + value + '"]');
+          for (var i = 0; i < all.length; i++) {
+            if (!all[i].closest || !all[i].closest('.reco-zone')) return all[i];
+          }
+          return null;
+        }
+        function miniCard(f, pct) {
+          var card = document.createElement('article');
+          card.className = 'mini-card';
+          var poster = document.createElement('div');
+          poster.className = 'mini-poster';
+          if (f.img) {
+            var im = document.createElement('img');
+            im.src = f.img; im.alt = 'Affiche de ' + f.title; im.loading = 'lazy';
+            poster.appendChild(im);
+          } else {
+            var ap = document.createElement('div');
+            ap.className = 'art-poster ' + f.art;
+            var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('aria-hidden', 'true');
+            var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+            use.setAttribute('href', f.icon);
+            svg.appendChild(use);
+            var t = document.createElement('span');
+            t.className = 'art-title'; t.textContent = f.title;
+            ap.appendChild(svg); ap.appendChild(t);
+            poster.appendChild(ap);
+          }
+          var badge = document.createElement('span');
+          if (pct > 0) { badge.className = 'badge hot'; badge.textContent = pct + ' % pour vous'; }
+          else { badge.className = 'badge soon'; badge.textContent = f.badge; }
+          poster.appendChild(badge);
+          card.appendChild(poster);
+          var body = document.createElement('div');
+          body.className = 'mini-body';
+          var h = document.createElement('h3'); h.textContent = f.title;
+          var p = document.createElement('p'); p.textContent = f.hook;
+          body.appendChild(h); body.appendChild(p);
+          if (pct > 0) {
+            var rt = document.createElement('span');
+            rt.className = 'reco-tag'; rt.textContent = '★ Recommandé pour vous';
+            body.appendChild(rt);
+          }
+          var action;
+          if (f.href) {
+            action = document.createElement('a');
+            action.className = 'btn btn-play'; action.href = f.href; action.textContent = '▶ Voir la scène';
+          } else {
+            action = document.createElement('button');
+            action.type = 'button'; action.className = 'btn btn-play';
+            if (f.demo) { action.setAttribute('data-demo', f.demo); action.textContent = '▶ Démo'; }
+            if (f.yt) { action.setAttribute('data-youtube', f.yt); action.setAttribute('data-title', f.title); action.textContent = '▶ Regarder'; }
+            action.addEventListener('click', function () {
+              var trig = null;
+              if (f.demo) trig = findTrigger('data-demo', f.demo);
+              else if (f.yt) trig = findTrigger('data-youtube', f.yt);
+              if (trig) trig.click();
+            });
+          }
+          body.appendChild(action);
+          var like = document.createElement('button');
+          like.type = 'button';
+          like.className = 'btn btn-ghost like-btn';
+          like.setAttribute('data-like-key', f.key);
+          like.setAttribute('aria-pressed', likedKeys[f.key] ? 'true' : 'false');
+          like.textContent = likedKeys[f.key] ? '❤ J\u2019aime ✓' : '❤ J\u2019aime';
+          body.appendChild(like);
+          card.appendChild(body);
+          return card;
+        }
+        function renderReco() {
+          /* --- Rangée « Pour vous » : reclassée en direct selon les goûts --- */
+          var activeChips = Object.keys(chipTags).filter(function (t) { return chipTags[t]; });
+          var list = CATALOG.slice();
+          if (activeChips.length) {
+            var filtered = list.filter(function (f) {
+              return f.tags.some(function (t) { return chipTags[t]; });
+            });
+            if (filtered.length >= 3) list = filtered;
+          }
+          list.sort(function (a, b) {
+            var d = scoreOf(b) - scoreOf(a);
+            return d !== 0 ? d : b.pop - a.pop;
+          });
+          pourVousTrack.textContent = '';
+          var top = list.slice(0, 10);
+          for (var i = 0; i < top.length; i++) pourVousTrack.appendChild(miniCard(top[i], pctOf(top[i])));
+          /* --- Statut --- */
+          var known = Object.keys(tastes).filter(function (t) { return tastes[t] > 0; });
+          known.sort(function (a, b) { return tastes[b] - tastes[a]; });
+          if (known.length) {
+            var names = known.slice(0, 3).map(function (t) { return TAG_LABELS[t]; }).join(', ');
+            recoStatus.textContent = "L'algorithme a repéré tes goûts : " + names + ". La rangée « Pour vous » est reclassée pour toi, en direct — clique sur d'autres films pour l'affiner encore.";
+          } else if (activeChips.length) {
+            recoStatus.textContent = "Tu as choisi tes univers : la rangée « Pour vous » ne montre que les films qui leur ressemblent, les plus proches en premier.";
+          }
+          /* --- Rangée « Parce que vous avez regardé… » --- */
+          if (lastWatched) {
+            var similar = CATALOG.filter(function (f) { return f !== lastWatched; }).map(function (f) {
+              var shared = f.tags.filter(function (t) { return lastWatched.tags.indexOf(t) !== -1; }).length;
+              return { f: f, shared: shared };
+            }).filter(function (x) { return x.shared > 0; });
+            similar.sort(function (a, b) {
+              var d = b.shared - a.shared;
+              return d !== 0 ? d : scoreOf(b.f) - scoreOf(a.f) || b.f.pop - a.f.pop;
+            });
+            parceQueTitle.textContent = 'Parce que vous avez regardé « ' + lastWatched.title + ' »';
+            parceQueTrack.textContent = '';
+            var sim = similar.slice(0, 6);
+            for (var j = 0; j < sim.length; j++) parceQueTrack.appendChild(miniCard(sim[j].f, pctOf(sim[j].f)));
+            parceQueRail.hidden = sim.length === 0;
+          }
+        }
+        /* --- Observation des clics sur tout le catalogue (hors rangées générées) --- */
+        document.addEventListener('click', function (e) {
+          var target = e.target;
+          if (!target.closest || target.closest('.reco-zone')) return;
+          var btn = target.closest('[data-demo],[data-youtube]');
+          if (!btn) return;
+          var demoKey = btn.getAttribute('data-demo');
+          var ytId = btn.getAttribute('data-youtube');
+          var film = null;
+          for (var i = 0; i < CATALOG.length; i++) {
+            if ((demoKey && CATALOG[i].demo === demoKey) || (ytId && CATALOG[i].yt === ytId)) { film = CATALOG[i]; break; }
+          }
+          if (!film) return;
+          for (var k = 0; k < film.tags.length; k++) tastes[film.tags[k]] = (tastes[film.tags[k]] || 0) + 1;
+          lastWatched = film;
+          renderReco();
+        });
+        /* --- Pastilles de goût --- */
+        var chips = document.querySelectorAll('#tasteChips .chip');
+        for (var c = 0; c < chips.length; c++) {
+          chips[c].addEventListener('click', function () {
+            var tag = this.getAttribute('data-tag');
+            var on = this.getAttribute('aria-pressed') !== 'true';
+            this.setAttribute('aria-pressed', on ? 'true' : 'false');
+            chipTags[tag] = on;
+            if (on) tastes[tag] = (tastes[tag] || 0) + 2;
+            else tastes[tag] = Math.max(0, (tastes[tag] || 0) - 2);
+            renderReco();
+          });
+        }
+        /* --- Boutons « J'aime » sur les cartes statiques du site --- */
+        function findFilmForCard(article) {
+          if (!article) return null;
+          var demoBtn = article.querySelector('[data-demo]');
+          var ytBtn = article.querySelector('[data-youtube]');
+          var img = article.querySelector('img');
+          var i, f;
+          if (demoBtn) { for (i = 0; i < CATALOG.length; i++) if (CATALOG[i].demo === demoBtn.getAttribute('data-demo')) return CATALOG[i]; }
+          if (ytBtn) { for (i = 0; i < CATALOG.length; i++) if (CATALOG[i].yt === ytBtn.getAttribute('data-youtube')) return CATALOG[i]; }
+          if (img) { var src = img.getAttribute('src'); for (i = 0; i < CATALOG.length; i++) if (CATALOG[i].img === src) return CATALOG[i]; }
+          return null;
+        }
+        var likeZones = document.querySelectorAll('article.card .card-actions, #tendances .mini-body');
+        for (var z = 0; z < likeZones.length; z++) {
+          var filmZ = findFilmForCard(likeZones[z].closest('article'));
+          if (!filmZ) continue;
+          var lb = document.createElement('button');
+          lb.type = 'button';
+          lb.className = 'btn btn-ghost like-btn';
+          lb.setAttribute('data-like-key', filmZ.key);
+          lb.setAttribute('aria-pressed', 'false');
+          lb.textContent = '❤ J\u2019aime';
+          likeZones[z].appendChild(lb);
+        }
+        /* --- Chaque « J'aime » nourrit l'algorithme --- */
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest) return;
+          var btn = e.target.closest('.like-btn');
+          if (!btn) return;
+          var key = btn.getAttribute('data-like-key');
+          if (!key) return;
+          var film = null;
+          for (var i = 0; i < CATALOG.length; i++) if (CATALOG[i].key === key) { film = CATALOG[i]; break; }
+          if (!film) return;
+          var on = !likedKeys[key];
+          likedKeys[key] = on;
+          if (on) {
+            for (var k = 0; k < film.tags.length; k++) tastes[film.tags[k]] = (tastes[film.tags[k]] || 0) + 2;
+            lastWatched = film;
+          }
+          var all = document.querySelectorAll('.like-btn[data-like-key="' + key + '"]');
+          for (var j = 0; j < all.length; j++) {
+            all[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+            all[j].textContent = on ? '❤ J\u2019aime ✓' : '❤ J\u2019aime';
+          }
+          renderReco();
+        });
+        renderReco();
+      })();
+    </script>
+  </body>
+</html>
