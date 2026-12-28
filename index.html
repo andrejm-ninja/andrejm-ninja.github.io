@@ -456,6 +456,81 @@
       footer p { margin: .25rem 0; }
       footer .f-title { font-family: "Cinzel", Georgia, serif; font-weight: 700; color: var(--ink); font-size: 1.05rem; }
 
+      /* ---------- Navigation fixe ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 40;
+        display: flex; align-items: center; gap: .6rem 1rem; flex-wrap: wrap;
+        padding: .5rem 1.1rem;
+        background: rgba(4, 4, 7, .94);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-brand {
+        display: inline-flex; align-items: center; gap: .55rem;
+        text-decoration: none; font-family: "Cinzel", Georgia, serif; font-weight: 900;
+        color: var(--gold-bright); font-size: 1rem; white-space: nowrap;
+      }
+      .topbar-brand img { width: 34px; height: 34px; object-fit: contain; }
+      .topbar-links { display: flex; flex-wrap: wrap; gap: .1rem .95rem; margin-left: auto; }
+      .topbar-links a { color: #e9e9e9; text-decoration: none; font-weight: 600; font-size: .93rem; padding: .35rem .1rem; }
+      .topbar-links a:hover, .topbar-links a:focus-visible { color: var(--gold-bright); }
+      .topbar-cta {
+        background: var(--red); color: #fff; text-decoration: none; font-weight: 700;
+        padding: .5rem 1rem; border-radius: 999px; min-height: 40px;
+        display: inline-flex; align-items: center; white-space: nowrap;
+      }
+      .topbar-cta:hover, .topbar-cta:focus-visible { background: #f6121d; }
+      html { scroll-padding-top: 84px; }
+
+      /* ---------- Bandeau 100 % Serveur ---------- */
+      .server-line { margin: 0 auto 1.4rem; max-width: 38rem; color: #e8dcbb; font-size: 1rem; }
+      .server-line strong { color: var(--gold-bright); }
+      .server-band {
+        margin-top: 2.2rem;
+        background: linear-gradient(165deg, #101322 0%, #05060a 58%, #171106 100%);
+        border: 1px solid rgba(229, 9, 20, .45);
+        border-radius: 20px;
+        padding: 1.6rem 1.4rem 1.7rem;
+        box-shadow: var(--shadow);
+      }
+      .server-band h2 { font-family: "Cinzel", Georgia, serif; font-weight: 900; font-size: clamp(1.35rem, 4.5vw, 1.9rem); margin: 0 0 .45rem; }
+      .server-band h2 .gold { color: var(--gold-bright); }
+      .server-band > p { margin: 0; color: var(--muted); max-width: 46rem; }
+      .server-points { display: flex; flex-wrap: wrap; gap: 1rem 2.2rem; list-style: none; margin: 1.15rem 0 0; padding: 0; }
+      .server-points li { flex: 1 1 215px; color: var(--muted); font-size: .96rem; }
+      .server-points strong { display: block; color: #fff; font-size: 1.02rem; margin-bottom: .15rem; }
+      .server-note { margin: 1.15rem 0 0; color: #a99f83; font-size: .9rem; }
+      .server-badge {
+        display: inline-block; align-self: flex-start;
+        background: rgba(229, 9, 20, .16); border: 1px solid rgba(229, 9, 20, .55);
+        color: #ff9a9a; font-size: .78rem; font-weight: 800; letter-spacing: .05em;
+        padding: .3rem .7rem; border-radius: 999px;
+      }
+
+      /* ---------- Flèches des rangées + fluidité ---------- */
+      .rail-track { scroll-behavior: smooth; }
+      .rail-controls { display: flex; gap: .45rem; margin-left: auto; }
+      .rail-controls-row { display: flex; justify-content: flex-end; margin-bottom: .6rem; }
+      .rail-controls-row .rail-controls { margin-left: 0; }
+      .rail-nav-btn {
+        width: 44px; height: 44px; border-radius: 50%;
+        border: 1px solid var(--line); background: rgba(255, 255, 255, .06);
+        color: #fff; font-size: 1.35rem; line-height: 1; cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .rail-nav-btn:hover, .rail-nav-btn:focus-visible { background: var(--red); border-color: transparent; }
+      @media (max-width: 719px) { .rail-controls { display: none; } }
+      .card, .mini-card, .dl-card { transition: transform .25s ease, border-color .25s ease; }
+      @media (hover: hover) {
+        .card:hover, .mini-card:hover, .dl-card:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, .38); }
+      }
+      .hero-inner { animation: hero-in .55s ease both; }
+      @keyframes hero-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .rail-track { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      }
+
       /* ---------- Player overlay ---------- */
       .player-overlay {
         position: fixed; inset: 0; z-index: 50;
@@ -481,17 +556,31 @@
       }
       .player-frame { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; }
       .player-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      .player-frame video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
     </style>
   </head>
   <body>
 
-    <header class="hero">
+    <nav class="topbar" aria-label="Navigation du serveur">
+      <a class="topbar-brand" href="#top"><img src="asset-ca3ea59f99.webp" alt="" />André JM Ninja</a>
+      <div class="topbar-links">
+        <a href="#pour-vous">Pour vous</a>
+        <a href="#serie">La série</a>
+        <a href="#films">Les films</a>
+        <a href="#a-venir">Films à venir</a>
+        <a href="#studio">Studio H24</a>
+      </div>
+      <a class="topbar-cta" href="#telechargements">⬇ Téléchargements</a>
+    </nav>
+
+    <header class="hero" id="top">
       <div class="hero-inner">
         <img class="logo" src="asset-ca3ea59f99.webp" alt="Logo du site : André JM et Nino en ninjas masqués, avec de grandes ailes d'ange blanches, dans un cadre doré orné d'une couronne" />
         <h1>Le Serveur de <span class="gold">André JM</span> Ninja</h1>
         <p class="archangel"><strong>AndréJM et Nino Archangel</strong></p>
         <p class="tagline">La plateforme d'André JM : ses films d'aventure en famille, avec Nino, Léa et Léo — à regarder en streaming dans le lecteur du site, et à télécharger pour les garder. Entièrement en français.</p>
-        <p class="featured-badge" style="margin:0 auto 1.2rem">STREAMING &amp; TÉLÉCHARGEMENT</p>
+        <p class="featured-badge" style="margin:0 auto 1.2rem">100 % SERVEUR · STREAMING &amp; TÉLÉCHARGEMENT</p>
+        <p class="server-line">Hébergé et servi par <strong>Le Serveur de André JM Ninja</strong> : les vidéos du serveur se regardent et se téléchargent directement ici, dans le lecteur du site, sans passer par un site extérieur.</p>
         <div class="featured">
           <span class="featured-badge">N° 1 DES TENDANCES · LE FILM À LA UNE</span>
           <h2 class="featured-title">L'Île en Forme de Crâne</h2>
@@ -523,6 +612,18 @@
     </header>
 
     <main>
+      <!-- ================= 100 % SERVEUR ================= -->
+      <section id="serveur" class="server-band">
+        <h2>100 % Serveur — <span class="gold">hébergé et servi ici même</span></h2>
+        <p>Ce site est le serveur de cinéma d'André JM : les contenus hébergés par le site se lisent directement dans son lecteur intégré et se téléchargent depuis cette page. Tu choisis un film, tu appuies sur Lecture, ça démarre — sans quitter le serveur.</p>
+        <ul class="server-points">
+          <li><strong>▶ Lecture directe</strong>Le lecteur intégré du serveur lance les vidéos hébergées ici, sur place, en un toucher.</li>
+          <li><strong>⬇ Téléchargement direct</strong>Les scènes et les affiches se téléchargent depuis le serveur, pour les garder sur ton appareil.</li>
+          <li><strong>♾️ Toujours en route</strong>De nouveaux films tous les jours : le catalogue du serveur grandit sans jamais s'arrêter.</li>
+        </ul>
+        <p class="server-note">Les épisodes de la série, dont les fichiers sont trop lourds pour l'hébergement du site, se regardent eux aussi dans le lecteur intégré du serveur, via YouTube.</p>
+      </section>
+
       <!-- ================= POUR VOUS : ALGORITHME ================= -->
       <section id="pour-vous" class="reco-zone">
         <div class="section-head">
@@ -618,8 +719,8 @@
               </div>
               <div class="mini-body">
                 <h3>Le Voleur de Lune</h3>
-                <p>Ils ont volé la Lune… et l'ont mise dans un caddie. La première scène est déjà là, le film grandit chaque jour.</p>
-                <a class="btn btn-play" href="#telechargements">▶ Voir la scène</a>
+                <p>Ils ont volé la Lune… et l'ont mise dans un caddie. La première scène est déjà là, hébergée sur le serveur : elle se lit directement dans le lecteur du site.</p>
+                <button class="btn btn-play" type="button" data-local="asset-341829dca1.mp4" data-title="Le Voleur de Lune — la scène du voyage">▶ Regarder</button>
               </div>
             </article>
           </div>
@@ -917,7 +1018,7 @@
               <h3>Le Voleur de Lune</h3>
               <p>Le navire d'André s'envole jusqu'à la Lune grâce à la poussière de fée… pour la rapporter dans un caddie, avec Nino à ses côtés. Le long film de 90 minutes se construit scène par scène.</p>
               <div class="card-actions">
-                <a class="btn btn-play" href="#telechargements">▶ Voir la scène exclusive</a>
+                <button class="btn btn-play" type="button" data-local="asset-341829dca1.mp4" data-title="Le Voleur de Lune — la scène du voyage">▶ Regarder sur le serveur</button>
                 <a class="btn btn-ghost" href="asset-341829dca1.mp4" download="le-voleur-de-lune-scene-du-voyage.mp4">⬇ Télécharger</a>
               </div>
             </div>
@@ -1440,8 +1541,8 @@
       <!-- ================= TÉLÉCHARGEMENTS ================= -->
       <section id="telechargements">
         <div class="section-head">
-          <h2>À <span class="gold">télécharger</span></h2>
-          <p>La scène exclusive du « Voleur de Lune » avec André et Nino, à regarder ici même ou à garder sur ton appareil, et les affiches officielles en grand format.</p>
+          <h2>À <span class="gold">télécharger</span> — depuis le serveur</h2>
+          <p>Tout est hébergé et servi directement par Le Serveur de André JM Ninja : la scène exclusive du « Voleur de Lune » avec André et Nino se regarde dans le lecteur du site ou se télécharge ici même, sans passer par un site extérieur — et les affiches officielles en grand format.</p>
         </div>
 
         <div class="feature">
@@ -1452,18 +1553,20 @@
             </video>
           </div>
           <div class="feature-body">
+            <span class="server-badge">HÉBERGÉ ET SERVI PAR LE SERVEUR</span>
             <h3>Le Voleur de Lune — la scène du voyage</h3>
-            <p>Le navire vole au-dessus des nuages, droit vers la Lune immense : André à la barre, Nino à ses côtés. La première scène du film avec les deux acteurs réunis.</p>
-            <p class="file-meta">Vidéo MP4 · 8 secondes · avec le son</p>
+            <p>Le navire vole au-dessus des nuages, droit vers la Lune immense : André à la barre, Nino à ses côtés. La première scène du film avec les deux acteurs réunis, lue directement depuis le serveur.</p>
+            <p class="file-meta">Vidéo MP4 · 8 secondes · avec le son · servie par Le Serveur de André JM Ninja</p>
             <div class="card-actions">
-              <a class="btn btn-play" href="asset-341829dca1.mp4" download="le-voleur-de-lune-scene-du-voyage.mp4">⬇ Télécharger la scène</a>
+              <button class="btn btn-play" type="button" data-local="asset-341829dca1.mp4" data-title="Le Voleur de Lune — la scène du voyage">▶ Regarder dans le lecteur</button>
+              <a class="btn btn-ghost" href="asset-341829dca1.mp4" download="le-voleur-de-lune-scene-du-voyage.mp4">⬇ Télécharger la scène</a>
             </div>
           </div>
         </div>
 
         <div class="dl-list">
           <article class="dl-card">
-            <video controls preload="metadata" playsinline muted loop>
+            <video controls preload="none" playsinline muted loop>
               <source src="asset-52752177e9.mp4" type="video/mp4" />
             </video>
             <div class="dl-body">
@@ -1499,7 +1602,7 @@
     </main>
 
     <footer>
-      <img class="f-logo" src="asset-ca3ea59f99.webp" alt="" />
+      <img class="f-logo" src="asset-ca3ea59f99.webp" alt="" loading="lazy" decoding="async" />
       <p class="f-title">Le Serveur de André JM Ninja</p>
       <p>Les films d'André JM — avec Nino, Léa et Léo. Tous les films sont en français.</p>
       <p>La série « La Carte au Trésor » est aussi sur la chaîne YouTube AndréJm Officiel.</p>
@@ -1530,6 +1633,7 @@
         </div>
         <div class="player-frame">
           <iframe id="playerFrame" title="Lecteur vidéo" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <video id="playerVideo" title="Lecteur vidéo du serveur" controls playsinline preload="metadata" style="display:none"></video>
         </div>
       </div>
     </div>
@@ -1538,21 +1642,47 @@
       (function () {
         var overlay = document.getElementById('playerOverlay');
         var frame = document.getElementById('playerFrame');
+        var video = document.getElementById('playerVideo');
         var title = document.getElementById('playerTitle');
         var closeBtn = document.getElementById('playerClose');
         var lastFocus = null;
 
-        function openPlayer(id, label) {
-          lastFocus = document.activeElement;
+        function showOverlay(label) {
           title.textContent = label;
-          frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
           overlay.classList.add('open');
           document.body.style.overflow = 'hidden';
           closeBtn.focus();
         }
+        function stopVideo() {
+          if (!video) return;
+          video.pause();
+          video.removeAttribute('src');
+          video.load();
+          video.style.display = 'none';
+        }
+        function openPlayer(id, label) {
+          lastFocus = document.activeElement;
+          stopVideo();
+          frame.style.display = '';
+          frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+          showOverlay(label);
+        }
+        /* Lecture directe des fichiers hébergés par le serveur, dans le lecteur du site */
+        function openLocal(src, label) {
+          lastFocus = document.activeElement;
+          frame.src = '';
+          frame.style.display = 'none';
+          video.style.display = 'block';
+          video.src = src;
+          showOverlay(label);
+          var p = video.play();
+          if (p && p.catch) p.catch(function () {});
+        }
         function closePlayer() {
           overlay.classList.remove('open');
           frame.src = '';
+          frame.style.display = '';
+          stopVideo();
           document.body.style.overflow = '';
           if (lastFocus && lastFocus.focus) lastFocus.focus();
         }
@@ -1561,6 +1691,12 @@
         for (var i = 0; i < buttons.length; i++) {
           buttons[i].addEventListener('click', function () {
             openPlayer(this.getAttribute('data-youtube'), this.getAttribute('data-title'));
+          });
+        }
+        var localButtons = document.querySelectorAll('[data-local]');
+        for (var j = 0; j < localButtons.length; j++) {
+          localButtons[j].addEventListener('click', function () {
+            openLocal(this.getAttribute('data-local'), this.getAttribute('data-title'));
           });
         }
         closeBtn.addEventListener('click', closePlayer);
@@ -2055,6 +2191,47 @@
           renderReco();
         });
         renderReco();
+      })();
+    </script>
+    <script>
+      (function () {
+        /* ============ Fluidité : décodage asynchrone des images ============ */
+        var imgs = document.querySelectorAll('img');
+        for (var i = 0; i < imgs.length; i++) {
+          if (!imgs[i].getAttribute('decoding')) imgs[i].setAttribute('decoding', 'async');
+        }
+
+        /* ============ Flèches ‹ › de défilement doux des rangées ============ */
+        var rails = document.querySelectorAll('.rail');
+        for (var r = 0; r < rails.length; r++) {
+          (function (rail) {
+            var track = rail.querySelector('.rail-track');
+            if (!track) return;
+            var controls = document.createElement('div');
+            controls.className = 'rail-controls';
+            var prev = document.createElement('button');
+            prev.type = 'button'; prev.className = 'rail-nav-btn'; prev.textContent = '‹';
+            prev.setAttribute('aria-label', 'Faire défiler la rangée vers la gauche');
+            var next = document.createElement('button');
+            next.type = 'button'; next.className = 'rail-nav-btn'; next.textContent = '›';
+            next.setAttribute('aria-label', 'Faire défiler la rangée vers la droite');
+            function step(dir) {
+              var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              track.scrollBy({ left: dir * Math.round(track.clientWidth * 0.85), behavior: reduce ? 'auto' : 'smooth' });
+            }
+            prev.addEventListener('click', function () { step(-1); });
+            next.addEventListener('click', function () { step(1); });
+            controls.appendChild(prev); controls.appendChild(next);
+            var head = rail.querySelector('.rail-head');
+            if (head) head.appendChild(controls);
+            else {
+              var row = document.createElement('div');
+              row.className = 'rail-controls-row';
+              row.appendChild(controls);
+              rail.insertBefore(row, track);
+            }
+          })(rails[r]);
+        }
       })();
     </script>
   </body>
