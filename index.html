@@ -616,6 +616,63 @@
         *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       }
 
+      /* ---------- 📣 Espaces publicitaires — pages du site uniquement, JAMAIS dans le lecteur vidéo ---------- */
+      .ad-slot {
+        position: relative;
+        margin-top: 3.2rem;
+        border: 1.5px dashed rgba(217, 164, 65, .55);
+        border-radius: 16px;
+        background: rgba(217, 164, 65, .05);
+        padding: 1.6rem 1.2rem 1.45rem;
+        text-align: center;
+      }
+      main > .ad-slot:first-child { margin-top: 2.4rem; }
+      .ad-label {
+        position: absolute; top: -.72rem; left: 50%; transform: translateX(-50%);
+        background: var(--bg); padding: 0 .7rem;
+        font-size: .78rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase;
+        color: var(--gold-bright); white-space: nowrap;
+      }
+      .ad-slot-title {
+        font-family: "Cinzel", Georgia, serif; font-weight: 900;
+        font-size: clamp(1.25rem, 4vw, 1.7rem); margin: 0 0 .35rem; color: #f7ecd2;
+      }
+      .ad-slot-text { margin: 0 auto .8rem; color: var(--muted); max-width: 40rem; font-size: .98rem; }
+      .ad-slot-format { margin: 0 0 .9rem; font-size: .82rem; font-weight: 700; letter-spacing: .06em; color: #8f8570; text-transform: uppercase; }
+      .ad-slot-link { color: var(--gold-bright); font-weight: 700; text-decoration: none; }
+      .ad-slot-link:hover, .ad-slot-link:focus-visible { text-decoration: underline; }
+
+      /* ---------- 📣 Publicité & Partenaires ---------- */
+      .partners {
+        background: linear-gradient(165deg, #171106 0%, #05060a 55%, #0b0e18 100%);
+        border: 1px solid rgba(217, 164, 65, .55);
+        border-radius: 20px;
+        padding: 1.6rem 1.3rem 1.8rem;
+        box-shadow: var(--shadow);
+      }
+      .partners .section-head { margin-bottom: 1rem; }
+      .partners .section-head h2 .gold { color: var(--gold-bright); }
+      .partner-guarantee {
+        display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem;
+        background: rgba(229, 9, 20, .12); border: 1px solid rgba(229, 9, 20, .55);
+        border-radius: 14px; padding: .85rem 1rem; margin-bottom: 1.2rem;
+      }
+      .partner-guarantee strong { color: #ff8f8f; font-size: 1.05rem; letter-spacing: .02em; }
+      .partner-guarantee span { color: #ecdfc0; font-size: .95rem; }
+      .partner-formats { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+      @media (min-width: 720px) { .partner-formats { grid-template-columns: repeat(3, 1fr); } }
+      .partner-card {
+        border: 1.5px dashed rgba(217, 164, 65, .5); border-radius: 14px;
+        background: rgba(217, 164, 65, .05); padding: 1.05rem 1.05rem 1.15rem;
+        display: flex; flex-direction: column; gap: .4rem;
+      }
+      .partner-card .ad-mini-label { font-size: .75rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-bright); }
+      .partner-card h3 { font-family: "Cinzel", Georgia, serif; font-size: 1.08rem; margin: 0; line-height: 1.3; }
+      .partner-card p { margin: 0; color: var(--muted); font-size: .93rem; flex: 1; }
+      .partner-card .partner-size { font-size: .82rem; font-weight: 700; letter-spacing: .05em; color: #8f8570; text-transform: uppercase; }
+      .partner-note { margin: 1.2rem 0 0; color: var(--muted); max-width: 52rem; }
+      .partner-note strong { color: #ecdfc0; }
+
       /* ---------- Player overlay ---------- */
       .player-overlay {
         position: fixed; inset: 0; z-index: 50;
@@ -683,11 +740,21 @@
           <a href="#studio">Studio H24</a>
           <a href="#machine">⬇ La Machine</a>
           <a href="#telechargements">Téléchargements</a>
+          <a href="#publicite">📣 Publicité</a>
         </nav>
       </div>
     </header>
 
     <main>
+      <!-- ================= PUBLICITÉ — emplacement réservé n° 1, après l'accueil (hors lecteur) ================= -->
+      <aside class="ad-slot" aria-label="Publicité">
+        <span class="ad-label">Publicité</span>
+        <p class="ad-slot-title">Votre publicité ici</p>
+        <p class="ad-slot-text">Emplacement publicitaire réservé, juste après l'accueil : le code d'une vraie régie publicitaire prendra place dans ce cadre. Aucune publicité pendant les films — jamais dans le lecteur vidéo.</p>
+        <p class="ad-slot-format">Grand bandeau · en tête des pages du site</p>
+        <a class="ad-slot-link" href="#publicite">Devenir partenaire →</a>
+      </aside>
+
       <!-- ================= 🏆 LES MEILLEURS FILMS DU MOMENT ================= -->
       <section id="meilleurs" class="reco-zone top-films">
         <div class="section-head">
@@ -1006,6 +1073,15 @@
           </div>
         </div>
       </section>
+
+      <!-- ================= PUBLICITÉ — emplacement réservé n° 2, entre les rangées (hors lecteur) ================= -->
+      <aside class="ad-slot" aria-label="Publicité">
+        <span class="ad-label">Publicité</span>
+        <p class="ad-slot-title">Votre publicité ici</p>
+        <p class="ad-slot-text">Emplacement publicitaire réservé, entre les rangées de films : le code d'une vraie régie publicitaire prendra place dans ce cadre. Le visionnage, lui, reste 100 % sans publicité.</p>
+        <p class="ad-slot-format">Grand bandeau · entre les sections du site</p>
+        <a class="ad-slot-link" href="#publicite">Devenir partenaire →</a>
+      </aside>
 
       <!-- ================= LA SÉRIE ================= -->
       <section id="serie">
@@ -1656,6 +1732,15 @@
         </div>
       </section>
 
+      <!-- ================= PUBLICITÉ — emplacement réservé n° 3, entre les sections (hors lecteur) ================= -->
+      <aside class="ad-slot" aria-label="Publicité">
+        <span class="ad-label">Publicité</span>
+        <p class="ad-slot-title">Votre publicité ici</p>
+        <p class="ad-slot-text">Emplacement publicitaire réservé, entre les grandes sections du site : le code d'une vraie régie publicitaire prendra place dans ce cadre. Aucune annonce ne coupe ni ne couvre jamais un film.</p>
+        <p class="ad-slot-format">Grand bandeau · entre les sections du site</p>
+        <a class="ad-slot-link" href="#publicite">Devenir partenaire →</a>
+      </aside>
+
       <!-- ================= STUDIO H24 ================= -->
       <section id="studio">
         <div class="section-head">
@@ -1811,6 +1896,48 @@
           </article>
         </div>
       </section>
+
+      <!-- ================= 📣 PUBLICITÉ & PARTENAIRES ================= -->
+      <section id="publicite" class="partners">
+        <div class="section-head">
+          <h2>📣 Publicité &amp; <span class="gold">Partenaires</span></h2>
+          <p>Le site se monétise par des affichages publicitaires dans ses pages : des bandeaux « Publicité » placés entre les sections, comme ceux que tu vois sur cette page. Les annonceurs peuvent y afficher leurs messages, juste à côté des films d'André JM — et soutenir ainsi la création de nouveaux films, tous les jours.</p>
+        </div>
+        <div class="partner-guarantee" role="note">
+          <strong>🚫🎬 ZÉRO PUB DANS LES FILMS</strong>
+          <span>Règle absolue du serveur : aucune publicité dans le lecteur vidéo, aucune coupure pendant le visionnage, aucune annonce par-dessus un film ou une démo. Les publicités vivent uniquement dans les pages du site, entre les sections.</span>
+        </div>
+        <div class="partner-formats">
+          <article class="partner-card">
+            <span class="ad-mini-label">Publicité</span>
+            <h3>Le grand bandeau d'accueil</h3>
+            <p>Le premier emplacement que voient les visiteurs, juste après l'écran d'accueil au grand logo — avant même le classement des meilleurs films du moment.</p>
+            <span class="partner-size">Grand bandeau · haut de page</span>
+          </article>
+          <article class="partner-card">
+            <span class="ad-mini-label">Publicité</span>
+            <h3>Les bandeaux entre les films</h3>
+            <p>Des emplacements entre les rangées et les grandes sections du site — tendances, série, films à venir, téléchargements — là où les visiteurs défilent et reviennent chaque jour.</p>
+            <span class="partner-size">Grand bandeau · entre les sections</span>
+          </article>
+          <article class="partner-card">
+            <span class="ad-mini-label">Publicité</span>
+            <h3>Le bandeau de bas de page</h3>
+            <p>Le dernier mot de la visite : un emplacement juste avant le pied de page, vu par tous ceux qui ont parcouru le site jusqu'au bout.</p>
+            <span class="partner-size">Grand bandeau · bas de page</span>
+          </article>
+        </div>
+        <p class="partner-note"><strong>État actuel, en toute honnêteté :</strong> ces emplacements sont réservés et prêts, mais ils sont encore vides — aucune régie publicitaire n'est branchée pour le moment et le site ne perçoit donc encore aucun revenu publicitaire. Le jour où une vraie régie (par exemple Google AdSense) sera connectée, son code prendra place uniquement dans ces cadres étiquetés « Publicité » — jamais dans le lecteur. Annonceur ou partenaire intéressé ? Fais-toi connaître via la chaîne YouTube « AndréJm Officiel ».</p>
+      </section>
+
+      <!-- ================= PUBLICITÉ — emplacement réservé n° 4, avant le pied de page (hors lecteur) ================= -->
+      <aside class="ad-slot" aria-label="Publicité">
+        <span class="ad-label">Publicité</span>
+        <p class="ad-slot-title">Votre publicité ici</p>
+        <p class="ad-slot-text">Emplacement publicitaire réservé, juste avant le pied de page : le code d'une vraie régie publicitaire prendra place dans ce cadre. Les films, eux, se regardent toujours sans aucune publicité.</p>
+        <p class="ad-slot-format">Grand bandeau · bas de page</p>
+        <a class="ad-slot-link" href="#publicite">Devenir partenaire →</a>
+      </aside>
     </main>
 
     <footer>
@@ -1819,6 +1946,7 @@
       <p>Les films d'André JM — avec Nino, Léa et Léo. Tous les films sont en français.</p>
       <p>Le Serveur de André JM Ninja est le site de cinéma d'André JM (AndréJM) et de Nino — AndréJM et Nino Archangel : les films d'aventure d'André JM, la série La Carte au Trésor et les contes merveilleux s'y regardent en streaming dans le lecteur du site, et les scènes, affiches et films d'André JM s'y téléchargent en téléchargement 100 % légal, uniquement depuis son propre serveur.</p>
       <p>La série « La Carte au Trésor » est aussi sur la chaîne YouTube AndréJm Officiel.</p>
+      <p>Publicité : les annonces s'affichent uniquement dans les pages du site, dans les cadres « Publicité » — jamais dans le lecteur vidéo, jamais pendant les films.</p>
     </footer>
 
     <!-- Démo des films à venir -->
