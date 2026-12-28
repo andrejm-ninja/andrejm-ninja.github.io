@@ -67,9 +67,12 @@
         background: radial-gradient(ellipse 90% 65% at 50% 0%, transparent 30%, rgba(5,6,10,.88) 100%),
                     linear-gradient(to bottom, rgba(5,6,10,.35), rgba(5,6,10,.92));
       }
-      .hero-inner { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; }
+      .hero-inner { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; width: 100%; }
+      /* Écran d'accueil en haut de page : bien présent en ouverture, mais NON fixe — il part avec la page quand on descend */
       .hero .logo {
-        width: min(215px, 50vw);
+        display: block;
+        width: min(340px, 74vw);
+        height: auto;
         margin: 0 auto;
         filter: drop-shadow(0 14px 34px rgba(0,0,0,.75));
       }
@@ -456,6 +459,64 @@
       footer p { margin: .25rem 0; }
       footer .f-title { font-family: "Cinzel", Georgia, serif; font-weight: 700; color: var(--ink); font-size: 1.05rem; }
 
+      /* ---------- ⬇ La Machine de Téléchargement (annuaire 100 % légal) ---------- */
+      .machine {
+        background: linear-gradient(165deg, #0b0e18 0%, #05060a 55%, #101322 100%);
+        border: 1px solid rgba(217, 164, 65, .5);
+        border-radius: 20px;
+        padding: 1.6rem 1.3rem 1.8rem;
+        box-shadow: var(--shadow);
+      }
+      .machine .section-head { margin-bottom: 1rem; }
+      .legal-banner {
+        display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem;
+        background: rgba(46, 160, 67, .14); border: 1px solid rgba(126, 231, 135, .55);
+        border-radius: 14px; padding: .85rem 1rem; margin-bottom: 1.2rem;
+      }
+      .legal-banner strong { color: #7ee787; font-size: 1.05rem; letter-spacing: .02em; }
+      .legal-banner span { color: #d7e8d2; font-size: .95rem; }
+      .machine-tools { display: grid; gap: .8rem; margin-bottom: .4rem; }
+      .machine-search {
+        width: 100%; min-height: 52px;
+        background: #0a0d16; color: #fff;
+        border: 1px solid var(--line); border-radius: 12px;
+        padding: .7rem 1rem; font: inherit; font-size: 1rem;
+      }
+      .machine-search::placeholder { color: #8b8b8b; }
+      .machine-search:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 1px; }
+      .machine-filters { display: flex; flex-wrap: wrap; gap: .55rem; }
+      .machine-status { margin: .7rem 0 1rem; color: var(--muted); font-size: .95rem; }
+      .cat-rows { display: grid; gap: .7rem; }
+      .cat-row {
+        display: grid; grid-template-columns: 104px 1fr; gap: .9rem; align-items: center;
+        background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 14px;
+        padding: .7rem .8rem;
+      }
+      @media (min-width: 720px) { .cat-row { grid-template-columns: 120px 1fr auto; padding: .8rem 1rem; } }
+      .cat-thumb { width: 104px; aspect-ratio: 16/9; border-radius: 9px; overflow: hidden; background: #000; }
+      @media (min-width: 720px) { .cat-thumb { width: 120px; } }
+      .cat-thumb img { width: 100%; height: 100%; object-fit: cover; }
+      .cat-thumb.music-thumb { display: flex; align-items: center; justify-content: center; font-size: 2rem; background: linear-gradient(150deg, #2a1e05, #0a0d16); }
+      .cat-info h3 { margin: 0 0 .2rem; font-family: "Cinzel", Georgia, serif; font-size: 1rem; line-height: 1.3; }
+      .cat-info p { margin: 0; color: var(--muted); font-size: .88rem; }
+      .cat-meta { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .45rem; }
+      .cat-meta span { font-size: .78rem; font-weight: 700; letter-spacing: .03em; border: 1px solid var(--line); border-radius: 999px; padding: .2rem .6rem; color: #e8e8e8; background: rgba(0,0,0,.35); }
+      .type-pill.film { color: #ff8f8f; border-color: rgba(229,9,20,.6); }
+      .type-pill.musique { color: var(--gold-bright); border-color: rgba(217,164,65,.6); }
+      .type-pill.affiche { color: #9ecbff; border-color: rgba(110,160,255,.55); }
+      .cat-action { grid-column: 1 / -1; }
+      @media (min-width: 720px) { .cat-action { grid-column: auto; } }
+      .cat-action .btn { width: 100%; min-height: 52px; font-size: 1rem; white-space: nowrap; }
+      @media (min-width: 720px) { .cat-action .btn { width: auto; } }
+      .btn-dl { background: #2ea043; color: #ffffff; }
+      .btn-dl:hover, .btn-dl:focus-visible { background: #3fb950; }
+      .cat-empty { border: 1px dashed rgba(217,164,65,.55); border-radius: 14px; padding: 1.1rem 1rem; color: var(--muted); text-align: center; }
+      .cat-empty strong { display: block; color: var(--gold-bright); font-family: "Cinzel", Georgia, serif; font-size: 1.05rem; margin-bottom: .3rem; }
+      .music-zone { margin-top: 1.4rem; border-top: 1px solid rgba(217,164,65,.3); padding-top: 1.2rem; }
+      .music-zone h3 { font-family: "Cinzel", Georgia, serif; font-size: 1.2rem; margin: 0 0 .35rem; }
+      .music-zone h3 .gold { color: var(--gold-bright); }
+      .music-zone p { margin: 0; color: var(--muted); max-width: 46rem; }
+
       /* ---------- Bandeau 100 % Serveur ---------- */
       .server-line { margin: 0 auto 1.4rem; max-width: 38rem; color: #e8dcbb; font-size: 1rem; }
       .server-line strong { color: var(--gold-bright); }
@@ -480,6 +541,25 @@
         color: #ff9a9a; font-size: .78rem; font-weight: 800; letter-spacing: .05em;
         padding: .3rem .7rem; border-radius: 999px;
       }
+
+      /* ---------- 🏆 Les meilleurs films du moment (classement de l'algorithme) ---------- */
+      .top-films {
+        margin-top: 2.2rem;
+        background: linear-gradient(165deg, #171106 0%, #05060a 55%, #0b0e18 100%);
+        border: 1px solid rgba(217, 164, 65, .55);
+        border-radius: 20px;
+        padding: 1.6rem 1.3rem 1.8rem;
+        box-shadow: var(--shadow);
+      }
+      .top-films .section-head { margin-bottom: .4rem; }
+      .top-films .section-head h2 .gold { color: var(--gold-bright); }
+      .badge.rank {
+        background: var(--gold-bright); color: #1a1200;
+        border-color: transparent;
+        font-size: .92rem; font-weight: 900;
+        padding: .34rem .75rem;
+      }
+      .top-pct { display: inline-block; align-self: flex-start; font-size: .85rem; font-weight: 800; color: var(--gold-bright); }
 
       /* ---------- Flèches des rangées + fluidité ---------- */
       .rail-track { scroll-behavior: smooth; }
@@ -563,18 +643,32 @@
           <span>De nouveaux films TOUS LES JOURS</span>
         </div>
         <nav class="hero-nav" aria-label="Sommaire du site">
+          <a href="#meilleurs">🏆 Meilleurs films</a>
           <a href="#pour-vous">Pour vous</a>
           <a href="#tendances">Tendances</a>
           <a href="#serie">La série</a>
           <a href="#films">Les films</a>
           <a href="#a-venir">Films à venir</a>
           <a href="#studio">Studio H24</a>
+          <a href="#machine">⬇ La Machine</a>
           <a href="#telechargements">Téléchargements</a>
         </nav>
       </div>
     </header>
 
     <main>
+      <!-- ================= 🏆 LES MEILLEURS FILMS DU MOMENT ================= -->
+      <section id="meilleurs" class="reco-zone top-films">
+        <div class="section-head">
+          <h2>🏆 Les meilleurs films <span class="gold">du moment</span></h2>
+          <p>La sélection vedette du serveur, calculée par l'algorithme de recommandation : il classe les films selon leurs scores « % pour vous », les films que tu ouvres, tes ❤ J'aime et les nouveautés — et le classement se recalcule en direct, pendant ta visite, dès que tu touches un film.</p>
+        </div>
+        <p class="reco-status" id="topFilmsStatus" aria-live="polite">Le classement de départ de l'algorithme : les films les mieux notés du catalogue, les plus populaires en premier. Ouvre un film, mets un ❤ J'aime ou choisis tes univers plus bas : le podium bouge en direct.</p>
+        <div class="rail">
+          <div class="rail-track" id="topFilmsTrack"></div>
+        </div>
+      </section>
+
       <!-- ================= 100 % SERVEUR ================= -->
       <section id="serveur" class="server-band">
         <h2>100 % Serveur — <span class="gold">hébergé et servi ici même</span></h2>
@@ -1516,6 +1610,34 @@
         </div>
       </section>
 
+      <!-- ================= ⬇ LA MACHINE DE TÉLÉCHARGEMENT — 100 % LÉGAL ================= -->
+      <section id="machine" class="machine">
+        <div class="section-head">
+          <h2>⬇ La Machine de <span class="gold">Téléchargement</span></h2>
+          <p>L'annuaire de téléchargement du serveur, dans l'esprit des grandes machines à télécharger — mais uniquement avec les œuvres d'André JM lui-même : ses films, ses affiches et bientôt ses musiques, hébergés et servis par son propre site. Cherche un titre, filtre par type, et appuie sur le gros bouton vert : le fichier arrive directement depuis le serveur.</p>
+        </div>
+        <div class="legal-banner" role="note">
+          <strong>✅ 100 % LÉGAL</strong>
+          <span>Uniquement mes propres films et musiques — tout ce qui se télécharge ici appartient à André JM et est servi par son propre serveur. Aucun contenu d'un autre auteur.</span>
+        </div>
+        <div class="machine-tools">
+          <label class="sr-only" for="machineSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Rechercher un titre dans le catalogue</label>
+          <input class="machine-search" id="machineSearch" type="search" placeholder="🔎 Rechercher un titre… (ex. : Lune, Glaces, Pirates)" autocomplete="off" />
+          <div class="machine-filters" id="machineFilters" role="group" aria-label="Filtrer le catalogue par type">
+            <button class="chip" type="button" data-mfilter="tous" aria-pressed="true">Tous</button>
+            <button class="chip" type="button" data-mfilter="film" aria-pressed="false">🎬 Films</button>
+            <button class="chip" type="button" data-mfilter="musique" aria-pressed="false">🎵 Musique</button>
+            <button class="chip" type="button" data-mfilter="affiche" aria-pressed="false">🖼️ Affiches</button>
+          </div>
+        </div>
+        <p class="machine-status" id="machineStatus" aria-live="polite">Le catalogue complet de la machine : films, affiches et musiques d'André JM.</p>
+        <div class="cat-rows" id="machineRows"></div>
+        <div class="music-zone" id="mes-musiques">
+          <h3>🎵 Mes <span class="gold">musiques</span></h3>
+          <p>C'est l'espace des propres morceaux d'André JM, dans le catalogue de la machine. Il est prêt : dès qu'un morceau d'André est hébergé sur le serveur, il apparaît ici — et dans le filtre « Musique » ci-dessus — avec son format, son poids et son gros bouton ⬇ Télécharger, comme les films et les affiches. Pour le moment, aucun fichier musical n'est encore hébergé sur le serveur : la zone attend ses premiers morceaux.</p>
+        </div>
+      </section>
+
       <!-- ================= TÉLÉCHARGEMENTS ================= -->
       <section id="telechargements">
         <div class="section-head">
@@ -1969,10 +2091,13 @@
         ];
         var TAG_LABELS = { mer: 'la mer', geants: 'les géants', glace: 'la glace', feu: 'le feu', pirates: 'les pirates', magie: 'la magie', creatures: 'les créatures', ciel: 'le ciel', tresor: 'les trésors' };
         var tastes = {};        /* poids par univers, appris pendant la visite */
+        var clicks = {};        /* nombre d'ouvertures par film, pendant la visite */
         var likedKeys = {};     /* films marqués « J'aime » pendant la visite */
         var chipTags = {};      /* univers choisis par les pastilles « J'aime » */
         var lastWatched = null; /* dernier film ouvert par le visiteur */
         var pourVousTrack = document.getElementById('pourVousTrack');
+        var topFilmsTrack = document.getElementById('topFilmsTrack');
+        var topFilmsStatus = document.getElementById('topFilmsStatus');
         var parceQueRail = document.getElementById('parceQueRail');
         var parceQueTrack = document.getElementById('parceQueTrack');
         var parceQueTitle = document.getElementById('parceQueTitle');
@@ -2060,6 +2185,53 @@
           card.appendChild(body);
           return card;
         }
+        /* --- 🏆 Les meilleurs films du moment : le classement de l'algorithme ---
+           Score du moment = score « % pour vous » du film
+           + bonus pour chaque ouverture du film pendant la visite
+           + gros bonus si le visiteur l'a marqué ❤ J'aime
+           + petit bonus pour les nouveautés du catalogue. */
+        function topScore(f) {
+          var s = pctOf(f);
+          s += (clicks[f.key] || 0) * 3;
+          if (likedKeys[f.key]) s += 10;
+          if (f.badge === 'NOUVEAU') s += 3;
+          return s;
+        }
+        function topCard(f, rank) {
+          var card = miniCard(f, 0);
+          var badge = card.querySelector('.badge');
+          badge.className = 'badge rank';
+          badge.textContent = 'N° ' + rank;
+          var body = card.querySelector('.mini-body');
+          var line = document.createElement('span');
+          line.className = 'top-pct';
+          var txt = pctOf(f) + ' % pour vous';
+          if (f.badge === 'NOUVEAU') txt += ' · Nouveauté';
+          if (likedKeys[f.key]) txt += ' · ❤ Ton J\u2019aime';
+          if (clicks[f.key]) txt += ' · Ouvert ' + clicks[f.key] + ' fois';
+          line.textContent = txt;
+          body.insertBefore(line, body.querySelector('.btn'));
+          return card;
+        }
+        function renderTopFilms() {
+          if (!topFilmsTrack) return;
+          var ranked = CATALOG.slice();
+          ranked.sort(function (a, b) {
+            var d = topScore(b) - topScore(a);
+            if (d !== 0) return d;
+            var dp = b.pop - a.pop;
+            return dp !== 0 ? dp : pctOf(b) - pctOf(a);
+          });
+          topFilmsTrack.textContent = '';
+          var top = ranked.slice(0, 6);
+          for (var i = 0; i < top.length; i++) topFilmsTrack.appendChild(topCard(top[i], i + 1));
+          if (topFilmsStatus) {
+            var interacted = Object.keys(clicks).length > 0 || Object.keys(likedKeys).some(function (k) { return likedKeys[k]; }) || Object.keys(tastes).some(function (t) { return tastes[t] > 0; });
+            if (interacted) {
+              topFilmsStatus.textContent = "Classement recalculé en direct par l'algorithme : « " + top[0].title + " » mène le podium avec " + pctOf(top[0]) + " % pour vous. Continue d'ouvrir des films et de mettre des ❤ J'aime : le classement bouge sous tes yeux.";
+            }
+          }
+        }
         function renderReco() {
           /* --- Rangée « Pour vous » : reclassée en direct selon les goûts --- */
           var activeChips = Object.keys(chipTags).filter(function (t) { return chipTags[t]; });
@@ -2102,6 +2274,8 @@
             for (var j = 0; j < sim.length; j++) parceQueTrack.appendChild(miniCard(sim[j].f, pctOf(sim[j].f)));
             parceQueRail.hidden = sim.length === 0;
           }
+          /* --- Le podium « Meilleurs films du moment » suit le même algorithme --- */
+          renderTopFilms();
         }
         /* --- Observation des clics sur tout le catalogue (hors rangées générées) --- */
         document.addEventListener('click', function (e) {
@@ -2116,6 +2290,7 @@
             if ((demoKey && CATALOG[i].demo === demoKey) || (ytId && CATALOG[i].yt === ytId)) { film = CATALOG[i]; break; }
           }
           if (!film) return;
+          clicks[film.key] = (clicks[film.key] || 0) + 1;
           for (var k = 0; k < film.tags.length; k++) tastes[film.tags[k]] = (tastes[film.tags[k]] || 0) + 1;
           lastWatched = film;
           renderReco();
@@ -2222,6 +2397,160 @@
             }
           })(rails[r]);
         }
+      })();
+    </script>
+    <script>
+      (function () {
+        /* ================= ⬇ La Machine de Téléchargement — catalogue 100 % légal =================
+           Uniquement les œuvres d'André JM, hébergées par son propre site.
+           Chaque bouton ⬇ pointe vers le vrai fichier servi par le serveur.
+           Aucun fichier musical n'est inventé : la zone Musique attend ses morceaux. */
+        var MACHINE = [
+          { t: "Le Voleur de Lune — la scène du voyage", type: "film", fmt: "MP4 · Vidéo · 8 s · avec le son", ko: 6840, file: "asset-341829dca1.mp4", dl: "le-voleur-de-lune-scene-du-voyage.mp4", img: "asset-824e739332.webp", d: "André à la barre, Nino à ses côtés : le navire vole au-dessus des nuages, droit vers la Lune. La première scène du film, avec les deux acteurs réunis." },
+          { t: "Le Voleur de Lune — l'affiche animée", type: "film", fmt: "MP4 · Vidéo · 5 s", ko: 1824, file: "asset-52752177e9.mp4", dl: "le-voleur-de-lune-affiche-animee.mp4", img: "asset-824e739332.webp", d: "L'affiche du film qui prend vie : le navire avance vers la Lune, André et Nino à bord." },
+          { t: "Épisode 3 — L'Île en Forme de Crâne", type: "film", fmt: "Streaming · lecteur du site", ko: 0, yt: "de8Ujwowv8s", img: "asset-acb307c92a.jpg", d: "Le mégalodon de diamant garde un coffre magique et sa lampe à frotter. Fichier trop lourd pour le téléchargement direct : il se regarde dans le lecteur du serveur." },
+          { t: "Épisode 1 — Le Diamant de l'Île des Géants", type: "film", fmt: "Streaming · lecteur du site", ko: 0, yt: "3h3AVaTPdJ4", img: "asset-15c7cd7a94.jpg", d: "Tout commence par une carte mystérieuse et un temple perdu. Fichier trop lourd pour le téléchargement direct : il se regarde dans le lecteur du serveur." },
+          { t: "Épisode 2 — L'Île-Crâne", type: "film", fmt: "Streaming · lecteur du site", ko: 0, yt: "zqD8yTkghRc", img: "asset-29ca3d8dc5.jpg", d: "Pirates, mer déchaînée et trésor sous les flots. Fichier trop lourd pour le téléchargement direct : il se regarde dans le lecteur du serveur." },
+          { t: "Affiche — Le Voleur de Lune", type: "affiche", fmt: "WEBP · Image · 2048 × 1152", ko: 727, file: "asset-824e739332.webp", dl: "affiche-le-voleur-de-lune.webp", img: "asset-824e739332.webp", d: "L'affiche officielle du film, en grand format." },
+          { t: "Le logo Ninja — AndréJM et Nino Archangel", type: "affiche", fmt: "WEBP · Image", ko: 364, file: "asset-ca3ea59f99.webp", dl: "logo-andrejm-ninja.webp", img: "asset-ca3ea59f99.webp", d: "André et Nino en ninjas masqués, ailes d'ange déployées : l'emblème officiel du serveur, en pleine qualité." },
+          { t: "Affiche — Le Monde des Géants", type: "affiche", fmt: "WEBP · Image", ko: 964, file: "asset-83dbf4fee2.webp", dl: "affiche-le-monde-des-geants.webp", img: "asset-83dbf4fee2.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — Le Palais du Diamant", type: "affiche", fmt: "WEBP · Image", ko: 756, file: "asset-f2b5b6590e.webp", dl: "affiche-le-palais-du-diamant.webp", img: "asset-f2b5b6590e.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — Les Chevaux de Cristal", type: "affiche", fmt: "WEBP · Image", ko: 914, file: "asset-dbb6fa9b22.webp", dl: "affiche-les-chevaux-de-cristal.webp", img: "asset-dbb6fa9b22.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — Jack le Magicien", type: "affiche", fmt: "WEBP · Image", ko: 842, file: "asset-43df796a9f.webp", dl: "affiche-jack-le-magicien.webp", img: "asset-43df796a9f.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — La Reine des Glaces", type: "affiche", fmt: "WEBP · Image", ko: 790, file: "asset-c53306f0d3.webp", dl: "affiche-la-reine-des-glaces.webp", img: "asset-c53306f0d3.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — La Reine de Feux", type: "affiche", fmt: "WEBP · Image", ko: 976, file: "asset-f85737f5b6.webp", dl: "affiche-la-reine-de-feux.webp", img: "asset-f85737f5b6.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — L'Île des Pirates", type: "affiche", fmt: "WEBP · Image", ko: 707, file: "asset-c16b496ae3.webp", dl: "affiche-ile-des-pirates.webp", img: "asset-c16b496ae3.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — L'Île des Sables d'Or", type: "affiche", fmt: "WEBP · Image", ko: 887, file: "asset-653c6c2526.webp", dl: "affiche-ile-des-sables-dor.webp", img: "asset-653c6c2526.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — Le Mégalodon de Diamant", type: "affiche", fmt: "WEBP · Image", ko: 893, file: "asset-18020b40f3.webp", dl: "affiche-megalodon-de-diamant.webp", img: "asset-18020b40f3.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — Le Fleuve du Crocodile Géant", type: "affiche", fmt: "WEBP · Image", ko: 1037, file: "asset-737a009668.webp", dl: "affiche-fleuve-du-crocodile-geant.webp", img: "asset-737a009668.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — L'Île des Tortues Géantes", type: "affiche", fmt: "WEBP · Image", ko: 889, file: "asset-c34321cc5c.webp", dl: "affiche-ile-des-tortues-geantes.webp", img: "asset-c34321cc5c.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — L'Île des Étoiles", type: "affiche", fmt: "WEBP · Image", ko: 686, file: "asset-5579002e15.webp", dl: "affiche-ile-des-etoiles.webp", img: "asset-5579002e15.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — Le Jardin des Quatre Saisons", type: "affiche", fmt: "WEBP · Image", ko: 868, file: "asset-360f8e6f71.webp", dl: "affiche-jardin-des-quatre-saisons.webp", img: "asset-360f8e6f71.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — Le Chant de la Baleine des Abysses", type: "affiche", fmt: "WEBP · Image", ko: 739, file: "asset-d0563eb009.webp", dl: "affiche-chant-de-la-baleine.webp", img: "asset-d0563eb009.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — Le Dragon des Nuages", type: "affiche", fmt: "WEBP · Image", ko: 701, file: "asset-b0b2fbe9cc.webp", dl: "affiche-dragon-des-nuages.webp", img: "asset-b0b2fbe9cc.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — Le Royaume des Méduses Lumineuses", type: "affiche", fmt: "WEBP · Image", ko: 893, file: "asset-8544a0f437.webp", dl: "affiche-royaume-des-meduses.webp", img: "asset-8544a0f437.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — Le Lac des Lanternes Volantes", type: "affiche", fmt: "WEBP · Image", ko: 638, file: "asset-bc316dd127.webp", dl: "affiche-lac-des-lanternes.webp", img: "asset-bc316dd127.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — Le Temple du Soleil Levant", type: "affiche", fmt: "WEBP · Image", ko: 577, file: "asset-e1f91c1cec.webp", dl: "affiche-temple-du-soleil-levant.webp", img: "asset-e1f91c1cec.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — La Cascade qui Monte au Ciel", type: "affiche", fmt: "WEBP · Image", ko: 1003, file: "asset-025e3bf41e.webp", dl: "affiche-cascade-qui-monte-au-ciel.webp", img: "asset-025e3bf41e.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — Le Géant de Neige", type: "affiche", fmt: "WEBP · Image", ko: 857, file: "asset-dbd2243ef7.webp", dl: "affiche-geant-de-neige.webp", img: "asset-dbd2243ef7.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — Le Labyrinthe des Quatre Vents", type: "affiche", fmt: "WEBP · Image", ko: 769, file: "asset-85b8eac27b.webp", dl: "affiche-labyrinthe-des-quatre-vents.webp", img: "asset-85b8eac27b.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — La Vallée des Échos", type: "affiche", fmt: "WEBP · Image", ko: 749, file: "asset-4f6750aaeb.webp", dl: "affiche-vallee-des-echos.webp", img: "asset-4f6750aaeb.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — L'Île des Papillons Géants", type: "affiche", fmt: "WEBP · Image", ko: 986, file: "asset-35fd6becb9.webp", dl: "affiche-ile-des-papillons-geants.webp", img: "asset-35fd6becb9.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — Le Grand Arbre des Cieux", type: "affiche", fmt: "WEBP · Image", ko: 1027, file: "asset-35be8b4a07.webp", dl: "affiche-grand-arbre-des-cieux.webp", img: "asset-35be8b4a07.webp", d: "L'affiche officielle du film à venir." },
+          { t: "Affiche — L'Île des Fleurs Géantes", type: "affiche", fmt: "JPG · Image", ko: 154, file: "asset-4d2dd22323.jpg", dl: "affiche-ile-des-fleurs-geantes.jpg", img: "asset-4d2dd22323.jpg", d: "L'affiche officielle du film en préparation." },
+          { t: "Affiche — La Tour aux Cheveux d'Or", type: "affiche", fmt: "JPG · Image", ko: 212, file: "asset-fa9aa199eb.jpg", dl: "affiche-la-tour-aux-cheveux-dor.jpg", img: "asset-fa9aa199eb.jpg", d: "L'affiche officielle du film en préparation." }
+        ];
+        var TYPE_LABEL = { film: "🎬 FILM", musique: "🎵 MUSIQUE", affiche: "🖼️ AFFICHE" };
+        var rowsEl = document.getElementById('machineRows');
+        var statusEl = document.getElementById('machineStatus');
+        var searchEl = document.getElementById('machineSearch');
+        var filterBtns = document.querySelectorAll('[data-mfilter]');
+        var curFilter = 'tous';
+        if (!rowsEl || !searchEl) return;
+
+        function fmtSize(ko) {
+          if (!ko) return '';
+          if (ko >= 1000) return (ko / 1024).toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' Mo';
+          return ko + ' Ko';
+        }
+        function norm(s) {
+          return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+        function makeRow(item) {
+          var row = document.createElement('article');
+          row.className = 'cat-row';
+          var thumb = document.createElement('div');
+          thumb.className = 'cat-thumb';
+          var im = document.createElement('img');
+          im.src = item.img; im.alt = ''; im.loading = 'lazy';
+          thumb.appendChild(im);
+          row.appendChild(thumb);
+          var info = document.createElement('div');
+          info.className = 'cat-info';
+          var h = document.createElement('h3'); h.textContent = item.t;
+          var p = document.createElement('p'); p.textContent = item.d;
+          var meta = document.createElement('div');
+          meta.className = 'cat-meta';
+          var pill = document.createElement('span');
+          pill.className = 'type-pill ' + item.type; pill.textContent = TYPE_LABEL[item.type];
+          meta.appendChild(pill);
+          var f = document.createElement('span'); f.textContent = item.fmt; meta.appendChild(f);
+          var sz = fmtSize(item.ko);
+          if (sz) { var s = document.createElement('span'); s.textContent = sz; meta.appendChild(s); }
+          var src = document.createElement('span'); src.textContent = 'Servi par le serveur'; meta.appendChild(src);
+          info.appendChild(h); info.appendChild(p); info.appendChild(meta);
+          row.appendChild(info);
+          var act = document.createElement('div');
+          act.className = 'cat-action';
+          if (item.file) {
+            var a = document.createElement('a');
+            a.className = 'btn btn-dl'; a.href = item.file; a.setAttribute('download', item.dl);
+            a.textContent = '⬇ Télécharger';
+            act.appendChild(a);
+          } else if (item.yt) {
+            var b = document.createElement('button');
+            b.type = 'button'; b.className = 'btn btn-play';
+            b.setAttribute('data-youtube', item.yt); b.setAttribute('data-title', item.t);
+            b.textContent = '▶ Regarder';
+            b.addEventListener('click', function () {
+              var all = document.querySelectorAll('[data-youtube="' + item.yt + '"]');
+              for (var i = 0; i < all.length; i++) { if (all[i] !== b) { all[i].click(); return; } }
+            });
+            act.appendChild(b);
+          }
+          row.appendChild(act);
+          return row;
+        }
+        function makeMusicEmpty() {
+          var box = document.createElement('div');
+          box.className = 'cat-empty';
+          var st = document.createElement('strong'); st.textContent = '🎵 Mes musiques — bientôt ici';
+          var tx = document.createElement('span');
+          tx.textContent = "Aucun morceau n'est encore hébergé sur le serveur. Dès qu'André ajoute ses propres musiques, elles apparaissent dans cette liste avec leur bouton ⬇ Télécharger.";
+          box.appendChild(st); box.appendChild(tx);
+          return box;
+        }
+        function makeNoResult(q) {
+          var box = document.createElement('div');
+          box.className = 'cat-empty';
+          var st = document.createElement('strong'); st.textContent = 'Aucun résultat';
+          var tx = document.createElement('span');
+          tx.textContent = 'Rien dans le catalogue ne correspond à « ' + q + ' ». Essaie un autre mot du titre — par exemple Lune, Glaces ou Pirates.';
+          box.appendChild(st); box.appendChild(tx);
+          return box;
+        }
+        function renderMachine() {
+          var q = norm(searchEl.value.trim());
+          rowsEl.textContent = '';
+          var shown = 0;
+          for (var i = 0; i < MACHINE.length; i++) {
+            var it = MACHINE[i];
+            if (curFilter !== 'tous' && it.type !== curFilter) continue;
+            if (q && norm(it.t).indexOf(q) === -1) continue;
+            rowsEl.appendChild(makeRow(it));
+            shown++;
+          }
+          if (curFilter === 'musique' || curFilter === 'tous') {
+            if (!q) { rowsEl.appendChild(makeMusicEmpty()); }
+          }
+          if (shown === 0 && curFilter !== 'musique') {
+            if (!(curFilter === 'tous' && q)) rowsEl.appendChild(makeNoResult(searchEl.value.trim()));
+            else if (q) { rowsEl.textContent = ''; rowsEl.appendChild(makeNoResult(searchEl.value.trim())); }
+          }
+          var label = curFilter === 'tous' ? 'le catalogue complet' : (curFilter === 'film' ? 'les films' : (curFilter === 'musique' ? 'la musique' : 'les affiches'));
+          statusEl.textContent = shown === 0 && curFilter === 'musique'
+            ? "La zone Musique de la machine : l'espace des morceaux d'André JM, prêt à recevoir ses premiers fichiers."
+            : shown + (shown > 1 ? ' fichiers affichés' : ' fichier affiché') + ' dans ' + label + ' — 100 % légal, uniquement les œuvres d\u2019André JM, servies par son serveur.';
+        }
+        searchEl.addEventListener('input', renderMachine);
+        for (var k = 0; k < filterBtns.length; k++) {
+          filterBtns[k].addEventListener('click', function () {
+            curFilter = this.getAttribute('data-mfilter');
+            for (var m = 0; m < filterBtns.length; m++) filterBtns[m].setAttribute('aria-pressed', filterBtns[m] === this ? 'true' : 'false');
+            renderMachine();
+          });
+        }
+        renderMachine();
       })();
     </script>
   </body>
