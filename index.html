@@ -4,7 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/png" sizes="32x32" href="asset-4912022978.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="asset-aad2773b15.png" />
+    <!-- 📲 Application installable (web app) : même site, installé comme une app sur Android et iPhone, sans passer par une boutique -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="André JM Ninja" />
+    <link rel="apple-touch-icon" sizes="180x180" href="asset-fe7f97e922.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="asset-c01a980b0c.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="asset-e93a0c6eb5.png" />
     <title>Le Serveur de André JM Ninja — Films en streaming et téléchargement | AndréJM et Nino Archangel</title>
     <meta name="description" content="Le Serveur de André JM Ninja : le site de cinéma d'André JM (AndréJM) et Nino — AndréJM et Nino Archangel. Regardez les films d'aventure d'André JM et la série La Carte au Trésor en streaming dans le lecteur du site, et téléchargez ses films, ses affiches et ses scènes en téléchargement 100 % légal. Films en français, pour toute la famille, avec Léa et Léo." />
     <meta name="keywords" content="André JM, AndréJM, Nino, AndréJM et Nino Archangel, Le Serveur de André JM Ninja, La Carte au Trésor, films, streaming, téléchargement, films en streaming, films à télécharger, cinéma, série d'aventure, films en français" />
@@ -18,12 +29,12 @@
     <meta property="og:title" content="Le Serveur de André JM Ninja — Films en streaming et téléchargement | AndréJM et Nino Archangel" />
     <meta property="og:description" content="Les films d'André JM et Nino, la série La Carte au Trésor : streaming dans le lecteur du site et téléchargement 100 % légal, entièrement en français." />
     <meta property="og:url" content="https://andrejm-ninja.github.io/" />
-    <meta property="og:image" content="https://andrejm-ninja.github.io/assets/logo-ninja.webp" />
+    <meta property="og:image" content="https://andrejm-ninja.github.io/asset-ca3ea59f99.webp" />
     <meta property="og:image:alt" content="Logo du Serveur de André JM Ninja : André JM et Nino en ninjas masqués, avec de grandes ailes d'ange blanches, dans un cadre doré" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Le Serveur de André JM Ninja — Films en streaming et téléchargement | AndréJM et Nino Archangel" />
     <meta name="twitter:description" content="Les films d'André JM et Nino, la série La Carte au Trésor : streaming et téléchargement 100 % légal, entièrement en français." />
-    <meta name="twitter:image" content="https://andrejm-ninja.github.io/assets/logo-ninja.webp" />
+    <meta name="twitter:image" content="https://andrejm-ninja.github.io/asset-ca3ea59f99.webp" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -673,6 +684,26 @@
       .partner-note { margin: 1.2rem 0 0; color: var(--muted); max-width: 52rem; }
       .partner-note strong { color: #ecdfc0; }
 
+      /* ---------- 📲 L'application du serveur (web app installable) ---------- */
+      .app-band {
+        background: linear-gradient(165deg, #0b0e18 0%, #05060a 55%, #171106 100%);
+        border: 1px solid rgba(217, 164, 65, .55);
+        border-radius: 20px;
+        padding: 1.6rem 1.3rem 1.8rem;
+        box-shadow: var(--shadow);
+        display: grid; gap: 1.2rem; grid-template-columns: 1fr; align-items: center;
+      }
+      @media (min-width: 720px) { .app-band { grid-template-columns: auto 1fr auto; gap: 1.6rem; } }
+      .app-band .app-icon { width: 104px; height: 104px; border-radius: 24px; box-shadow: 0 14px 34px rgba(0,0,0,.6); justify-self: center; }
+      .app-band h2 { font-family: "Cinzel", Georgia, serif; font-weight: 900; font-size: clamp(1.35rem, 4.5vw, 1.9rem); margin: 0 0 .4rem; }
+      .app-band h2 .gold { color: var(--gold-bright); }
+      .app-band p { margin: 0; color: var(--muted); max-width: 42rem; }
+      .app-band p strong { color: #ecdfc0; }
+      .app-install-btn { justify-self: center; white-space: nowrap; }
+      .app-steps { margin: .8rem 0 0; color: var(--muted); font-size: .92rem; }
+      .app-steps strong { color: #ecdfc0; }
+      .app-installed-note { margin: .8rem 0 0; color: #7ee787; font-weight: 700; font-size: .95rem; }
+
       /* ---------- Player overlay ---------- */
       .player-overlay {
         position: fixed; inset: 0; z-index: 50;
@@ -741,6 +772,7 @@
           <a href="#machine">⬇ La Machine</a>
           <a href="#telechargements">Téléchargements</a>
           <a href="#publicite">📣 Publicité</a>
+          <a href="#app">📲 L'application</a>
         </nav>
       </div>
     </header>
@@ -754,6 +786,19 @@
         <p class="ad-slot-format">Grand bandeau · en tête des pages du site</p>
         <a class="ad-slot-link" href="#publicite">Devenir partenaire →</a>
       </aside>
+
+      <!-- ================= 📲 L'APPLICATION — le même site, installé comme une app ================= -->
+      <section id="app" class="app-band">
+        <img class="app-icon" src="asset-aad2773b15.png" alt="Icône de l'application : le logo d'André JM et Nino en ninjas aux ailes d'ange, dans un cadre doré" width="192" height="192" />
+        <div>
+          <h2>📲 L'application <span class="gold">André JM Ninja</span></h2>
+          <p>Le même site complet — catalogue, streaming, Machine de Téléchargement et espaces publicitaires — <strong>s'installe comme une application sur Android et sur iPhone, directement depuis le navigateur, sans passer par une boutique</strong>. Une fois installée, elle s'ouvre en plein écran depuis l'écran d'accueil, avec le logo ninja comme icône.</p>
+          <p><strong>Dans l'application aussi : des pubs calmes, affichées dans les pages comme sur le site — jamais de pub qui s'ouvre, jamais pendant les films.</strong> Aucune pub qui s'ouvre toute seule, aucun pop-up, aucun plein écran publicitaire : rien ne gêne la navigation ni le visionnage.</p>
+          <p class="app-steps" id="appSteps"><strong>Sur Android :</strong> touche le bouton « Installer l'application ». <strong>Sur iPhone :</strong> touche le bouton Partager du navigateur, puis « Sur l'écran d'accueil ».</p>
+          <p class="app-installed-note" id="appInstalledNote" hidden>✅ L'application est déjà installée sur cet appareil : tu la retrouves sur ton écran d'accueil, avec le logo ninja.</p>
+        </div>
+        <button class="btn btn-play btn-xl app-install-btn" id="appInstallBtn" type="button">📲 Installer l'application</button>
+      </section>
 
       <!-- ================= 🏆 LES MEILLEURS FILMS DU MOMENT ================= -->
       <section id="meilleurs" class="reco-zone top-films">
@@ -2824,6 +2869,50 @@
           });
         }
         renderMachine();
+      })();
+    </script>
+    <script>
+      /* 📲 Installation de l'application (web app) : bouton d'installation Android + aide iPhone */
+      (function () {
+        var btn = document.getElementById('appInstallBtn');
+        var note = document.getElementById('appInstalledNote');
+        var steps = document.getElementById('appSteps');
+        if (!btn) return;
+        var deferredPrompt = null;
+
+        function markInstalled() {
+          btn.hidden = true;
+          if (note) note.hidden = false;
+        }
+        /* Déjà ouverte comme une application installée ? */
+        var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+        if (standalone) { markInstalled(); return; }
+
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          deferredPrompt = e;
+        });
+        window.addEventListener('appinstalled', function () {
+          deferredPrompt = null;
+          markInstalled();
+        });
+
+        btn.addEventListener('click', function () {
+          if (deferredPrompt) {
+            var showInstall = deferredPrompt['prompt'];
+            showInstall.call(deferredPrompt);
+            deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+            return;
+          }
+          /* Pas d'invite automatique (iPhone, ou navigateur sans invite) : on montre les étapes d'installation manuelle */
+          if (steps) {
+            var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            steps.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+            steps.style.transition = 'color .3s ease';
+            steps.style.color = '#f2c66d';
+            setTimeout(function () { steps.style.color = ''; }, 2600);
+          }
+        });
       })();
     </script>
   </body>
