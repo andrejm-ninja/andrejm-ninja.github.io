@@ -203,7 +203,7 @@
       '<label for="angeMdp">Mot de passe</label>' +
       '<input id="angeMdp" name="password" type="password" autocomplete="current-password" required placeholder="Votre mot de passe">' +
       '<button class="principal" type="submit" id="angeValider">Se connecter</button>' +
-      '<button class="bascule" type="button" id="angeBascule"></button>' +
+      '<button class="bascule" type="button" id="angeBascule"></button>' +       '<button class="bascule" type="button" id="angeOubli">Mot de passe oublié / réinitialiser sur cet appareil</button>' +
       '<p class="msg" id="angeMsg" aria-live="polite"></p>' +
       '<p class="note">👼 Si votre compte a l’abonnement Ange Premium, tout est débloqué dès la connexion, sans cadenas. Votre compte et votre mot de passe (haché) restent sur cet appareil et ne sont jamais envoyés.</p>' +
       '</form>';
@@ -216,15 +216,15 @@
     if (dernier && dernier.email) email.value = dernier.email;
     if (dernier && dernier.nom) nom.value = dernier.nom;
     function majMode() {
-      var creation = mode === 'creation';
-      document.getElementById('angeTitre').textContent = creation ? 'Créer un compte' : 'Se connecter';
-      document.getElementById('angeSous').textContent = enAttente
+      var creation = mode === 'creation' || mode === 'reinitialisation';
+      document.getElementById('angeTitre').textContent = mode === 'reinitialisation' ? 'Réinitialiser le mot de passe' : (creation ? 'Créer un compte' : 'Se connecter');
+      document.getElementById('angeSous').textContent = mode === 'reinitialisation' ? 'Choisissez un nouveau mot de passe pour ce compte sur cet appareil. Votre abonnement Ange Premium attaché à cet e-mail est conservé, sans repayer.' : (enAttente
         ? '🎉 Merci ! Votre paiement Ange Premium est reçu. Créez votre compte (ou connectez-vous) : le Premium sera attaché à ce compte, fixe à chaque connexion.'
         : (creation
           ? 'Créez votre compte sur cet appareil, puis le catalogue s’ouvre.'
-          : 'Connectez-vous avec votre compte : si vous avez Ange Premium, tout est débloqué.');
+          : 'Connectez-vous avec votre compte : si vous avez Ange Premium, tout est débloqué.')); 
       document.getElementById('angeNomBloc').style.display = creation ? '' : 'none';
-      document.getElementById('angeValider').textContent = creation ? 'Créer mon compte et entrer' : 'Se connecter';
+      document.getElementById('angeValider').textContent = mode === 'reinitialisation' ? 'Réinitialiser et entrer' : (creation ? 'Créer mon compte et entrer' : 'Se connecter');
       document.getElementById('angeBascule').textContent = creation
         ? 'Vous avez déjà un compte ? Se connecter'
         : 'Nouveau ici ? Créer un compte';
@@ -232,11 +232,11 @@
     }
     majMode();
     document.getElementById('angeBascule').addEventListener('click', function () {
-      mode = mode === 'creation' ? 'connexion' : 'creation';
+      mode = mode === 'connexion' ? 'creation' : 'connexion';
       msg.textContent = '';
       majMode();
     });
-    document.getElementById('angeForm').addEventListener('submit', function (ev) {
+    document.getElementById('angeOubli').addEventListener('click', function () { mode = 'reinitialisation'; msg.textContent = ''; majMode(); mdp.value = ''; mdp.focus(); });     document.getElementById('angeForm').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var em = norm(email.value);
       var motDePasse = mdp.value || '';
@@ -247,7 +247,7 @@
         msg.textContent = '⚠️ Mot de passe : 4 caractères minimum.'; return;
       }
       var comptes = lire(K.comptes, {});
-      var existant = comptes[em];
+      var existant = comptes[em]; var ancienSansMdp = !existant || !existant.empreinte || !existant.sel; var connuAvant = estPremium(em) || (compteAvant && norm(compteAvant.email) === em) || (dernier && norm(dernier.email) === em);
       function entrer(nomCompte) {
         if (lire(K.attente, null)) { ajouterPremium(em); effacer(K.attente); }
         if (estPremium(em)) ajouterPremium(em);
@@ -263,15 +263,15 @@
         if (gate) gate.style.display = 'none';
         window.scrollTo(0, 0);
       }
-      if (mode === 'creation') {
-        if (existant) {
+      if (mode === 'creation' || mode === 'reinitialisation' || (ancienSansMdp && connuAvant)) {
+        if (existant && mode === 'creation') {
           msg.textContent = 'ℹ️ Ce compte existe déjà sur cet appareil : connectez-vous avec votre mot de passe.';
           mode = 'connexion'; majMode(); return;
         }
         var sel = selAleatoire();
         empreinte(sel, motDePasse).then(function (h) {
           comptes[em] = {
-            nom: nom.value.trim() || em.split('@')[0],
+            nom: nom.value.trim() || (existant && existant.nom) || em.split('@')[0],
             sel: sel, empreinte: h,
             premium: estPremium(em) || !!lire(K.attente, null),
             creeLe: Date.now()
@@ -286,7 +286,7 @@
         }
         empreinte(existant.sel, motDePasse).then(function (h) {
           if (h !== existant.empreinte) {
-            msg.textContent = '⚠️ Mot de passe incorrect pour ce compte.'; return;
+            msg.textContent = '⚠️ Mot de passe incorrect pour ce compte. Cliquez sur « Mot de passe oublié / réinitialiser sur cet appareil » ci-dessous : votre Premium attaché à cet e-mail sera conservé, sans repayer.'; return;
           }
           entrer(existant.nom);
         });
