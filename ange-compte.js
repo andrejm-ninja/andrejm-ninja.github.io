@@ -117,12 +117,12 @@
     if (premium) {
       if (!a || !a.actif || norm(a.email) !== norm(s.email)) {
         ecrire(K.actif, { actif: true, email: norm(s.email), date: new Date().toISOString() });
-        location.replace(location.pathname + location.hash);
+        history.replaceState(null, '', location.pathname); location.reload();
         return true;
       }
     } else if (a) {
       effacer(K.actif);
-      location.replace(location.pathname + location.hash);
+      history.replaceState(null, '', location.pathname); location.reload();
       return true;
     }
     return false;
@@ -149,7 +149,7 @@
     '#angeLogin .bascule{width:100%;margin-top:14px;padding:10px;border:0;background:none;color:#f5c542;font-size:15px;cursor:pointer;text-decoration:underline}' +
     '#angeLogin .msg{min-height:22px;margin-top:14px;text-align:center;line-height:1.4}' +
     '#angeLogin .note{margin-top:16px;font-size:13px;color:#b9b2a2;text-align:center;line-height:1.5}' +
-    '#angeBarre{position:fixed;top:10px;right:10px;z-index:99998;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;max-width:94vw;background:rgba(15,13,10,.94);border:1px solid #d4af37;border-radius:999px;padding:8px 12px;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.55)}' +
+    '#angeBarre{position:fixed;top:76px;right:10px;z-index:99998;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;max-width:94vw;background:rgba(15,13,10,.94);border:1px solid #d4af37;border-radius:999px;padding:8px 12px;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.55)}' +
     '#angeBarre .avatar{width:32px;height:32px;border-radius:50%;background:#c0392b;display:flex;align-items:center;justify-content:center;font-weight:800}' +
     '#angeBarre .badge{color:#ffe9a8;font-weight:700}' +
     '#angeBarre button{border:1px solid #f5c542;background:none;color:#f5c542;border-radius:999px;padding:7px 12px;cursor:pointer;font-weight:700}';
@@ -159,11 +159,11 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function fermerPorte() { document.documentElement.classList.add('ange-ferme'); document.body.style.overflow = 'hidden'; Array.prototype.forEach.call(document.body.children, function (el) { if (el.id !== 'angeLogin') { el.inert = true; el.setAttribute('aria-hidden', 'true'); } }); }   function ouvrirPorte() { document.documentElement.classList.remove('ange-ferme'); document.body.style.overflow = ''; Array.prototype.forEach.call(document.body.children, function (el) { el.inert = false; el.removeAttribute('aria-hidden'); }); }   function masquerPaiementSiPremium(s) { if (!s || !estPremium(s.email)) return; var sec = document.getElementById('abonnement'); if (sec) sec.style.display = 'none'; document.querySelectorAll('a[href*="buy.stripe.com"], a[href="#abonnement"]').forEach(function (a) { a.style.display = 'none'; }); }   function deconnexion() {
+  function fermerPorte() { document.documentElement.classList.add('ange-ferme'); document.body.style.overflow = 'hidden'; Array.prototype.forEach.call(document.body.children, function (el) { if (el.id !== 'angeLogin') { el.inert = true; el.setAttribute('aria-hidden', 'true'); } }); }   function ouvrirPorte() { document.documentElement.classList.remove('ange-ferme'); document.body.style.overflow = ''; Array.prototype.forEach.call(document.body.children, function (el) { el.inert = false; el.removeAttribute('aria-hidden'); }); }   function masquerPaiementSiPremium(s) { if (!s || !estPremium(s.email)) return; document.querySelectorAll('.lock-overlay').forEach(function (el) { el.remove(); }); var sec = document.getElementById('abonnement'); if (sec) sec.style.display = 'none'; document.querySelectorAll('a[href*="buy.stripe.com"], a[href="#abonnement"]').forEach(function (a) { a.style.display = 'none'; }); }   function deconnexion() {
     effacer(K.session);
     effacer(K.compte);
     effacer(K.actif);
-    location.replace(location.pathname + location.hash);
+    history.replaceState(null, '', location.pathname); location.reload();
   }
   function afficherBarre(s) {
     var ancienne = document.getElementById('angeBarre');
