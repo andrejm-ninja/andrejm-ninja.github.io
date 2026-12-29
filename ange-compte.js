@@ -115,8 +115,8 @@
     var a = lire(K.actif, null);
     var premium = !!(s && s.email && estPremium(s.email));
     if (premium) {
-      if (!a || norm(a.email) !== norm(s.email)) {
-        ecrire(K.actif, { email: norm(s.email), depuis: Date.now() });
+      if (!a || !a.actif || norm(a.email) !== norm(s.email)) {
+        ecrire(K.actif, { actif: true, email: norm(s.email), date: new Date().toISOString() });
         location.replace(location.pathname + location.hash);
         return true;
       }
