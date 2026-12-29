@@ -159,7 +159,7 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function deconnexion() {
+  function fermerPorte() { document.documentElement.classList.add('ange-ferme'); document.body.style.overflow = 'hidden'; Array.prototype.forEach.call(document.body.children, function (el) { if (el.id !== 'angeLogin') { el.inert = true; el.setAttribute('aria-hidden', 'true'); } }); }   function ouvrirPorte() { document.documentElement.classList.remove('ange-ferme'); document.body.style.overflow = ''; Array.prototype.forEach.call(document.body.children, function (el) { el.inert = false; el.removeAttribute('aria-hidden'); }); }   function masquerPaiementSiPremium(s) { if (!s || !estPremium(s.email)) return; var sec = document.getElementById('abonnement'); if (sec) sec.style.display = 'none'; document.querySelectorAll('a[href*="buy.stripe.com"], a[href="#abonnement"]').forEach(function (a) { a.style.display = 'none'; }); }   function deconnexion() {
     effacer(K.session);
     effacer(K.compte);
     effacer(K.actif);
@@ -177,7 +177,7 @@
       '<span><strong>' + echapper(s.nom || s.email) + '</strong><br>' + echapper(s.email) + '</span>' +
       (premium
         ? '<span class="badge">👼 Ange Premium actif — tout est débloqué</span>'
-        : '<span>Compte gratuit — films Premium verrouillés 🔒</span>') +
+        : '<span>Compte gratuit 🔒</span><a href="#abonnement" style="color:#ffe9a8;font-weight:800">👼 Choisir ma formule Premium</a>') +
       '<button type="button" id="angeDeconnexion">Se déconnecter</button>';
     document.body.appendChild(barre);
     document.getElementById('angeDeconnexion').addEventListener('click', deconnexion);
@@ -208,7 +208,7 @@
       '<p class="note">👼 Si votre compte a l’abonnement Ange Premium, tout est débloqué dès la connexion, sans cadenas. Votre compte et votre mot de passe (haché) restent sur cet appareil et ne sont jamais envoyés.</p>' +
       '</form>';
     document.body.appendChild(fond);
-    document.body.style.overflow = 'hidden';
+    fermerPorte();
     var nom = document.getElementById('angeNom');
     var email = document.getElementById('angeEmail');
     var mdp = document.getElementById('angeMdp');
@@ -256,7 +256,7 @@
         ecrire(K.compte, s);
         ecrire(K.dernier, s);
         if (appliquerEtat()) return;
-        fond.remove();
+        fond.remove(); ouvrirPorte(); masquerPaiementSiPremium(s);
         document.body.style.overflow = '';
         afficherBarre(s);
         var gate = document.getElementById('welcomeGate');
@@ -281,7 +281,7 @@
         });
       } else {
         if (!existant) {
-          msg.textContent = 'ℹ️ Aucun compte avec cet e-mail sur cet appareil : créez votre compte (choisissez votre mot de passe). Si vous aviez déjà payé Ange Premium, il sera reconnu dès la création.';
+          msg.textContent = estPremium(em) ? '👼 Ce compte a déjà payé Ange Premium : créez votre compte avec ce même e-mail et choisissez votre mot de passe, sans repayer. Tout sera débloqué dès l’entrée, sans cadenas ni écran de paiement.' : 'ℹ️ Aucun compte avec cet e-mail sur cet appareil : créez votre compte (choisissez votre mot de passe), puis choisissez votre formule.';
           mode = 'creation'; majMode(); return;
         }
         empreinte(existant.sel, motDePasse).then(function (h) {
@@ -313,7 +313,7 @@
     ecrire(K.compte, s0);
     var gate0 = document.getElementById('welcomeGate');
     if (gate0) gate0.style.display = 'none';
-    afficherBarre(s0);
+    ouvrirPorte(); masquerPaiementSiPremium(s0); afficherBarre(s0);
   } else {
     afficherConnexion();
   }
