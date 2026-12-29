@@ -729,6 +729,45 @@
       .abo-chosen { font-size: 1.05rem; margin: 0 0 .6rem; color: #f3e9d2; }
       .abo-chosen strong { color: var(--gold-bright); }
 
+      /* ---------- 👤 Création de compte — étape 1 avant l'abonnement Ange Premium ---------- */
+      .account-block {
+        border: 1px solid rgba(217, 164, 65, .55);
+        border-radius: 16px;
+        background: rgba(217, 164, 65, .06);
+        padding: 1.3rem 1.3rem 1.4rem;
+        margin: 0 0 1.4rem;
+      }
+      .account-block h3 { font-family: "Cinzel", Georgia, serif; font-size: 1.2rem; margin: 0 0 .35rem; color: #f7ecd2; }
+      .account-block h3 .gold { color: var(--gold-bright); }
+      .account-block > p { margin: 0 0 1rem; color: var(--muted); max-width: 46rem; }
+      .account-hint { margin: 0 0 1rem; color: #f3e9d2; font-weight: 700; }
+      .account-hint strong { color: var(--gold-bright); }
+      .account-form { display: grid; gap: .9rem; grid-template-columns: 1fr; max-width: 34rem; }
+      .account-form[hidden] { display: none; }
+      @media (min-width: 720px) { .account-form { grid-template-columns: 1fr 1fr auto; align-items: end; max-width: none; } }
+      .account-field label { display: block; font-weight: 700; font-size: .92rem; color: #ecdfc0; margin-bottom: .3rem; }
+      .account-field input {
+        width: 100%; min-height: 52px;
+        background: #0a0d16; color: #fff;
+        border: 1px solid var(--line); border-radius: 12px;
+        padding: .7rem 1rem; font: inherit; font-size: 1rem;
+      }
+      .account-field input::placeholder { color: #8b8b8b; }
+      .account-field input:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 1px; }
+      .account-form .btn { min-height: 52px; white-space: nowrap; }
+      .account-fine { margin: .9rem 0 0; color: var(--muted); font-size: .9rem; max-width: 46rem; }
+      .account-fine strong { color: #ecdfc0; }
+      .account-done {
+        border: 1px solid rgba(126, 231, 135, .55); background: rgba(46, 160, 67, .12);
+        border-radius: 14px; padding: 1rem 1.1rem; color: #d7e8d2;
+      }
+      .account-done p { margin: 0; }
+      .account-done p + p { margin-top: .35rem; }
+      .account-done strong { color: #7ee787; }
+      .abo-step { font-family: "Cinzel", Georgia, serif; font-weight: 900; font-size: 1.15rem; margin: 0 0 .8rem; color: #f7ecd2; }
+      .abo-step .gold { color: var(--gold-bright); }
+      .account-line { margin: 0 0 .6rem; color: #7ee787; font-weight: 700; font-size: 1rem; }
+
       /* ---------- 📲 L'application du serveur (web app installable) ---------- */
       .app-band {
         background: linear-gradient(165deg, #0b0e18 0%, #05060a 55%, #171106 100%);
@@ -984,7 +1023,7 @@
           </article>
         </div>
         <button class="btn btn-ghost welcome-enter" id="welcomeEnter" type="button">Entrer sur le site →</button>
-        <p class="welcome-lock-line">🔒 <strong>Tant que tu n'es pas abonné Ange Premium, chaque film porte un cadenas.</strong> Touche un cadenas : il te ramène ici, vers les formules.</p>
+        <p class="welcome-lock-line">🔒 <strong>Tant que tu n'es pas abonné Ange Premium, chaque film porte un cadenas.</strong> Touche un cadenas : il t'amène à la création de ton compte, puis au choix de ta formule.</p>
         <p class="welcome-note"><strong>Le paiement en ligne sera branché dès que le compte de paiement d'André sera connecté :</strong> à ce moment-là, ces mêmes boutons ouvriront le vrai paiement, à ces mêmes prix — 0,50&nbsp;€ par mois et 5&nbsp;€ par an. Les cadenas montrent le modèle d'abonnement du site, comme sur les plateformes payantes.</p>
       </div>
     </div>
@@ -1096,11 +1135,11 @@
         </div>
         <div class="section-head">
           <h2>👼 Ange Premium — <span class="gold">tous les films en illimité</span></h2>
-          <p>Un seul abonnement pour tout le serveur, dans l'univers des archanges d'AndréJM et Nino : tous les films d'André JM et Nino, la série « La Carte au Trésor » et les nouveaux films qui arrivent tous les jours. Les films se regardent au fur et à mesure qu'ils sont prêts et publiés dans le catalogue. Deux formules au choix, aux prix fixés par André JM.</p>
+          <p>Un seul abonnement pour tout le serveur, dans l'univers des archanges d'AndréJM et Nino : tous les films d'André JM et Nino, la série « La Carte au Trésor » et les nouveaux films qui arrivent tous les jours. Les films se regardent au fur et à mesure qu'ils sont prêts et publiés dans le catalogue. Deux formules au choix, aux prix fixés par André JM. Pour t'abonner, crée d'abord ton compte avec ton adresse e-mail, puis choisis ta formule.</p>
         </div>
         <div class="lock-banner" role="note">
           <strong>🔒 Films verrouillés</strong>
-          <span>Tant que tu n'es pas abonné Ange Premium, chaque film du site affiche un cadenas, comme sur les plateformes payantes. Touche un cadenas ou choisis une formule ci-dessous pour déverrouiller le catalogue.</span>
+          <span>Tant que tu n'es pas abonné Ange Premium, chaque film du site affiche un cadenas, comme sur les plateformes payantes. Touche un cadenas : crée d'abord ton compte avec ton e-mail, puis choisis ta formule Ange Premium ci-dessous pour déverrouiller le catalogue.</span>
           <a href="#abonnement">Voir les formules Ange Premium</a>
         </div>
         <ul class="abo-includes">
@@ -1111,6 +1150,29 @@
           <li>Téléchargements inclus</li>
           <li>Zéro pub pendant les films</li>
         </ul>
+        <div class="account-block" id="compte">
+          <h3>Étape 1 — <span class="gold">Crée ton compte</span></h3>
+          <p>Pour t'abonner à Ange Premium, crée d'abord ton compte avec ton nom et ton adresse e-mail : c'est ce compte qui te permettra de t'abonner et de retrouver tous tes films.</p>
+          <p class="account-hint" id="accountHint" hidden></p>
+          <form class="account-form" id="accountForm">
+            <div class="account-field">
+              <label for="accountName">Ton nom</label>
+              <input id="accountName" name="nom" type="text" autocomplete="name" placeholder="Ton nom" required />
+            </div>
+            <div class="account-field">
+              <label for="accountEmail">Ton adresse e-mail</label>
+              <input id="accountEmail" name="email" type="email" autocomplete="email" placeholder="ton@email.fr" required />
+            </div>
+            <button class="btn btn-play" type="submit">Créer mon compte</button>
+          </form>
+          <p class="account-fine">Ton compte est gardé sur cet appareil ; il sera relié pour de vrai dès que le paiement en ligne sera branché.</p>
+          <div class="account-done" id="accountDone" hidden>
+            <p><strong id="accountDoneTitle">✅ Compte créé !</strong> <span id="accountDoneText"></span></p>
+            <p>Étape 2 : choisis maintenant ta formule Ange Premium ci-dessous — 0,50&nbsp;€ par mois ou 5&nbsp;€ par an.</p>
+          </div>
+          <p class="account-fine"><strong>L'inscription prépare ton abonnement :</strong> aucun paiement n'est demandé à cette étape. Le paiement en ligne sera branché dès que le compte de paiement d'André sera connecté — c'est lui qui validera ton abonnement, à ces mêmes prix.</p>
+        </div>
+        <p class="abo-step">Étape 2 — <span class="gold">Choisis ta formule Ange Premium</span></p>
         <div class="abo-grid">
           <article class="abo-card">
             <h3 class="abo-name">👼 Ange Premium — Par mois</h3>
@@ -1130,7 +1192,7 @@
             </div>
           </article>
         </div>
-        <p class="abo-note"><strong>Le paiement en ligne sera branché dès que le compte de paiement d'André sera connecté :</strong> à ce moment-là, ces mêmes boutons ouvriront le vrai paiement, à ces mêmes prix — 0,50&nbsp;€ par mois et 5&nbsp;€ par an — et l'abonnement enlèvera les cadenas. Avant ce branchement, le bouton affiche la formule choisie, sans prélever aucun paiement.</p>
+        <p class="abo-note"><strong>Le paiement en ligne sera branché dès que le compte de paiement d'André sera connecté :</strong> à ce moment-là, ces mêmes boutons ouvriront le vrai paiement, à ces mêmes prix — 0,50&nbsp;€ par mois et 5&nbsp;€ par an — et l'abonnement enlèvera les cadenas. Avant ce branchement, aucun paiement n'est prélevé : la création de ton compte prépare ton abonnement, et le choix de ta formule l'enregistre à ce prix.</p>
       </section>
 
       <!-- ================= POUR VOUS : ALGORITHME ================= -->
@@ -2473,6 +2535,7 @@
           <button class="player-close" id="aboClose" type="button" aria-label="Fermer">✕</button>
         </div>
         <div class="demo-body">
+          <p class="account-line" id="aboAccountLine" hidden></p>
           <p class="abo-chosen" id="aboChosen"></p>
           <p class="demo-pitch" id="aboDetail"></p>
           <p class="demo-note">Le paiement en ligne sera branché dès que le compte de paiement d'André sera connecté : ce bouton ouvrira alors le vrai paiement, à ce même prix. Avant ce branchement, aucun paiement n'est prélevé. Les films se regardent au fur et à mesure qu'ils sont prêts et publiés dans le catalogue.</p>
@@ -3403,6 +3466,59 @@
         var closeBtn2 = document.getElementById('aboCloseBtn');
         var goFilms = document.getElementById('aboGoFilms');
         var lastFocus = null;
+        /* 👤 Compte visiteur (étape 1) : le nom et l'e-mail sont gardés durablement
+           dans le stockage local du navigateur du visiteur (localStorage), pour le
+           reconnaître à son retour sur cet appareil et lui épargner le formulaire. */
+        var accountLine = document.getElementById('aboAccountLine');
+        var accountForm = document.getElementById('accountForm');
+        var accountDone = document.getElementById('accountDone');
+        var accountDoneTitle = document.getElementById('accountDoneTitle');
+        var accountDoneText = document.getElementById('accountDoneText');
+        var accountHint = document.getElementById('accountHint');
+        var accountBlock = document.getElementById('compte');
+        var nameInput = document.getElementById('accountName');
+        var emailInput = document.getElementById('accountEmail');
+        var accountCreated = false;
+        var accountReturning = false;
+        var accountName = '';
+        var accountEmail = '';
+        var ACCOUNT_KEY = 'angePremiumCompte';
+        function saveAccount() {
+          try {
+            window.localStorage.setItem(ACCOUNT_KEY, JSON.stringify({ nom: accountName, email: accountEmail }));
+          } catch (err) { /* stockage indisponible : le compte reste valable le temps de la visite */ }
+        }
+        function loadAccount() {
+          try {
+            var raw = window.localStorage.getItem(ACCOUNT_KEY);
+            if (!raw) return null;
+            var data = JSON.parse(raw);
+            if (data && data.nom && data.email) return data;
+          } catch (err) { /* stockage indisponible ou illisible : on repart du formulaire */ }
+          return null;
+        }
+        function showAccountDone(returning) {
+          if (accountForm) accountForm.hidden = true;
+          if (accountHint) accountHint.hidden = true;
+          if (accountDone) {
+            accountDone.hidden = false;
+            if (accountDoneTitle) accountDoneTitle.textContent = returning ? '✅ Bon retour, ' + accountName + ' !' : '✅ Compte créé !';
+            if (accountDoneText) accountDoneText.textContent = returning
+              ? 'Ton compte est retrouvé sur cet appareil, avec l\u2019adresse ' + accountEmail + ' : choisis directement ta formule Ange Premium ci-dessous.'
+              : 'Bienvenue, ' + accountName + ' ! Ton compte est prêt avec l\u2019adresse ' + accountEmail + ' : tu peux maintenant t\u2019abonner à Ange Premium.';
+          }
+        }
+        /* Visiteur déjà inscrit sur cet appareil : on le reconnaît (« Bon retour »),
+           le formulaire disparaît et il passe directement au choix de la formule. */
+        var storedAccount = loadAccount();
+        if (storedAccount) {
+          accountName = storedAccount.nom;
+          accountEmail = storedAccount.email;
+          accountCreated = true;
+          accountReturning = true;
+          showAccountDone(true);
+        }
+        var pendingPlan = null;
         var PLANS = {
           mensuel: {
             label: 'Ange Premium — Formule mensuelle — 0,50 € par mois',
@@ -3422,6 +3538,17 @@
           strong.textContent = plan.label;
           chosen.appendChild(strong);
           detail.textContent = plan.text;
+          if (accountLine) {
+            if (accountCreated) {
+              accountLine.hidden = false;
+              accountLine.textContent = accountReturning
+                ? '✅ Bon retour, ' + accountName + ' (' + accountEmail + ') — voici ta formule :'
+                : '✅ Compte créé pour ' + accountName + ' (' + accountEmail + ') — voici ta formule :';
+            } else {
+              accountLine.hidden = true;
+              accountLine.textContent = '';
+            }
+          }
           overlay.classList.add('open');
           document.body.style.overflow = 'hidden';
           closeBtn.focus();
@@ -3431,9 +3558,60 @@
           document.body.style.overflow = '';
           if (lastFocus && lastFocus.focus) lastFocus.focus();
         }
+        function scrollToAccount() {
+          if (!accountBlock) return;
+          var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          accountBlock.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+          setTimeout(function () { if (nameInput && !accountCreated) nameInput.focus({ preventScroll: true }); }, reduceMotion ? 60 : 450);
+        }
+        /* Le parcours d'abonnement commence toujours par la création du compte (nom + e-mail) ;
+           la formule choisie avant le compte est gardée et s'ouvre juste après la confirmation. */
+        function startSubscribe(key, btn) {
+          if (accountCreated) { openAbo(key); return; }
+          pendingPlan = key;
+          var gate = document.getElementById('welcomeGate');
+          if (gate && !gate.hidden && btn && btn.closest && btn.closest('#welcomeGate')) {
+            gate.hidden = true;
+            document.body.style.overflow = '';
+          }
+          if (accountHint && PLANS[key]) {
+            accountHint.hidden = false;
+            accountHint.innerHTML = '';
+            accountHint.appendChild(document.createTextNode('Formule choisie : '));
+            var s = document.createElement('strong');
+            s.textContent = PLANS[key].label;
+            accountHint.appendChild(s);
+            accountHint.appendChild(document.createTextNode(' — crée d\u2019abord ton compte pour continuer vers ton abonnement.'));
+          }
+          scrollToAccount();
+        }
         var btns = document.querySelectorAll('[data-plan]');
         for (var i = 0; i < btns.length; i++) {
-          btns[i].addEventListener('click', function () { openAbo(this.getAttribute('data-plan')); });
+          btns[i].addEventListener('click', function () { startSubscribe(this.getAttribute('data-plan'), this); });
+        }
+        if (accountForm) {
+          accountForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var n = nameInput ? nameInput.value.trim() : '';
+            var m = emailInput ? emailInput.value.trim() : '';
+            if (!n || !m) return;
+            accountName = n;
+            accountEmail = m;
+            accountCreated = true;
+            saveAccount();
+            showAccountDone(false);
+            if (pendingPlan) {
+              var p = pendingPlan;
+              pendingPlan = null;
+              openAbo(p);
+            } else {
+              var grid = document.querySelector('#abonnement .abo-grid');
+              if (grid) {
+                var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                grid.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'center' });
+              }
+            }
+          });
         }
         closeBtn.addEventListener('click', closeAbo);
         if (closeBtn2) closeBtn2.addEventListener('click', closeAbo);
@@ -3462,16 +3640,17 @@
             enterBtn.addEventListener('click', closeGate);
             setTimeout(function () { enterBtn.focus({ preventScroll: true }); }, 60);
           }
-          /* Choisir une formule depuis l'écran surprise : la fenêtre Ange Premium s'ouvre (script ci-dessus), l'écran surprise se retire derrière elle */
+          /* Choisir une formule depuis l'écran surprise : l'écran se retire et le parcours commence par la création du compte (script Abonnement ci-dessus), la formule choisie est gardée */
           var gatePlans = gate.querySelectorAll('.gate-plan');
           for (var g = 0; g < gatePlans.length; g++) gatePlans[g].addEventListener('click', closeGate);
           document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeGate(); });
         }
         function goToAbo() {
           closeGate();
-          if (aboSection) {
+          var target = document.getElementById('compte') || aboSection;
+          if (target) {
             var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            aboSection.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+            target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
           }
         }
         /* --- Cadenas sur chaque affiche de film --- */
@@ -3484,12 +3663,12 @@
           a.innerHTML = '<span class="lock-icon" aria-hidden="true">🔒</span><span class="lock-label">ANGE PREMIUM</span><span class="lock-price">0,50 €/mois · 5 €/an</span>';
           a.addEventListener('click', function (e) { e.preventDefault(); goToAbo(); });
           poster.appendChild(a);
-          var card = poster.closest('.card, .mini-card, .dl-card, .cat-row, .feature');
+          var card = poster.closest('.card, .mini-card, .dl-card, .cat-row, .feature, .pd-card');
           if (card) card.classList.add('is-locked-card');
         }
         function scan(root) {
           if (!root || !root.querySelectorAll) return;
-          var posters = root.querySelectorAll('.card .poster, .mini-card .mini-poster, .dl-card .poster-sm, .feature .screen, .cat-row .cat-thumb');
+          var posters = root.querySelectorAll('.card .poster, .mini-card .mini-poster, .dl-card .poster-sm, .feature .screen, .cat-row .cat-thumb, .pd-card .pd-frame, .pd-card .pd-visual');
           for (var i = 0; i < posters.length; i++) {
             if (posters[i].classList.contains('cat-thumb')) posters[i].style.position = 'relative';
             addLock(posters[i]);
@@ -3512,7 +3691,16 @@
           if (t.closest('.lock-overlay')) return;
           if (t.closest('#welcomeGate')) return;
           var trigger = t.closest('[data-youtube], [data-local], [data-demo]');
-          if (!trigger) return;
+          if (trigger) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+            goToAbo();
+            return;
+          }
+          /* Classiques du domaine public mélangés au catalogue : lecture sur place ou bouton « Regarder » renvoient aussi vers Ange Premium tant que pas abonné (le bloc « Toute la bibliothèque du domaine public » — collections et recherche — reste libre, il n'est pas dans une .pd-card) */
+          var pdLink = t.closest('.pd-card .pd-body a');
+          if (!pdLink) return;
           e.preventDefault();
           e.stopPropagation();
           if (e.stopImmediatePropagation) e.stopImmediatePropagation();
