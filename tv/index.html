@@ -4,12 +4,16 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/>
-<meta name="description" content="André JM TV — les chaînes TV d'André JM, façon TNT et box TV mais à sa sauce : 12 chaînes numérotées, guide des programmes, zapping et recommandations personnalisées. Uniquement ses productions : La Carte au Trésor, ses films et ses contes."/>
+<meta name="description" content="André JM TV — les chaînes TV d'André JM, façon TNT et box TV mais à sa sauce : 16 chaînes numérotées, guide des programmes, zapping et recommandations personnalisées. Uniquement ses productions : La Carte au Trésor, ses films et ses contes."/>
 <meta name="keywords" content="André JM TV, AndréJm Officiel, La Carte au Trésor, André JM Ninja, chaînes TV, programme TV, guide des programmes, L'Île des Trolls, Le Voleur de Lune"/>
 <meta property="og:title" content="André JM TV — Les chaînes d'André JM et Nino"/>
-<meta property="og:description" content="12 chaînes à l'univers d'André JM et Nino Archangel : aventure, cinéma, contes et famille. Zappez, regardez les recommandations Pour vous."/>
+<meta property="og:description" content="16 chaînes à l'univers d'André JM et Nino Archangel : aventure, cinéma, contes, famille — plus les chaînes du domaine public. Zappez, regardez les recommandations Pour vous."/>
 <meta property="og:type" content="website"/>
 <meta property="og:image" content="asset-6040b21d2d.webp"/>
+<meta property="og:url" content="https://andrejm-ninja.github.io/tv/"/>
+<link rel="canonical" href="https://andrejm-ninja.github.io/tv/"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "André JM TV", "url": "https://andrejm-ninja.github.io/tv/", "inLanguage": "fr", "publisher": {"@type": "Organization", "name": "André JM TV", "founder": {"@type": "Person", "name": "André JM"}, "sameAs": ["https://andrejm-ninja.github.io/", "https://andrejm-ninja.github.io/agence/"]}}</script>
+
 <link rel="icon" href="data:,">
 <title>André JM TV — Les chaînes d'André JM et Nino</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -117,7 +121,7 @@ a{color:inherit}
 .remote button{background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer}
 .remote button:hover{border-color:var(--gold);color:var(--gold)}
 .keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
-@media(min-width:760px){.keys{grid-template-columns:repeat(12,minmax(0,1fr))}}
+@media(min-width:760px){.keys{grid-template-columns:repeat(8,minmax(0,1fr))}}
 .keys button{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 4px;font:inherit;cursor:pointer;text-align:center;min-width:0;overflow:hidden}
 main,section.block{min-width:0;max-width:100%}
 .rail{max-width:100%;width:100%}
@@ -148,6 +152,22 @@ section.block{padding:34px 0 4px}
 .card.wide{width:272px}
 .chnum-badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.72);color:var(--gold);font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:17px;padding:4px 9px;border-radius:8px}
 .reason{color:var(--gold)!important;font-weight:600}
+
+/* ===== Chaînes du domaine public : badge, cadenas Ange Premium, écran verrouillé ===== */
+.dp-badge{display:inline-flex;align-items:center;background:var(--teal);color:#052e28;font-weight:800;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.lock-chip{display:inline-flex;align-items:center;gap:6px;background:#26210f;color:var(--gold);border:1px solid #4a3d14;font-weight:700;font-size:12px;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chan-bug .dp-badge{margin-top:7px}
+.keys button .key-lock{display:flex;justify-content:center;margin-top:3px}
+.screen-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.tv-lock{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:rgba(4,4,10,.84);backdrop-filter:blur(3px);padding:64px 16px 84px;text-align:center;overflow-y:auto}
+.tv-lock[hidden]{display:none}
+.lock-box{max-width:540px;color:#fff}
+.lock-box .lock-chan{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-weight:700;color:#e8e4d4;margin:12px 0 0;font-size:15px}
+.lock-box h3{font-family:"Barlow Condensed",sans-serif;font-size:clamp(28px,5vw,44px);text-transform:uppercase;line-height:1;margin:10px 0 8px}
+.lock-box .lock-txt{color:#d8d4c4;line-height:1.55;margin:0 auto;max-width:460px;font-size:15.5px}
+.lock-box .lock-price{font-family:"Barlow Condensed",sans-serif;font-size:clamp(24px,4vw,34px);font-weight:700;color:var(--gold);margin:14px 0 4px}
+.lock-box .lock-note{color:#a9aabb;font-size:13.5px;margin:12px 0 0}
 
 /* ===== Guide box TV ===== */
 .epg{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:14px}
@@ -188,9 +208,6 @@ footer b{color:#fff}
 footer p{max-width:660px;margin:6px auto;line-height:1.55;font-size:15px}
 .lead{color:var(--muted);font-size:16.5px;line-height:1.55;max-width:720px;margin:6px 0 0}
 </style>
-<meta property="og:url" content="https://andrejm-ninja.github.io/tv/"/>
-<link rel="canonical" href="https://andrejm-ninja.github.io/tv/"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "André JM TV", "url": "https://andrejm-ninja.github.io/tv/", "inLanguage": "fr", "publisher": {"@type": "Organization", "name": "André JM TV", "founder": {"@type": "Person", "name": "André JM"}, "sameAs": ["https://andrejm-ninja.github.io/", "https://andrejm-ninja.github.io/agence/"]}}</script>
 </head>
 <body>
 
@@ -208,10 +225,11 @@ footer p{max-width:660px;margin:6px auto;line-height:1.55;font-size:15px}
 <!-- À L'ANTENNE — la chaîne en plein écran, comme une vraie TV -->
 <div class="tv-stage" id="tvStage" aria-label="Écran TV : la chaîne en direct">
   <img class="screen" id="tvImg" src="asset-ac76422502.webp" alt="La chaîne à l'antenne : image du programme en cours">
+  <iframe id="tvFrame" class="screen-frame" hidden title="Lecteur Internet Archive de la chaîne du domaine public à l'antenne" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe>
   <div class="tv-shade"></div>
   <div class="tv-top">
     <span class="live-bug"><i></i>En direct · À l'antenne</span>
-    <div class="chan-bug"><span class="num" id="tvBugNum">2</span><span class="nm" id="tvBugName">Aventure</span><span class="ck" id="tvClock">-- h --</span></div>
+    <div class="chan-bug"><span class="num" id="tvBugNum">2</span><span class="nm" id="tvBugName">Aventure</span><span class="ck" id="tvClock">-- h --</span><span class="dp-badge" id="tvDp" hidden>Domaine public</span></div>
   </div>
   <p class="tv-hint">Zappe sur une chaîne : elle passe à l'antenne en plein écran · Flèches ↑ ↓ ou CH + / CH − · Échap pour sortir</p>
   <div class="tv-flash" id="tvFlash"><span id="tvFlashNum">2</span></div>
@@ -220,6 +238,17 @@ footer p{max-width:660px;margin:6px auto;line-height:1.55;font-size:15px}
     <h2 id="tvProgTitle">La Carte au Trésor</h2>
     <p id="tvProgDesc"></p>
     <div class="times"><span id="tvProgTimes"></span><span class="progress" aria-hidden="true"><i id="tvProgBar" style="width:20%"></i></span><span class="next" id="tvProgNext"></span></div>
+  </div>
+  <div class="tv-lock" id="tvLock" hidden>
+    <div class="lock-box">
+      <svg viewBox="0 0 24 24" width="54" height="54" aria-hidden="true"><rect x="4" y="10" width="16" height="10.5" rx="2" fill="#e9b949"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#e9b949" stroke-width="2.4" fill="none"/><circle cx="12" cy="15.2" r="2" fill="#1a1302"/></svg>
+      <p class="lock-chan"><span id="tvLockChan">Canal 13 · Classiques TV</span><span class="dp-badge">Domaine public</span></p>
+      <h3 id="tvLockTitle">Programme verrouillé</h3>
+      <p class="lock-txt">Cette chaîne est verrouillée : elle fait partie de l'abonnement <b>Ange Premium</b> — tous les films et toutes les chaînes d'André JM, en illimité, au fur et à mesure qu'ils sont prêts.</p>
+      <p class="lock-price">0,50 € / mois · ou 5 € / an</p>
+      <a class="btn gold" href="https://andrejm-ninja.github.io/" target="_blank" rel="noopener">Découvrir Ange Premium</a>
+      <p class="lock-note">L'abonnement se découvre sur le site cinéma André JM Ninja. Zappe sur une autre chaîne (CH + / CH −) pour continuer à regarder.</p>
+    </div>
   </div>
   <div class="tv-controls">
     <button type="button" id="tvPrev" aria-label="Chaîne précédente">CH −</button>
@@ -273,7 +302,7 @@ footer p{max-width:660px;margin:6px auto;line-height:1.55;font-size:15px}
 
   <!-- CHAÎNES -->
   <section class="block" id="chaines">
-    <div class="rowhead"><div><p class="kicker">Le bouquet · Canaux 1 à 12</p><h2>Mes chaînes, comme sur la box</h2><p class="sub">Les numéros de la TNT, l'univers d'André JM : chaque carte zappe sur la chaîne et nourrit l'algorithme.</p></div>
+    <div class="rowhead"><div><p class="kicker">Le bouquet · Canaux 1 à 16</p><h2>Mes chaînes, comme sur la box</h2><p class="sub">Les numéros de la TNT, l'univers d'André JM : chaque carte zappe sur la chaîne et nourrit l'algorithme. Les canaux 13 à 16 sont les chaînes du domaine public — badge vert « Domaine public », et le cadenas Ange Premium comme sur le reste du bouquet.</p></div>
     <div class="arrows"><button type="button" data-scroll="railChans" data-dir="-1" aria-label="Défiler vers la gauche">‹</button><button type="button" data-scroll="railChans" data-dir="1" aria-label="Défiler vers la droite">›</button></div></div>
     <div class="rail" id="railChans"></div>
     <div class="grid-guide" id="miniGuide"></div>
@@ -343,7 +372,11 @@ var CHANNELS=[
  {n:9,name:"Livres TV",genre:"Histoires racontées",cat:"cinema",img:"aventure",desc:"Les livres d'André JM racontés à voix haute, page après page.",prog:[["09:30","La lecture du matin","Un chapitre raconté en images."],["13:30","De l'épisode au livre","Comment un épisode devient un album."],["16:00","L'atelier de l'auteur","André JM raconte l'écriture."],["19:30","Le chapitre du soir","La lecture avant le prime."],["21:00","La grande histoire","Un livre entier en une soirée."],["23:00","Bonne nuit, à demain","La dernière page."]]},
  {n:10,name:"Découverte",genre:"Îles & océans",cat:"decouverte",img:"aventure",desc:"Îles, océans, volcans et forêts : la nature qui inspire la série.",prog:[["09:00","Îles du bout du monde","Les îles qui ressemblent à la série."],["11:30","Sous l'océan","Fonds marins et épaves."],["14:30","Les volcans","La force des volcans, sans faire peur."],["17:00","La forêt des géants","Des fleurs plus grandes que nous."],["19:30","Le carnet de l'explorateur","Quoi emporter sur une île déserte."],["21:00","Planète aventure","Le grand documentaire du soir."]]},
  {n:11,name:"Sport Aventure",genre:"Défis & trésors",cat:"aventure",img:"lune",desc:"Chasses au trésor grandeur nature, boussole et grand jeu de la croix rouge.",prog:[["08:00","Échauffement d'aventurier","Bouger comme un chasseur de trésors."],["11:00","La chasse au trésor du parc","Le jeu à refaire en famille."],["14:00","Course à la boussole","S'orienter sans téléphone."],["17:00","Le défi des archanges","André et Nino relèvent un défi."],["19:00","Le grand jeu de la croix rouge","Les équipes cherchent la croix cachée."],["20:30","Les champions du dimanche","Le résumé des défis de la semaine."]]},
- {n:12,name:"Replay",genre:"Tout revoir",cat:"cinema",img:"ninja",desc:"Rattraper les épisodes, films et contes manqués, toute la journée.",prog:[["06:00","Replay de la nuit","Le prime d'hier pour les lève-tôt."],["10:00","Replay série","Les épisodes à la suite."],["13:00","Replay contes","Les contes, deuxième chance."],["16:00","Replay cinéma","Le film d'hier en journée."],["19:00","Le zapping du jour","Le meilleur de toutes les chaînes."],["21:00","La nuit du replay","Tout le bouquet jusqu'au bout de la nuit."]]}
+ {n:12,name:"Replay",genre:"Tout revoir",cat:"cinema",img:"ninja",desc:"Rattraper les épisodes, films et contes manqués, toute la journée.",prog:[["06:00","Replay de la nuit","Le prime d'hier pour les lève-tôt."],["10:00","Replay série","Les épisodes à la suite."],["13:00","Replay contes","Les contes, deuxième chance."],["16:00","Replay cinéma","Le film d'hier en journée."],["19:00","Le zapping du jour","Le meilleur de toutes les chaînes."],["21:00","La nuit du replay","Tout le bouquet jusqu'au bout de la nuit."]]},
+ {n:13,name:"Classiques TV",genre:"Grands classiques libres de droits",cat:"cinema",img:"ninja",dp:true,desc:"Les grands classiques du cinéma tombés dans le domaine public, hébergés gratuitement par Internet Archive.",prog:[["06:00","Charade","Le thriller romantique de Stanley Donen avec Audrey Hepburn et Cary Grant (1963), tombé dans le domaine public.","Charade1963"],["08:30","La Petite Boutique des horreurs","The Little Shop of Horrors (1960) : la comédie culte de Roger Corman et sa plante carnivore.","little_shop_of_horrors"],["10:30","Dementia 13","Le premier film de Francis Ford Coppola (1963), un thriller gothique libre de droits.","Dementia13"],["12:30","Plan 9 from Outer Space","Le film culte d'Ed Wood (1959) : des extraterrestres, des cimetières, et une légende du cinéma.","Plan_9_from_Outer_Space"],["14:30","La Maison de la colline hantée","House on Haunted Hill (1959) : Vincent Price offre une fortune à qui passera la nuit dans la maison hantée.","HouseOnHauntedHill"],["16:30","Detour","Le film noir d'Edgar G. Ulmer (1945), tourné en six jours et devenu un classique.","Detour1945"],["18:30","Scarlet Street","Fritz Lang (1945) : un caissier timide, une femme fatale, un chef-d'œuvre du film noir.","ScarletStreet1945"],["20:55","La Nuit des morts-vivants","Night of the Living Dead (1968) de George A. Romero : le film qui a inventé le zombie moderne, libre de droits.","night_of_the_living_dead"],["23:00","Carnival of Souls","Le film onirique et hanté de Herk Harvey (1962).","CarnivalOfSouls"]]},
+ {n:14,name:"Dessins animés d'antan",genre:"Animation du domaine public",cat:"famille",img:"trolls",dp:true,desc:"Popeye, Betty Boop, Superman et Bugs Bunny comme au cinéma d'autrefois — 100 % domaine public, via Internet Archive.",prog:[["07:00","Popeye rencontre Sindbad le marin","Le chef-d'œuvre en couleur des studios Fleischer (1936) : Popeye contre le géant Sindbad.","Popeye_meets_Sindbad_the_Sailor"],["08:00","Superman : le savant fou","The Mad Scientist (1941) : le tout premier dessin animé Superman des studios Fleischer.","superman_the_mad_scientist"],["09:00","Betty Boop : Blanche-Neige","Le cartoon surréaliste de 1933, avec la voix de Cab Calloway.","betty_boop_snow_white"],["10:00","Bugs Bunny : Falling Hare","Bugs Bunny contre un gremlin dans un avion (1943) : le cartoon tombé dans le domaine public.","Falling_Hare"],["11:00","Woody Woodpecker : Pantry Panic","Woody Woodpecker affame un chat en plein hiver (1941).","Pantry_Panic"],["12:00","Betty Boop : le vieil homme de la montagne","The Old Man of the Mountain (1933), autre cartoon légendaire avec Cab Calloway.","TheOldManOfTheMountain"],["13:00","Superman : les monstres mécaniques","The Mechanical Monsters (1941) : des robots géants attaquent Metropolis.","Superman_The_Mechanical_Monsters"],["15:00","Daffy Duck et le dinosaure","Daffy Duck à l'âge de pierre (1939).","DaffyDuckAndTheDinosaur"],["17:00","Le cartoon du goûter","Rediffusion du meilleur dessin animé du matin : Popeye contre Sindbad.","Popeye_meets_Sindbad_the_Sailor"],["19:00","La grande soirée Fleischer","Popeye, Betty Boop et Superman à la suite, comme au cinéma d'antan.","superman_the_mad_scientist"]]},
+ {n:15,name:"Séries anciennes",genre:"Séries cultes libres de droits",cat:"aventure",img:"aventure",dp:true,desc:"Flash Gordon, Dragnet, Bonanza… les séries cultes du domaine public, hébergées gratuitement par Internet Archive.",prog:[["08:00","Flash Gordon — chapitre 1","Le serial de 1936 : Flash Gordon part sauver la Terre de la planète Mongo.","FlashGordon1936"],["09:30","Dragnet","La série policière culte de Jack Webb : les faits, rien que les faits.","Dragnet"],["11:00","Bonanza","La famille Cartwright et le ranch de la Ponderosa : un épisode du domaine public.","bonanza"],["12:30","The Beverly Hillbillies","Les Clampett, millionnaires malgré eux à Beverly Hills.","TheBeverlyHillbillies"],["14:00","Zorro's Fighting Legion — chapitre 1","Le serial de 1939 : Zorro et sa légion contre les bandits du Mexique.","ZorrosFightingLegion"],["15:30","One Step Beyond","La série fantastique de John Newland : des histoires étranges tirées de faits réels.","OneStepBeyond"],["17:00","The Andy Griffith Show","Le shérif Andy Taylor et la petite ville de Mayberry : un épisode libre de droits.","TheAndyGriffithShow"],["19:00","Radar Men from the Moon — chapitre 1","Le serial de science-fiction de 1952 : Commando Cody contre les envahisseurs de la Lune.","RadarMenFromTheMoon"],["20:55","La grande série du soir","Le meilleur épisode du jour, en prime time : Flash Gordon.","FlashGordon1936"],["22:30","Dragnet — l'épisode de nuit","Un dernier dossier du sergent Friday avant de dormir.","Dragnet"]]},
+ {n:16,name:"Cinéma muet TV",genre:"Chefs-d'œuvre du muet",cat:"cinema",img:"lune",dp:true,desc:"Méliès, Chaplin, Keaton, Murnau : les chefs-d'œuvre du cinéma muet, libres de droits, via Internet Archive.",prog:[["08:00","Le Voyage dans la Lune","Georges Méliès (1902) : le premier voyage dans la Lune du cinéma, l'obus dans l'œil de la Lune.","LeVoyageDansLaLune"],["09:00","Nosferatu","F. W. Murnau (1922) : le vampire le plus célèbre du cinéma muet.","Nosferatu1922"],["11:00","Le Cabinet du docteur Caligari","Robert Wiene (1920) : le manifeste de l'expressionnisme allemand.","TheCabinetOfDrCaligari"],["13:00","Le Cuirassé Potemkine","Sergueï Eisenstein (1925) : l'escalier d'Odessa, la scène la plus célèbre du cinéma muet.","BattleshipPotemkin"],["15:00","Le Mécano de la « General »","Buster Keaton (1926) : la course de locomotives la plus spectaculaire du muet.","TheGeneral1926"],["17:00","Monte là-dessus !","Safety Last (1923) : Harold Lloyd suspendu à l'horloge, l'image la plus célèbre du cinéma muet.","SafetyLast1923"],["19:00","Le Fantôme de l'Opéra","Lon Chaney (1925) : le fantôme sous l'Opéra de Paris.","ThePhantomOfTheOpera1925"],["20:55","Le Kid","Charlie Chaplin (1921) : Charlot adopte un enfant trouvé — rires et larmes garantis.","TheKid1921"],["23:00","Le Voyage dans la Lune — reprise","Méliès pour finir la journée, comme un rêve.","LeVoyageDansLaLune"]]}
 ];
 var FILMS=[
  {t:"L'Île des Trolls",cat:"aventure",img:"trolls",canal:2,d:"Le nouvel épisode-film de la série : le troll, la réconciliation et le retour à la maison."},
@@ -385,13 +418,15 @@ function registerInterest(cat,title,bonus){
   renderReco(); renderBecause();
   document.getElementById('algoSub').textContent="Après "+clicks+" choix de ta part, l'algorithme a re-classé la rangée. Dernier coup de cœur : « "+lastTitle+" ».";
 }
+var LOCK_SVG='<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" style="flex:none"><rect x="4" y="10" width="16" height="11" rx="2" fill="#e9b949"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#e9b949" stroke-width="2.6" fill="none"/></svg>';
+var DP_BADGES='<span class="badges"><span class="dp-badge">Domaine public</span><span class="lock-chip">'+LOCK_SVG+' Ange Premium</span></span>';
 function cardHTML(item,seed){
   var s=score(item.cat,seed);
   var id=item.kind+"-"+item.ref;
   return '<img src="'+IMG[item.img]+'" alt="">'+
    (item.kind==="chan"?'<span class="chnum-badge">CANAL '+item.ref+'</span>':'<span class="chnum-badge">CANAL '+item.canal+'</span>')+
    '<button type="button" class="like'+(liked[id]?" liked":"")+'" data-like="'+id+'" data-cat="'+item.cat+'" data-title="'+item.title+'" aria-label="J\'aime : '+item.title+'">❤</button>'+
-   '<span class="cbody" style="display:block"><span class="score">'+s+' % pour vous</span><span class="canal">'+item.label+'</span>'+
+   '<span class="cbody" style="display:block">'+(item.dp?DP_BADGES:'')+'<span class="score">'+s+' % pour vous</span><span class="canal">'+item.label+'</span>'+
    '<h3>'+item.title+'</h3><p>'+item.d+'</p>'+(item.reason?'<p class="reason">'+item.reason+'</p>':'')+'</span>';
 }
 function makeCard(item,seed,onOpen){
@@ -414,7 +449,7 @@ function makeCard(item,seed,onOpen){
 }
 function allItems(){
   var items=[];
-  CHANNELS.forEach(function(ch,i){ items.push({kind:"chan",ref:ch.n,title:ch.name,cat:ch.cat,img:ch.img,label:"Canal "+ch.n+" · "+ch.genre,d:ch.desc,seed:(ch.n%5)}); });
+  CHANNELS.forEach(function(ch,i){ items.push({kind:"chan",ref:ch.n,title:ch.name,cat:ch.cat,img:ch.img,dp:ch.dp,label:"Canal "+ch.n+" · "+ch.genre,d:ch.desc,seed:(ch.n%5)}); });
   FILMS.forEach(function(f,i){ items.push({kind:"film",ref:i,title:f.t,cat:f.cat,img:f.img,canal:f.canal,label:"Film · Canal "+f.canal,d:f.d,seed:(i%4)+1}); });
   return items;
 }
@@ -446,14 +481,14 @@ function renderChans(){
   var rail=document.getElementById('railChans'); rail.innerHTML="";
   CHANNELS.forEach(function(ch){
     var info=nowInfo(ch);
-    var it={kind:"chan",ref:ch.n,title:ch.name,cat:ch.cat,img:ch.img,label:"Canal "+ch.n+" · "+ch.genre,d:"En ce moment : "+ch.prog[info.idx][1]+" · "+ch.prog[info.idx][2]};
+    var it={kind:"chan",ref:ch.n,title:ch.name,cat:ch.cat,img:ch.img,dp:ch.dp,label:"Canal "+ch.n+" · "+ch.genre,d:"En ce moment : "+ch.prog[info.idx][1]+" · "+ch.prog[info.idx][2]};
     rail.appendChild(makeCard(it,ch.n%3,function(){ zapTo(ch.n); registerInterest(ch.cat,ch.name,2); }));
   });
   var mg=document.getElementById('miniGuide'); mg.innerHTML="";
   CHANNELS.forEach(function(ch){
     var info=nowInfo(ch), pi=primeIdx(ch);
     var b=document.createElement('button'); b.type="button"; b.className="gcell";
-    b.innerHTML='<span class="r1"><span class="n">'+ch.n+' · '+ch.name+'</span><span class="live">● EN CE MOMENT</span></span><b>'+ch.prog[info.idx][1]+'</b><span>Prime time '+ch.prog[pi][0].replace(":"," h ")+' · '+ch.prog[pi][1]+'</span>';
+    b.innerHTML='<span class="r1"><span class="n">'+ch.n+' · '+ch.name+'</span><span class="live">● EN CE MOMENT</span></span>'+(ch.dp?DP_BADGES:'')+'<b>'+ch.prog[info.idx][1]+'</b><span>Prime time '+ch.prog[pi][0].replace(":"," h ")+' · '+ch.prog[pi][1]+'</span>';
     b.addEventListener('click',function(){ zapTo(ch.n); registerInterest(ch.cat,ch.name,1); document.getElementById('guide').scrollIntoView({behavior:'smooth'}); });
     mg.appendChild(b);
   });
@@ -489,6 +524,22 @@ function updateTV(ch,info,flash){
   document.getElementById('tvProgNext').textContent="Ensuite : "+nx[1]+" à "+nx[0].replace(":"," h ");
   var pct=Math.max(4,Math.min(100,Math.round((info.cur-info.start)/Math.max(1,(info.end-info.start))*100)));
   document.getElementById('tvProgBar').style.width=pct+"%";
+  /* Chaînes du domaine public : lecteur Internet Archive derrière l'écran verrouillé Ange Premium */
+  var frame=document.getElementById('tvFrame'), lock=document.getElementById('tvLock'), img=document.getElementById('tvImg');
+  document.getElementById('tvDp').hidden=!ch.dp;
+  if(ch.dp){
+    var aid=p[3]||"";
+    img.style.visibility="hidden";
+    frame.hidden=false;
+    if(frame.dataset.aid!==aid){ frame.src="https://archive.org/embed/"+aid; frame.dataset.aid=aid; }
+    document.getElementById('tvLockChan').textContent="Canal "+ch.n+" · "+ch.name;
+    document.getElementById('tvLockTitle').textContent=p[1];
+    lock.hidden=false;
+  } else {
+    img.style.visibility="";
+    frame.hidden=true; frame.removeAttribute('src'); frame.dataset.aid="";
+    lock.hidden=true;
+  }
   if(flash) flashChannel(ch.n);
   showBanner();
 }
@@ -504,12 +555,12 @@ function goLiveFull(){
   }
 }
 function zapTo(n){
-  current=Math.max(1,Math.min(12,n));
+  current=Math.max(1,Math.min(CHANNELS.length,n));
   if(firstZap){ firstZap=false; } else { goLiveFull(); }
   var ch=CHANNELS[current-1], info=nowInfo(ch);
   updateTV(ch,info,true);
   document.getElementById('zapNum').textContent=ch.n;
-  document.getElementById('zapName').textContent="Canal "+ch.n+" — "+ch.name+" · "+ch.genre;
+  document.getElementById('zapName').textContent="Canal "+ch.n+" — "+ch.name+" · "+ch.genre+(ch.dp?" · Domaine public · Ange Premium":"");
   document.getElementById('zapNow').innerHTML="<em>EN CE MOMENT · "+ch.prog[info.idx][0].replace(':',' h ')+"</em> — "+ch.prog[info.idx][1];
   var nx=ch.prog[(info.idx+1)%ch.prog.length];
   document.getElementById('zapNext').textContent="Ensuite : "+nx[1]+" ("+nx[0].replace(':',' h ')+")";
@@ -517,7 +568,7 @@ function zapTo(n){
   /* guide */
   document.getElementById('guideTitle').textContent="Le guide du Canal "+ch.n;
   document.getElementById('epgName').textContent="Canal "+ch.n+" — "+ch.name;
-  document.getElementById('epgGenre').textContent=ch.genre+" · "+ch.desc;
+  document.getElementById('epgGenre').textContent=ch.genre+" · "+ch.desc+(ch.dp?" · Chaîne du domaine public, réservée aux abonnés Ange Premium.":"");
   var list=document.getElementById('epgList'); list.innerHTML="";
   ch.prog.forEach(function(p,i){
     var li=document.createElement('li');
@@ -532,17 +583,17 @@ function zapTo(n){
 var keys=document.getElementById('zapKeys');
 CHANNELS.forEach(function(ch){
   var b=document.createElement('button'); b.type="button"; b.dataset.n=ch.n;
-  b.innerHTML="<b>"+ch.n+"</b><span>"+ch.name+"</span>";
+  b.innerHTML="<b>"+ch.n+"</b><span>"+ch.name+"</span>"+(ch.dp?'<span class="key-lock">'+LOCK_SVG+'</span>':"");
   b.setAttribute("aria-label","Zapper sur le canal "+ch.n+", "+ch.name);
   b.addEventListener('click',function(){ zapTo(ch.n); registerInterest(ch.cat,ch.name,1); });
   keys.appendChild(b);
 });
-document.getElementById('zapPrev').addEventListener('click',function(){ zapTo(current-1<1?12:current-1); });
-document.getElementById('zapNextBtn').addEventListener('click',function(){ zapTo(current+1>12?1:current+1); });
+document.getElementById('zapPrev').addEventListener('click',function(){ zapTo(current-1<1?CHANNELS.length:current-1); });
+document.getElementById('zapNextBtn').addEventListener('click',function(){ zapTo(current+1>CHANNELS.length?1:current+1); });
 document.getElementById('zapGuide').addEventListener('click',function(){ document.getElementById('guide').scrollIntoView({behavior:'smooth'}); });
 /* Écran TV : télécommande de l'écran + vrai plein écran */
-document.getElementById('tvPrev').addEventListener('click',function(){ zapTo(current-1<1?12:current-1); });
-document.getElementById('tvNext').addEventListener('click',function(){ zapTo(current+1>12?1:current+1); });
+document.getElementById('tvPrev').addEventListener('click',function(){ zapTo(current-1<1?CHANNELS.length:current-1); });
+document.getElementById('tvNext').addEventListener('click',function(){ zapTo(current+1>CHANNELS.length?1:current+1); });
 document.getElementById('tvInfo').addEventListener('click',function(){
   var b=document.getElementById('tvBanner');
   if(b.classList.contains('show')){ b.classList.remove('show'); if(bannerTimer) clearTimeout(bannerTimer); } else { showBanner(); }
@@ -561,8 +612,8 @@ document.addEventListener('fullscreenchange',function(){
 });
 document.addEventListener('keydown',function(e){
   if(e.target.matches('input,textarea')) return;
-  if(e.key==='ArrowUp'||e.key==='PageUp'){ e.preventDefault(); zapTo(current+1>12?1:current+1); }
-  else if(e.key==='ArrowDown'||e.key==='PageDown'){ e.preventDefault(); zapTo(current-1<1?12:current-1); }
+  if(e.key==='ArrowUp'||e.key==='PageUp'){ e.preventDefault(); zapTo(current+1>CHANNELS.length?1:current+1); }
+  else if(e.key==='ArrowDown'||e.key==='PageDown'){ e.preventDefault(); zapTo(current-1<1?CHANNELS.length:current-1); }
   else if(e.key==='f'||e.key==='F'){ toggleFull(); }
   else if(e.key==='i'||e.key==='I'){ document.getElementById('tvInfo').click(); }
 });
