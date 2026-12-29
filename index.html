@@ -849,6 +849,98 @@
       .lock-banner strong { color: var(--gold-bright); }
       .lock-banner span { color: #ecdfc0; font-size: .95rem; }
       .lock-banner a { color: var(--gold-bright); font-weight: 800; }
+
+      /* ---------- 🎬 CLASSIQUES LIBRES DE DROITS — films du domaine public (Internet Archive), SANS cadenas ---------- */
+      .pd-tag {
+        display: inline-block; align-self: flex-start;
+        background: rgba(46, 160, 67, .18); border: 1px solid rgba(126, 231, 135, .6);
+        color: #7ee787; font-size: .78rem; font-weight: 800; letter-spacing: .04em;
+        padding: .26rem .65rem; border-radius: 999px; text-transform: uppercase;
+      }
+      .pd-library-block {
+        margin-top: 2rem;
+        background: linear-gradient(165deg, #0d1524 0%, #05060a 55%, #101a2e 100%);
+        border: 1px solid rgba(110, 160, 255, .4);
+        border-radius: 20px;
+        padding: 1.6rem 1.3rem 1.8rem;
+        box-shadow: var(--shadow);
+      }
+      .pd-banner {
+        display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem;
+        background: rgba(46, 160, 67, .14); border: 1px solid rgba(126, 231, 135, .55);
+        border-radius: 14px; padding: .85rem 1rem; margin-bottom: 1.5rem;
+      }
+      .pd-banner strong { color: #7ee787; font-size: 1.05rem; letter-spacing: .02em; }
+      .pd-banner span { color: #d7e8d2; font-size: .95rem; }
+      .pd-subhead { font-family: "Cinzel", Georgia, serif; font-weight: 900; font-size: clamp(1.2rem, 4vw, 1.55rem); margin: 0 0 .35rem; }
+      .pd-subhead .gold { color: #9ecbff; }
+      .pd-subtext { margin: 0 0 1.1rem; color: var(--muted); max-width: 46rem; }
+      .pd-players { display: grid; gap: 1.3rem; grid-template-columns: 1fr; margin-bottom: 2rem; }
+      @media (min-width: 900px) { .pd-players { grid-template-columns: 1fr 1fr; } }
+      .pd-player-card {
+        background: rgba(255, 255, 255, .04); border: 1px solid var(--line); border-radius: 16px;
+        overflow: hidden; display: flex; flex-direction: column;
+      }
+      .pd-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+      .pd-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      .pd-body { padding: 1rem 1.1rem 1.15rem; display: flex; flex-direction: column; gap: .45rem; flex: 1; }
+      .pd-body h3, .pd-body h4 { font-family: "Cinzel", Georgia, serif; font-size: 1.13rem; font-weight: 700; margin: 0; line-height: 1.3; }
+      .pd-meta { font-size: .85rem; font-weight: 700; letter-spacing: .04em; color: #9ecbff; text-transform: uppercase; }
+      .pd-body p { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
+      .pd-body .btn { align-self: flex-start; margin-top: .35rem; }
+      .pd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); gap: 1.3rem; }
+      .pd-card {
+        background: rgba(255, 255, 255, .04); border: 1px solid var(--line); border-radius: 16px;
+        overflow: hidden; display: flex; flex-direction: column;
+      }
+      .pd-visual {
+        position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+        display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem;
+      }
+      .pd-visual-title {
+        font-family: "Cinzel Decorative", "Cinzel", Georgia, serif; font-weight: 700;
+        font-size: clamp(1.15rem, 3.4vw, 1.45rem); letter-spacing: .04em; line-height: 1.25;
+        color: #fff8e7; text-shadow: 0 3px 14px rgba(0, 0, 0, .85);
+      }
+      .pd-visual-year {
+        position: absolute; top: .6rem; left: .6rem;
+        background: rgba(5, 6, 10, .82); color: #9ecbff;
+        border: 1px solid rgba(110, 160, 255, .55);
+        font-size: .78rem; font-weight: 700; letter-spacing: .03em;
+        padding: .28rem .65rem; border-radius: 999px;
+      }
+      .pd-v-charade { background: radial-gradient(ellipse 90% 90% at 30% 10%, #4a2a6e 0%, #232048 55%, #0b0a1c 100%); }
+      .pd-v-kid { background: radial-gradient(ellipse 90% 90% at 50% 0%, #6e5a3e 0%, #3a3128 52%, #14100c 100%); }
+      .pd-v-general { background: radial-gradient(ellipse 90% 90% at 70% 10%, #51606b 0%, #263238 55%, #0d1117 100%); }
+      .pd-v-friday { background: radial-gradient(ellipse 90% 90% at 30% 15%, #3f5a4c 0%, #22332a 55%, #0a140e 100%); }
+      .pd-v-horreurs { background: radial-gradient(ellipse 90% 90% at 50% 110%, #2e7d32 0%, #0f2e1a 52%, #04150a 100%); }
+      .pd-v-plan9 { background: radial-gradient(ellipse 90% 90% at 70% 0%, #3d2a6e 0%, #1b1035 55%, #05030d 100%); }
+      .pd-library-block .pd-subtext { margin-bottom: 0; }
+      .pd-collections { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1.1rem; }
+      @media (min-width: 720px) { .pd-collections { grid-template-columns: repeat(3, 1fr); } }
+      .pd-collection {
+        border: 1px solid rgba(110, 160, 255, .35); border-radius: 14px;
+        background: rgba(110, 160, 255, .06); padding: 1.05rem 1.05rem 1.15rem;
+        display: flex; flex-direction: column; gap: .4rem;
+      }
+      .pd-collection h4 { font-family: "Cinzel", Georgia, serif; font-size: 1.08rem; margin: 0; line-height: 1.3; }
+      .pd-collection p { margin: 0; color: var(--muted); font-size: .93rem; flex: 1; }
+      .pd-collection .btn { align-self: flex-start; margin-top: .5rem; }
+      .pd-search { margin-top: 1.5rem; }
+      .pd-search-label { display: block; font-family: "Cinzel", Georgia, serif; font-weight: 700; font-size: 1.05rem; margin: 0 0 .55rem; }
+      .pd-search-row { display: flex; flex-wrap: wrap; gap: .6rem; }
+      .pd-search-row input {
+        flex: 1 1 240px; min-height: 52px;
+        background: #0a0d16; color: #fff;
+        border: 1px solid var(--line); border-radius: 12px;
+        padding: .7rem 1rem; font: inherit; font-size: 1rem;
+      }
+      .pd-search-row input::placeholder { color: #8b8b8b; }
+      .pd-search-row input:focus-visible { outline: 2px solid #9ecbff; outline-offset: 1px; }
+      .pd-search-row .btn { min-height: 52px; }
+      .pd-search-hint { margin: .55rem 0 0; color: var(--muted); font-size: .9rem; }
+      .pd-more { margin: 1.4rem 0 0; color: var(--muted); font-size: .95rem; }
+      .pd-more strong { color: #9ecbff; }
     </style>
   </head>
   <body>
@@ -932,6 +1024,7 @@
           <a href="#tendances">Tendances</a>
           <a href="#serie">La série</a>
           <a href="#films">Les films</a>
+          <a href="#classiques">🎬 Classiques libres de droits</a>
           <a href="#a-venir">Films à venir</a>
           <a href="#studio">Studio H24</a>
           <a href="#machine">⬇ La Machine</a>
@@ -1421,7 +1514,11 @@
       <section id="films">
         <div class="section-head">
           <h2>Les <span class="gold">films</span></h2>
-          <p>Les grandes aventures d'André JM, en plus des épisodes de la série : des histoires complètes, différentes à chaque fois.</p>
+          <p>Les grandes aventures d'André JM, en plus des épisodes de la série : des histoires complètes, différentes à chaque fois. Et maintenant, mélangés au même catalogue, côte à côte avec les films d'André JM : les grands classiques du domaine public, libres de droits et hébergés gratuitement par Internet Archive — repère-les à leur badge « Domaine public ».</p>
+        </div>
+        <div class="pd-banner" role="note">
+          <strong>✅ DOMAINE PUBLIC</strong>
+          <span>Les classiques au badge vert sont libres de droits : ils se regardent gratuitement, sans abonnement. Les plus grands se lisent directement ici, dans le lecteur du site ; les autres s'ouvrent sur Internet Archive.</span>
         </div>
         <div class="grid">
 
@@ -1440,6 +1537,19 @@
             </div>
           </article>
 
+          <article class="pd-card">
+            <div class="pd-frame">
+              <iframe src="https://archive.org/embed/ATripToTheMoonGeorgeMelies" title="Le Voyage dans la Lune (1902) — lecteur Internet Archive" loading="lazy" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+            <div class="pd-body">
+              <span class="pd-tag">Domaine public</span>
+              <span class="pd-meta">1902 · Georges Méliès</span>
+              <h3>Le Voyage dans la Lune</h3>
+              <p>Le tout premier grand film de science-fiction : des astronomes partent en fusée-obus jusqu'à la Lune et y rencontrent ses habitants. Le classique de Méliès se regarde directement ici, dans le lecteur du site, via Internet Archive.</p>
+              <a class="btn btn-ghost" href="https://archive.org/details/ATripToTheMoonGeorgeMelies" target="_blank" rel="noopener">Ouvrir sur Internet Archive ↗</a>
+            </div>
+          </article>
+
           <article class="card">
             <div class="poster">
               <img src="asset-fa9aa199eb.jpg" alt="Affiche de La Tour aux Cheveux d'Or : André grimpe vers la fenêtre où une jeune femme laisse tomber ses longs cheveux dorés" loading="lazy" />
@@ -1451,6 +1561,19 @@
               <div class="card-actions">
                 <button class="btn btn-ghost" type="button" disabled>En production</button>
               </div>
+            </div>
+          </article>
+
+          <article class="pd-card">
+            <div class="pd-frame">
+              <iframe src="https://archive.org/embed/gullivers_travels1939" title="Les Voyages de Gulliver (1939) — lecteur Internet Archive" loading="lazy" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+            <div class="pd-body">
+              <span class="pd-tag">Domaine public</span>
+              <span class="pd-meta">1939 · Fleischer</span>
+              <h3>Les Voyages de Gulliver</h3>
+              <p>Le grand dessin animé des studios Fleischer : naufragé, Gulliver échoue au pays des Lilliputiens, des habitants minuscules qui le prennent d'abord pour un géant dangereux. À regarder directement ici, dans le lecteur du site, via Internet Archive.</p>
+              <a class="btn btn-ghost" href="https://archive.org/details/gullivers_travels1939" target="_blank" rel="noopener">Ouvrir sur Internet Archive ↗</a>
             </div>
           </article>
 
@@ -1468,6 +1591,122 @@
             </div>
           </article>
 
+          <article class="pd-card">
+            <div class="pd-visual pd-v-charade">
+              <span class="pd-visual-year">1963</span>
+              <span class="pd-visual-title">Charade</span>
+            </div>
+            <div class="pd-body">
+              <span class="pd-tag">Domaine public</span>
+              <span class="pd-meta">1963 · Stanley Donen</span>
+              <h3>Charade</h3>
+              <p>Cary Grant et Audrey Hepburn dans une comédie policière pleine de rebondissements, tournée à Paris : une veuve est poursuivie par les anciens complices de son mari, tous à la recherche d'une fortune disparue.</p>
+              <a class="btn btn-play" href="https://archive.org/search?query=Charade+1963" target="_blank" rel="noopener">▶ Regarder sur Internet Archive</a>
+            </div>
+          </article>
+
+          <article class="pd-card">
+            <div class="pd-visual pd-v-kid">
+              <span class="pd-visual-year">1921</span>
+              <span class="pd-visual-title">Le Kid</span>
+            </div>
+            <div class="pd-body">
+              <span class="pd-tag">Domaine public</span>
+              <span class="pd-meta">1921 · Charlie Chaplin</span>
+              <h3>Le Kid</h3>
+              <p>Le premier long métrage de Charlie Chaplin : Charlot recueille un enfant abandonné et l'élève avec tendresse, entre rires et larmes. Un des plus grands films du cinéma muet.</p>
+              <a class="btn btn-play" href="https://archive.org/search?query=The+Kid+Chaplin+1921" target="_blank" rel="noopener">▶ Regarder sur Internet Archive</a>
+            </div>
+          </article>
+
+          <article class="pd-card">
+            <div class="pd-visual pd-v-general">
+              <span class="pd-visual-year">1926</span>
+              <span class="pd-visual-title">Le Mécano de la « General »</span>
+            </div>
+            <div class="pd-body">
+              <span class="pd-tag">Domaine public</span>
+              <span class="pd-meta">1926 · Buster Keaton</span>
+              <h3>Le Mécano de la « General »</h3>
+              <p>Buster Keaton, seul contre tous, part récupérer sa locomotive volée pendant la guerre de Sécession. Cascades prodigieuses et poursuite légendaire : un chef-d'œuvre du burlesque.</p>
+              <a class="btn btn-play" href="https://archive.org/search?query=The+General+Buster+Keaton+1926" target="_blank" rel="noopener">▶ Regarder sur Internet Archive</a>
+            </div>
+          </article>
+
+          <article class="pd-card">
+            <div class="pd-visual pd-v-friday">
+              <span class="pd-visual-year">1940</span>
+              <span class="pd-visual-title">His Girl Friday</span>
+            </div>
+            <div class="pd-body">
+              <span class="pd-tag">Domaine public</span>
+              <span class="pd-meta">1940 · Howard Hawks</span>
+              <h3>His Girl Friday</h3>
+              <p>« La Dame du vendredi » : Cary Grant et Rosalind Russell en journalistes rivaux et ex-époux, dans une comédie au rythme étourdissant, célèbre pour ses dialogues qui fusent.</p>
+              <a class="btn btn-play" href="https://archive.org/search?query=His+Girl+Friday+1940" target="_blank" rel="noopener">▶ Regarder sur Internet Archive</a>
+            </div>
+          </article>
+
+          <article class="pd-card">
+            <div class="pd-visual pd-v-horreurs">
+              <span class="pd-visual-year">1960</span>
+              <span class="pd-visual-title">La Boutique des horreurs</span>
+            </div>
+            <div class="pd-body">
+              <span class="pd-tag">Domaine public</span>
+              <span class="pd-meta">1960 · Roger Corman</span>
+              <h3>La Boutique des horreurs</h3>
+              <p>Un jeune fleuriste découvre une plante étrange… qui réclame du sang pour grandir. La comédie horrifique culte de Roger Corman, tournée en quelques jours et devenue légendaire.</p>
+              <a class="btn btn-play" href="https://archive.org/search?query=The+Little+Shop+of+Horrors+1960" target="_blank" rel="noopener">▶ Regarder sur Internet Archive</a>
+            </div>
+          </article>
+
+          <article class="pd-card">
+            <div class="pd-visual pd-v-plan9">
+              <span class="pd-visual-year">1959</span>
+              <span class="pd-visual-title">Plan 9 from Outer Space</span>
+            </div>
+            <div class="pd-body">
+              <span class="pd-tag">Domaine public</span>
+              <span class="pd-meta">1959 · Ed Wood</span>
+              <h3>Plan 9 from Outer Space</h3>
+              <p>Des extraterrestres réveillent les morts pour empêcher l'humanité de détruire l'univers. Le film culte d'Ed Wood, célèbre dans le monde entier, à découvrir dans sa version originale.</p>
+              <a class="btn btn-play" href="https://archive.org/search?query=Plan+9+from+Outer+Space+1959" target="_blank" rel="noopener">▶ Regarder sur Internet Archive</a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- ================= 📚 TOUTE LA BIBLIOTHÈQUE DU DOMAINE PUBLIC — Internet Archive, dans le fil du catalogue ================= -->
+        <div class="pd-library-block" id="classiques">
+          <h3 class="pd-subhead">📚 Toute la bibliothèque <span class="gold">du domaine public</span></h3>
+          <p class="pd-subtext">Des milliers de films du domaine public sont accessibles depuis le site grâce à Internet Archive, la grande bibliothèque numérique gratuite : longs métrages, dessins animés, films muets, comédies, westerns, films noirs et d'aventure. Les plus grands classiques se regardent directement dans le lecteur du site, mélangés au catalogue ci-dessus ; tout le reste de la bibliothèque s'ouvre en un toucher, par collection ou par recherche — gratuitement et sans inscription.</p>
+          <div class="pd-collections">
+            <article class="pd-collection">
+              <h4>🎞️ Longs métrages</h4>
+              <p>Des milliers de longs métrages du domaine public : comédies, drames, westerns, films noirs et films d'aventure, des débuts du cinéma aux années 1960.</p>
+              <a class="btn btn-play" href="https://archive.org/details/feature_films" target="_blank" rel="noopener">Ouvrir la collection →</a>
+            </article>
+            <article class="pd-collection">
+              <h4>🐰 Dessins animés et animation</h4>
+              <p>Les dessins animés classiques et les films d'animation libres de droits : les héros animés d'autrefois, pour les petits et les grands.</p>
+              <a class="btn btn-play" href="https://archive.org/details/animationandcartoons" target="_blank" rel="noopener">Ouvrir la collection →</a>
+            </article>
+            <article class="pd-collection">
+              <h4>🎹 Films muets</h4>
+              <p>Les trésors du cinéma muet : Chaplin, Keaton, Méliès et tous les pionniers du septième art, à redécouvrir en version originale.</p>
+              <a class="btn btn-play" href="https://archive.org/details/silent_films" target="_blank" rel="noopener">Ouvrir la collection →</a>
+            </article>
+          </div>
+          <form class="pd-search" action="https://archive.org/search" method="get" target="_blank" role="search">
+            <label class="pd-search-label" for="pdSearch">🔎 Chercher un film du domaine public</label>
+            <div class="pd-search-row">
+              <input id="pdSearch" name="query" type="search" placeholder="Un titre, un acteur, une année… (ex. : Chaplin, Nosferatu, western)" autocomplete="off" />
+              <button class="btn btn-play" type="submit">Chercher dans la bibliothèque</button>
+            </div>
+            <p class="pd-search-hint">La recherche s'ouvre sur Internet Archive, dans un nouvel onglet — gratuitement, sans inscription.</p>
+          </form>
+          <p class="pd-more">Et ce n'est qu'un début : <strong>d'autres classiques du domaine public seront ajoutés au fur et à mesure</strong>, mélangés au catalogue du serveur, aux côtés des films d'André JM.</p>
         </div>
       </section>
 
