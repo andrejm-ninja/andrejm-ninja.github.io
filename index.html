@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr">
-  <head>     <!-- Porte de connexion : catalogue cache et inaccessible tant qu'aucun compte n'est connecte -->     <style>html.ange-ferme{overflow:hidden!important}html.ange-ferme body>*:not(#angeLogin){visibility:hidden!important}</style>     <script>try{if(!localStorage.getItem('angePremiumSession'))document.documentElement.classList.add('ange-ferme')}catch(e){document.documentElement.classList.add('ange-ferme')}</script>
+  <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
@@ -30,12 +30,12 @@
     <meta property="og:title" content="Le Serveur de André JM Ninja — Films en streaming et téléchargement | AndréJM et Nino Archangel" />
     <meta property="og:description" content="Les films d'André JM et Nino, la série La Carte au Trésor : streaming dans le lecteur du site et téléchargement 100 % légal, entièrement en français." />
     <meta property="og:url" content="https://andrejm-ninja.github.io/" />
-    <meta property="og:image" content="https://andrejm-ninja.github.io/asset-ca3ea59f99.webp" />
+    <meta property="og:image" content="https://andrejm-ninja.github.io/assets/logo-ninja.webp" />
     <meta property="og:image:alt" content="Logo du Serveur de André JM Ninja : André JM et Nino en ninjas masqués, avec de grandes ailes d'ange blanches, dans un cadre doré" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Le Serveur de André JM Ninja — Films en streaming et téléchargement | AndréJM et Nino Archangel" />
     <meta name="twitter:description" content="Les films d'André JM et Nino, la série La Carte au Trésor : streaming et téléchargement 100 % légal, entièrement en français." />
-    <meta name="twitter:image" content="https://andrejm-ninja.github.io/asset-ca3ea59f99.webp" />
+    <meta name="twitter:image" content="https://andrejm-ninja.github.io/assets/logo-ninja.webp" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -54,6 +54,26 @@
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      /* ---------- 📺 LE CATALOGUE AJM+ — tout le catalogue de l'ancien site, avec cadenas Ange Premium ---------- */
+      .ajm-cat {
+        background: linear-gradient(165deg, #0b0e18 0%, #05060a 55%, #171106 100%);
+        border: 1px solid rgba(217, 164, 65, .55);
+        border-radius: 20px;
+        padding: 1.6rem 1.3rem 1.8rem;
+        box-shadow: var(--shadow);
+      }
+      .ajm-cat .section-head h2 .gold { color: var(--gold-bright); }
+      .yt-cta {
+        display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem;
+        background: rgba(229, 9, 20, .1); border: 1px solid rgba(229, 9, 20, .5);
+        border-radius: 14px; padding: 1rem 1.1rem; margin: 0 0 1.3rem;
+      }
+      .yt-cta p { margin: 0; color: #ecdfc0; flex: 1 1 260px; }
+      .yt-cta p strong { color: #fff; }
+      .ajm-cat-note { margin: 1.4rem 0 0; color: var(--muted); font-size: .95rem; }
+      .ajm-cat-note strong { color: #ecdfc0; }
+      .ajm-cat-note a { color: var(--gold-bright); font-weight: 700; }
     </style>
     <style>
       :root {
@@ -586,6 +606,22 @@
         padding: .3rem .7rem; border-radius: 999px;
       }
 
+      /* ---------- 📺 AJM+ — Andréjm Tv : lien vers l'autre site d'André (films et affiches) ---------- */
+      .ajmplus-band {
+        margin-top: 2.2rem;
+        background: linear-gradient(165deg, #0b0e18 0%, #05060a 55%, #171106 100%);
+        border: 1px solid rgba(217, 164, 65, .55);
+        border-radius: 20px;
+        padding: 1.7rem 1.4rem 1.8rem;
+        box-shadow: var(--shadow);
+        text-align: center;
+      }
+      .ajmplus-band h2 { font-family: "Cinzel", Georgia, serif; font-weight: 900; font-size: clamp(1.4rem, 4.5vw, 2rem); margin: 0 0 .5rem; color: #f7ecd2; }
+      .ajmplus-band h2 .gold { color: var(--gold-bright); }
+      .ajmplus-band > p { margin: 0 auto 1.3rem; color: var(--muted); max-width: 44rem; font-size: 1.02rem; }
+      .ajmplus-band > p strong { color: #ecdfc0; }
+      .ajmplus-btn { font-size: 1.15rem; padding: .85rem 2rem; border-radius: 12px; min-height: 58px; box-shadow: 0 14px 34px rgba(0,0,0,.55); }
+
       /* ---------- 🏆 Les meilleurs films du moment (classement de l'algorithme) ---------- */
       .top-films {
         margin-top: 2.2rem;
@@ -889,20 +925,12 @@
       .lock-banner span { color: #ecdfc0; font-size: .95rem; }
       .lock-banner a { color: var(--gold-bright); font-weight: 800; }
 
-      /* ---------- 🎬 CLASSIQUES LIBRES DE DROITS — films du domaine public (Internet Archive), SANS cadenas ---------- */
+      /* ---------- 🎬 CLASSIQUES LIBRES DE DROITS — films du domaine public, mélangés au catalogue, regardables sur place ---------- */
       .pd-tag {
         display: inline-block; align-self: flex-start;
         background: rgba(46, 160, 67, .18); border: 1px solid rgba(126, 231, 135, .6);
         color: #7ee787; font-size: .78rem; font-weight: 800; letter-spacing: .04em;
         padding: .26rem .65rem; border-radius: 999px; text-transform: uppercase;
-      }
-      .pd-library-block {
-        margin-top: 2rem;
-        background: linear-gradient(165deg, #0d1524 0%, #05060a 55%, #101a2e 100%);
-        border: 1px solid rgba(110, 160, 255, .4);
-        border-radius: 20px;
-        padding: 1.6rem 1.3rem 1.8rem;
-        box-shadow: var(--shadow);
       }
       .pd-banner {
         display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem;
@@ -911,27 +939,17 @@
       }
       .pd-banner strong { color: #7ee787; font-size: 1.05rem; letter-spacing: .02em; }
       .pd-banner span { color: #d7e8d2; font-size: .95rem; }
-      .pd-subhead { font-family: "Cinzel", Georgia, serif; font-weight: 900; font-size: clamp(1.2rem, 4vw, 1.55rem); margin: 0 0 .35rem; }
-      .pd-subhead .gold { color: #9ecbff; }
-      .pd-subtext { margin: 0 0 1.1rem; color: var(--muted); max-width: 46rem; }
-      .pd-players { display: grid; gap: 1.3rem; grid-template-columns: 1fr; margin-bottom: 2rem; }
-      @media (min-width: 900px) { .pd-players { grid-template-columns: 1fr 1fr; } }
-      .pd-player-card {
+      .pd-card {
         background: rgba(255, 255, 255, .04); border: 1px solid var(--line); border-radius: 16px;
         overflow: hidden; display: flex; flex-direction: column;
       }
       .pd-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
       .pd-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
       .pd-body { padding: 1rem 1.1rem 1.15rem; display: flex; flex-direction: column; gap: .45rem; flex: 1; }
-      .pd-body h3, .pd-body h4 { font-family: "Cinzel", Georgia, serif; font-size: 1.13rem; font-weight: 700; margin: 0; line-height: 1.3; }
+      .pd-body h3 { font-family: "Cinzel", Georgia, serif; font-size: 1.13rem; font-weight: 700; margin: 0; line-height: 1.3; }
       .pd-meta { font-size: .85rem; font-weight: 700; letter-spacing: .04em; color: #9ecbff; text-transform: uppercase; }
       .pd-body p { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
-      .pd-body .btn { align-self: flex-start; margin-top: .35rem; }
-      .pd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); gap: 1.3rem; }
-      .pd-card {
-        background: rgba(255, 255, 255, .04); border: 1px solid var(--line); border-radius: 16px;
-        overflow: hidden; display: flex; flex-direction: column;
-      }
+      .pd-mention { align-self: flex-start; margin-top: .35rem; color: #d7e8d2; font-size: .92rem; font-weight: 700; }
       .pd-visual {
         position: relative; aspect-ratio: 16 / 9; overflow: hidden;
         display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem;
@@ -954,32 +972,7 @@
       .pd-v-friday { background: radial-gradient(ellipse 90% 90% at 30% 15%, #3f5a4c 0%, #22332a 55%, #0a140e 100%); }
       .pd-v-horreurs { background: radial-gradient(ellipse 90% 90% at 50% 110%, #2e7d32 0%, #0f2e1a 52%, #04150a 100%); }
       .pd-v-plan9 { background: radial-gradient(ellipse 90% 90% at 70% 0%, #3d2a6e 0%, #1b1035 55%, #05030d 100%); }
-      .pd-library-block .pd-subtext { margin-bottom: 0; }
-      .pd-collections { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1.1rem; }
-      @media (min-width: 720px) { .pd-collections { grid-template-columns: repeat(3, 1fr); } }
-      .pd-collection {
-        border: 1px solid rgba(110, 160, 255, .35); border-radius: 14px;
-        background: rgba(110, 160, 255, .06); padding: 1.05rem 1.05rem 1.15rem;
-        display: flex; flex-direction: column; gap: .4rem;
-      }
-      .pd-collection h4 { font-family: "Cinzel", Georgia, serif; font-size: 1.08rem; margin: 0; line-height: 1.3; }
-      .pd-collection p { margin: 0; color: var(--muted); font-size: .93rem; flex: 1; }
-      .pd-collection .btn { align-self: flex-start; margin-top: .5rem; }
-      .pd-search { margin-top: 1.5rem; }
-      .pd-search-label { display: block; font-family: "Cinzel", Georgia, serif; font-weight: 700; font-size: 1.05rem; margin: 0 0 .55rem; }
-      .pd-search-row { display: flex; flex-wrap: wrap; gap: .6rem; }
-      .pd-search-row input {
-        flex: 1 1 240px; min-height: 52px;
-        background: #0a0d16; color: #fff;
-        border: 1px solid var(--line); border-radius: 12px;
-        padding: .7rem 1rem; font: inherit; font-size: 1rem;
-      }
-      .pd-search-row input::placeholder { color: #8b8b8b; }
-      .pd-search-row input:focus-visible { outline: 2px solid #9ecbff; outline-offset: 1px; }
-      .pd-search-row .btn { min-height: 52px; }
-      .pd-search-hint { margin: .55rem 0 0; color: var(--muted); font-size: .9rem; }
-      .pd-more { margin: 1.4rem 0 0; color: var(--muted); font-size: .95rem; }
-      .pd-more strong { color: #9ecbff; }
+
     </style>
   </head>
   <body>
@@ -1009,7 +1002,7 @@
             <p class="abo-price">0,50&nbsp;€ <small>/ mois</small></p>
             <p>Tous les films en illimité, mois par mois : la formule la plus simple pour découvrir Ange Premium.</p>
             <div class="btn-wrap">
-              <a class="btn btn-play btn-xl gate-plan" href="https://buy.stripe.com/5kQ7sM7RVaim4yC5R96wE00" style="width:100%">Choisir le mensuel — 0,50&nbsp;€/mois</a>
+              <button class="btn btn-play btn-xl gate-plan" type="button" data-plan="mensuel" style="width:100%">Choisir le mensuel — 0,50&nbsp;€/mois</button>
             </div>
           </article>
           <article class="abo-card best">
@@ -1018,13 +1011,13 @@
             <p class="abo-price">5&nbsp;€ <small>/ an</small></p>
             <p>Tous les films en illimité pendant une année entière. <span class="abo-save">1&nbsp;€ d'économie</span> par rapport à douze mois à 0,50&nbsp;€ (6&nbsp;€) : deux mois offerts.</p>
             <div class="btn-wrap">
-              <a class="btn btn-play btn-xl gate-plan" href="https://buy.stripe.com/9B6cN6dcf8ae6GK1AT6wE01" style="width:100%">Choisir l'annuel — 5&nbsp;€/an</a>
+              <button class="btn btn-play btn-xl gate-plan" type="button" data-plan="annuel" style="width:100%">Choisir l'annuel — 5&nbsp;€/an</button>
             </div>
           </article>
         </div>
         <button class="btn btn-ghost welcome-enter" id="welcomeEnter" type="button">Entrer sur le site →</button>
         <p class="welcome-lock-line">🔒 <strong>Tant que tu n'es pas abonné Ange Premium, chaque film porte un cadenas.</strong> Touche un cadenas : il t'amène à la création de ton compte, puis au choix de ta formule.</p>
-        <p class="welcome-note"><strong>Le paiement en ligne est ouvert :</strong> touche ta formule pour payer en toute sécurité via Stripe — 0,50&nbsp;€ par mois ou 5&nbsp;€ par an.</p>
+        <p class="welcome-note"><strong>Le paiement en ligne sera branché dès que le compte de paiement d'André sera connecté :</strong> à ce moment-là, ces mêmes boutons ouvriront le vrai paiement, à ces mêmes prix — 0,50&nbsp;€ par mois et 5&nbsp;€ par an. Les cadenas montrent le modèle d'abonnement du site, comme sur les plateformes payantes.</p>
       </div>
     </div>
 
@@ -1063,7 +1056,7 @@
           <a href="#tendances">Tendances</a>
           <a href="#serie">La série</a>
           <a href="#films">Les films</a>
-          <a href="#classiques">🎬 Classiques libres de droits</a>
+          <a href="#catalogue-ajm">📺 Catalogue AJM+</a>
           <a href="#a-venir">Films à venir</a>
           <a href="#studio">Studio H24</a>
           <a href="#machine">⬇ La Machine</a>
@@ -1126,6 +1119,1111 @@
         <p class="server-note">Les épisodes de la série, dont les fichiers sont trop lourds pour l'hébergement du site, se regardent eux aussi dans le lecteur intégré du serveur, via YouTube.</p>
       </section>
 
+      <!-- ================= 📺 AJM+ — ANDRÉJM TV : TOUS SES FILMS ET SES AFFICHES ================= -->
+      <section id="ajm-plus" class="ajmplus-band">
+        <h2>📺 AJM+ — Andréjm Tv : <span class="gold">tous ses films et ses affiches</span></h2>
+        <p>André a aussi son autre site, <strong>AJM+ — Andréjm Tv</strong> : tu y retrouves ses films et ses <strong>32 affiches AndréJM x Nino</strong>, réunis au même endroit. Un toucher sur le bouton et tu y es.</p>
+        <a class="btn btn-play btn-xl ajmplus-btn" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">📺 Ouvrir AJM+ Andréjm Tv</a>
+      </section>
+
+      <!-- ================= 📺 LE CATALOGUE AJM+ — TOUT LE CATALOGUE DE L'ANCIEN SITE, AVEC LES CADENAS ANGE PREMIUM ================= -->
+      <section id="catalogue-ajm" class="ajm-cat">
+        <div class="section-head">
+          <h2>📺 Le catalogue <span class="gold">AJM+</span></h2>
+          <p>Tout le catalogue de l'ancien site AJM+ — Andréjm Tv est maintenant ici, dans le Serveur de André JM Ninja : les films complets d'André, ses émissions Tv Jm, ses Contes en live action, ses films Country André x Nino et toute sa chaîne YouTube AndréJm Officiel. Chaque carte porte le cadenas Ange Premium, comme les autres films du site : touche un cadenas, crée ton compte, puis choisis ta formule pour ouvrir le catalogue.</p>
+        </div>
+        <div class="lock-banner" role="note">
+          <strong>🔒 Catalogue Ange Premium</strong>
+          <span>Toutes les cartes AJM+ ci-dessous sont verrouillées tant que tu n'es pas abonné Ange Premium — 0,50&nbsp;€/mois ou 5&nbsp;€/an. Les boutons ouvrent la vidéo, la playlist ou la chaîne correspondante sur YouTube, ou le site AJM+.</span>
+          <a href="#abonnement">Voir Ange Premium</a>
+        </div>
+        <div class="lot-head">
+          <h3>🎬 Films complets <span class="gold">d'André</span></h3>
+          <p>Les grands films complets venus d'AJM+ : la Carte au trésor, Noël et le Voleur de Lune.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="poster">
+              <img src="asset-15c7cd7a94.jpg" alt="Affiche d'André et la Carte au trésor : André, Léa et Léo suivent la carte, poursuivis par le T-Rex et les robots" loading="lazy" />
+              <span class="badge">FILM COMPLET · 4 MIN</span>
+            </div>
+            <div class="card-body">
+              <h3>André et la Carte au trésor</h3>
+              <p>André, Léa et Léo suivent la carte au trésor… mais le T-Rex les pourchasse avec les robots ! Grande poursuite, trésor découvert et fin heureuse en famille. Le film complet d'AJM+, à regarder sur YouTube.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-youtube="4w9sd5o1TCA" data-title="André et la Carte au trésor">▶ Regarder</button>
+                <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=4w9sd5o1TCA" target="_blank" rel="noopener">YouTube ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-63d7b03821.jpg" alt="Affiche d'André sauve Noël : grotte de glace, trésor de Noël, rennes et T-Rex gentil" loading="lazy" />
+              <span class="badge">EN PRODUCTION</span>
+            </div>
+            <div class="card-body">
+              <h3>André sauve Noël</h3>
+              <p>Grotte de glace, trésor de Noël, rennes et un T-Rex devenu gentil : André, Léa, Léo et les robots sauvent Noël. Le film complet arrive très bientôt — ses Shorts de Noël sont déjà là, dans la playlist officielle.</p>
+              <div class="card-actions">
+                <a class="btn btn-play" href="https://www.youtube.com/playlist?list=PLKZRssjjkW4k" target="_blank" rel="noopener">▶ La playlist Noël</a>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-824e739332.webp" alt="Affiche du Voleur de Lune : André et Nino face à la Lune" loading="lazy" />
+              <span class="badge">EN PRÉPARATION</span>
+            </div>
+            <div class="card-body">
+              <h3>Le Voleur de Lune</h3>
+              <p>Le grand film du voleur de lune avec André et Nino, en prises de vue réelles, dialogues en français : le navire monte jusqu'à la Lune, la Lune finit dans un caddie, et il faut la remettre en place. En préparation, plan par plan.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>En préparation</button>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">Voir sur AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="poster">
+              <img src="asset-acb307c92a.jpg" alt="Affiche d'André et le Royaume de la Lune : André, Léa et Léo voyagent jusqu'au Royaume de la Lune" loading="lazy" />
+              <span class="badge">EN PRÉPARATION</span>
+            </div>
+            <div class="card-body">
+              <h3>André et le Royaume de la Lune</h3>
+              <p>André, Léa et Léo voyagent jusqu'au Royaume de la Lune pour une immense histoire féerique, sans T-Rex ni robots. Un des grands films en préparation sur AJM+.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>En préparation</button>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">Voir sur AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="lot-head">
+          <h3>📺 Émissions <span class="gold">Tv Jm</span></h3>
+          <p>La chaîne Tv Jm d'André x Nino, en direct H24 et 7/7 sur AJM+ : le talk-show, le journal, le gaming et la famille, comme à la télévision. Le direct se regarde sur YouTube.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="poster">
+              <img src="asset-acb307c92a.jpg" alt="Affiche du direct Tv Jm : André x Nino, Le Voleur de Lune" loading="lazy" />
+              <span class="badge">🔴 DIRECT H24</span>
+            </div>
+            <div class="card-body">
+              <h3>Tv Jm — le direct</h3>
+              <p>La chaîne Tv Jm en direct, jour et nuit : émissions, journal, film du soir et bandes-annonces s'enchaînent. Appuie sur Lecture pour ouvrir le direct Tv Jm sur YouTube.</p>
+              <div class="card-actions">
+                <button class="btn btn-play" type="button" data-youtube="aQTeTa3t-0Y" data-title="Tv Jm — le direct">▶ Regarder le direct</button>
+                <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=aQTeTa3t-0Y" target="_blank" rel="noopener">YouTube ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-29ca3d8dc5.jpg" alt="Affiche de l'émission Tv Jm : Touche pas à mon écran !" loading="lazy" />
+              <span class="badge">ÉMISSION TV JM</span>
+            </div>
+            <div class="card-body">
+              <h3>Touche pas à mon écran !</h3>
+              <p>Le grand talk-show d'André : débats, rigolade et invités surprises, le rendez-vous du soir sur Tv Jm.</p>
+              <div class="card-actions">
+                <a class="btn btn-play" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">▶ Voir sur AJM+</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-15c7cd7a94.jpg" alt="Affiche de l'émission Tv Jm : Le Journal d'André" loading="lazy" />
+              <span class="badge">ÉMISSION TV JM</span>
+            </div>
+            <div class="card-body">
+              <h3>Le Journal d'André</h3>
+              <p>Reportages et nouvelles des films d'André, Léa, Léo et le T-Rex : le journal de la chaîne, à 13h00, et le Journal du soir à 20h00 avant le film.</p>
+              <div class="card-actions">
+                <a class="btn btn-play" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">▶ Voir sur AJM+</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-43df796a9f.webp" alt="Affiche de l'émission Tv Jm : André Gaming News" loading="lazy" />
+              <span class="badge">ÉMISSION TV JM</span>
+            </div>
+            <div class="card-body">
+              <h3>André Gaming News</h3>
+              <p>Jeux, consoles PS5 et au-delà, sketchs 100 % rigolade : l'émission gaming d'André sur Tv Jm.</p>
+              <div class="card-actions">
+                <a class="btn btn-play" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">▶ Voir sur AJM+</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-acb307c92a.jpg" alt="Affiche de l'émission Tv Jm : La Famille d'André" loading="lazy" />
+              <span class="badge">ÉMISSION TV JM</span>
+            </div>
+            <div class="card-body">
+              <h3>La Famille d'André</h3>
+              <p>Léa, Léo, les robots et les plus beaux moments en famille : l'émission familiale de Tv Jm.</p>
+              <div class="card-actions">
+                <a class="btn btn-play" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">▶ Voir sur AJM+</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-4d2dd22323.jpg" alt="Affiche de l'émission Tv Jm : Le matin des enfants d'André" loading="lazy" />
+              <span class="badge">ÉMISSION TV JM</span>
+            </div>
+            <div class="card-body">
+              <h3>Le matin des enfants d'André</h3>
+              <p>Contes, T-Rex gentil et héros en famille pour bien se réveiller : le rendez-vous des enfants, le matin sur Tv Jm.</p>
+              <div class="card-actions">
+                <a class="btn btn-play" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">▶ Voir sur AJM+</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-fa9aa199eb.jpg" alt="Affiche de l'émission Tv Jm : Le goûter des Shorts" loading="lazy" />
+              <span class="badge">ÉMISSION TV JM</span>
+            </div>
+            <div class="card-body">
+              <h3>Le goûter des Shorts</h3>
+              <p>Les Shorts T-Rex et trésor d'André, à l'heure du goûter sur Tv Jm.</p>
+              <div class="card-actions">
+                <a class="btn btn-play" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">▶ Voir sur AJM+</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-824e739332.webp" alt="Affiche de l'émission Tv Jm : La nuit d'André x Nino" loading="lazy" />
+              <span class="badge">ÉMISSION TV JM</span>
+            </div>
+            <div class="card-body">
+              <h3>La nuit d'André x Nino</h3>
+              <p>Directs, films et Shorts en continu, toute la nuit : le meilleur de la journée et les directs de la nuit.</p>
+              <div class="card-actions">
+                <a class="btn btn-play" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">▶ Voir sur AJM+</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-63d7b03821.jpg" alt="Affiche de l'émission Tv Jm : Reportages Tv Jm" loading="lazy" />
+              <span class="badge">ÉMISSION TV JM</span>
+            </div>
+            <div class="card-body">
+              <h3>Reportages Tv Jm</h3>
+              <p>Des reportages sur la chaîne Tv Jm, comme à la télé : les coulisses des films et de la famille d'André.</p>
+              <div class="card-actions">
+                <a class="btn btn-play" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">▶ Voir sur AJM+</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="lot-head">
+          <h3>✨ Contes <span class="gold">en live action</span></h3>
+          <p>Les contes féeriques d'André en prises de vue réelles, pas en dessin animé — venus de la rangée « Contes » d'AJM+.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="poster">
+              <img src="asset-c53306f0d3.webp" alt="Affiche du conte en live action : André et le monde de la Reine des Neiges" loading="lazy" />
+              <span class="badge">CONTE LIVE ACTION</span>
+            </div>
+            <div class="card-body">
+              <h3>André et le monde de la Reine des Neiges</h3>
+              <p>André, Léa et Léo entrent dans le royaume de glace : palais de cristal, aurores boréales et bonhomme de neige rigolo, en prises de vue réelles.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>En préparation</button>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">Voir sur AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-43df796a9f.webp" alt="Affiche du conte en live action : André et Pinocchio" loading="lazy" />
+              <span class="badge">CONTE LIVE ACTION</span>
+            </div>
+            <div class="card-body">
+              <h3>André et Pinocchio</h3>
+              <p>André aide le petit pantin de bois au long nez à devenir un vrai garçon : atelier de Geppetto, fée bleue et village féerique en live action.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>En préparation</button>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">Voir sur AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-fa9aa199eb.jpg" alt="Affiche du conte en live action : André et le monde de Raiponce" loading="lazy" />
+              <span class="badge">CONTE LIVE ACTION</span>
+            </div>
+            <div class="card-body">
+              <h3>André et le monde de Raiponce</h3>
+              <p>La tour, les longs cheveux d'or et les lanternes dans le ciel : André délivre la princesse du conte.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>En préparation</button>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">Voir sur AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-4d2dd22323.jpg" alt="Affiche du conte en live action : André sauve Pâques" loading="lazy" />
+              <span class="badge">CONTE LIVE ACTION</span>
+            </div>
+            <div class="card-body">
+              <h3>André sauve Pâques</h3>
+              <p>Œufs en chocolat géants, lapin de Pâques et chasse au trésor dans la prairie fleurie, avec André, Léa et Léo.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>En préparation</button>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">Voir sur AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-f2b5b6590e.webp" alt="Affiche du conte en live action : André super-héros" loading="lazy" />
+              <span class="badge">CONTE LIVE ACTION</span>
+            </div>
+            <div class="card-body">
+              <h3>André super-héros</h3>
+              <p>André en super-héros, en live action, qui sauve la ville avec ses robots.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>En préparation</button>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">Voir sur AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-5579002e15.webp" alt="Affiche du conte en live action : André chevalier de l'espace" loading="lazy" />
+              <span class="badge">CONTE LIVE ACTION</span>
+            </div>
+            <div class="card-body">
+              <h3>André chevalier de l'espace</h3>
+              <p>André chevalier au sabre laser, en live action, avec ses robots fidèles.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>En préparation</button>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">Voir sur AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-b0b2fbe9cc.webp" alt="Affiche du conte en live action : André et le Dragon d'Or" loading="lazy" />
+              <span class="badge">CONTE LIVE ACTION</span>
+            </div>
+            <div class="card-body">
+              <h3>André et le Dragon d'Or</h3>
+              <p>André en armure dorée chevauche le Dragon d'Or au-dessus des nuages pour sauver le royaume des châteaux et des cascades.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>En préparation</button>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">Voir sur AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-acb307c92a.jpg" alt="Affiche du conte en live action : André et la Lampe magique" loading="lazy" />
+              <span class="badge">CONTE LIVE ACTION</span>
+            </div>
+            <div class="card-body">
+              <h3>André et la Lampe magique</h3>
+              <p>André frotte la lampe d'or et le génie apparaît : trois vœux, un tapis volant et le palais des mille et une nuits.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>En préparation</button>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">Voir sur AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-8544a0f437.webp" alt="Affiche du conte en live action : André au Pays des Bonbons" loading="lazy" />
+              <span class="badge">CONTE LIVE ACTION</span>
+            </div>
+            <div class="card-body">
+              <h3>André au Pays des Bonbons</h3>
+              <p>Rivière de chocolat, maisons en pain d'épices et sucettes géantes : André devient le roi du pays le plus sucré du monde.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>En préparation</button>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">Voir sur AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-730a28f343.webp" alt="Affiche du conte en live action : André et le Château enchanté" loading="lazy" />
+              <span class="badge">CONTE LIVE ACTION</span>
+            </div>
+            <div class="card-body">
+              <h3>André et le Château enchanté</h3>
+              <p>André entre dans le château où les objets parlent, danse avec la Bête gentille et brise le sortilège sous une pluie de pétales de rose.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>En préparation</button>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">Voir sur AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-00e43df506.webp" alt="Affiche du conte en live action : André sous l'océan" loading="lazy" />
+              <span class="badge">CONTE LIVE ACTION</span>
+            </div>
+            <div class="card-body">
+              <h3>André sous l'océan</h3>
+              <p>André nage avec la sirène, les dauphins et les tortues jusqu'au palais de corail caché au fond de l'océan turquoise.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>En préparation</button>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">Voir sur AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-bc316dd127.webp" alt="Affiche du conte en live action : André et le Train des étoiles" loading="lazy" />
+              <span class="badge">CONTE LIVE ACTION</span>
+            </div>
+            <div class="card-body">
+              <h3>André et le Train des étoiles</h3>
+              <p>Dans le train magique, André voyage dans les nuages d'étoiles jusqu'à la cité de la Lune.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>En préparation</button>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">Voir sur AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-dbd2243ef7.webp" alt="Affiche du conte en live action : André sauve Halloween" loading="lazy" />
+              <span class="badge">CONTE LIVE ACTION</span>
+            </div>
+            <div class="card-body">
+              <h3>André sauve Halloween</h3>
+              <p>Citrouilles qui sourient, fantômes rigolos et château sous la pleine lune : André fête le plus joyeux des Halloween.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>En préparation</button>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">Voir sur AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="lot-head">
+          <h3>🤠 Films Country 90 minutes — <span class="gold">André x Nino</span></h3>
+          <p>Des grands films country de 90 minutes avec André et Nino en cow-boys : guitares, chevaux et Far West. Sur Tv Jm à 14h00 et pour le film du soir à 21h10.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="poster">
+              <img src="asset-653c6c2526.webp" alt="Affiche du film Country André x Nino : André × Nino — Le Ranch des étoiles" loading="lazy" />
+              <span class="badge">COUNTRY · 90 MIN</span>
+            </div>
+            <div class="card-body">
+              <h3>André × Nino — Le Ranch des étoiles</h3>
+              <p>Film country de 90 minutes avec André et Nino en vedettes, chapeaux de cow-boy et guitares : au ranch des étoiles, le duo sauve les chevaux et chante au coucher du soleil.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>À venir — 90 min</button>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">Voir sur AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-4f6750aaeb.webp" alt="Affiche du film Country André x Nino : André × Nino — La Route de Nashville" loading="lazy" />
+              <span class="badge">COUNTRY · 90 MIN</span>
+            </div>
+            <div class="card-body">
+              <h3>André × Nino — La Route de Nashville</h3>
+              <p>Film country de 90 minutes : le grand voyage en pickup sur la route de Nashville, guitare à la main, pour devenir les stars de la country.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>À venir — 90 min</button>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">Voir sur AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-85b8eac27b.webp" alt="Affiche du film Country André x Nino : André × Nino — Le Dernier Train Country" loading="lazy" />
+              <span class="badge">COUNTRY · 90 MIN</span>
+            </div>
+            <div class="card-body">
+              <h3>André × Nino — Le Dernier Train Country</h3>
+              <p>Film country de 90 minutes : le dernier train traverse le canyon doré et le duo galope à cheval pour le sauver, comme dans un vrai western.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>À venir — 90 min</button>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">Voir sur AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-5579002e15.webp" alt="Affiche du film Country André x Nino : André × Nino — Rodéo sous la lune" loading="lazy" />
+              <span class="badge">COUNTRY · 90 MIN</span>
+            </div>
+            <div class="card-body">
+              <h3>André × Nino — Rodéo sous la lune</h3>
+              <p>Film country de 90 minutes : la grande nuit du rodéo sous la pleine lune, guitares, chevaux et concert country devant tout le village.</p>
+              <div class="card-actions">
+                <button class="btn btn-ghost" type="button" disabled>À venir — 90 min</button>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">Voir sur AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="lot-head">
+          <h3>🎬 Toute la chaîne YouTube <span class="gold">AndréJm Officiel</span></h3>
+          <p>Toute la chaîne d'André, comme sur AJM+ : ses vidéos, ses Shorts, ses directs et ses playlists officielles — chaque carte ouvre la vidéo, le Short, la playlist ou la chaîne correspondante sur YouTube.</p>
+        </div>
+        <div class="yt-cta">
+          <p><strong>AndréJm Officiel, en entier :</strong> les vidéos, les Shorts, les directs et les playlists officielles d'André, réunis sur sa chaîne YouTube.</p>
+          <a class="btn btn-play btn-xl" href="https://www.youtube.com/channel/UCv-Sk9bgKRY7tLRoRqoL6GQ" target="_blank" rel="noopener">▶ Ma chaîne YouTube</a>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="poster">
+              <img src="asset-15c7cd7a94.jpg" alt="Affiche des vidéos de la chaîne AndréJm Officiel" loading="lazy" />
+              <span class="badge">CHAÎNE YOUTUBE</span>
+            </div>
+            <div class="card-body">
+              <h3>Les vidéos d'AndréJm Officiel</h3>
+              <p>Toutes les vidéos de la chaîne AndréJm Officiel : les films, les aventures en famille et les nouveautés, à regarder sur YouTube.</p>
+              <div class="card-actions">
+                <a class="btn btn-play" href="https://www.youtube.com/channel/UCv-Sk9bgKRY7tLRoRqoL6GQ/videos" target="_blank" rel="noopener">▶ Toutes les vidéos</a>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-29ca3d8dc5.jpg" alt="Affiche des directs de la chaîne AndréJm Officiel" loading="lazy" />
+              <span class="badge">🔴 DIRECTS</span>
+            </div>
+            <div class="card-body">
+              <h3>Les directs d'AndréJm Officiel</h3>
+              <p>Les directs d'André sur sa chaîne : Tv Jm en direct H24 et les rendez-vous en live avec la famille.</p>
+              <div class="card-actions">
+                <a class="btn btn-play" href="https://www.youtube.com/channel/UCv-Sk9bgKRY7tLRoRqoL6GQ/streams" target="_blank" rel="noopener">▶ Tous les directs</a>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="rail">
+          <div class="rail-head">
+            <h3>⚡ Les Shorts <span class="gold">d'André</span></h3>
+            <p>Les Shorts de la Carte au trésor et de Noël, venus d'AJM+ : appuie sur un Short pour le regarder sur YouTube.</p>
+          </div>
+          <div class="rail-track">
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-15c7cd7a94.jpg" alt="Affiche du Short : On a trouvé le trésor !" loading="lazy" />
+                <span class="badge hot">SHORT · TRÉSOR</span>
+              </div>
+              <div class="mini-body">
+                <h3>On a trouvé le trésor !</h3>
+                <p>Le moment où André et sa famille découvrent enfin le trésor de la carte.</p>
+                <button class="btn btn-play" type="button" data-youtube="bW511zvgwF8" data-title="On a trouvé le trésor !">▶ Regarder</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-15c7cd7a94.jpg" alt="Affiche du Short : La fin heureuse !" loading="lazy" />
+                <span class="badge hot">SHORT · TRÉSOR</span>
+              </div>
+              <div class="mini-body">
+                <h3>La fin heureuse !</h3>
+                <p>Retour victorieux à la maison : toute la famille réunie pour la fin heureuse.</p>
+                <button class="btn btn-play" type="button" data-youtube="JwDGbez3LMg" data-title="La fin heureuse !">▶ Regarder</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-29ca3d8dc5.jpg" alt="Affiche du Short : Le T-Rex nous pourchasse !" loading="lazy" />
+                <span class="badge hot">SHORT · T-REX</span>
+              </div>
+              <div class="mini-body">
+                <h3>Le T-Rex nous pourchasse !</h3>
+                <p>La grande poursuite du T-Rex contre André, Léa, Léo et les robots géants.</p>
+                <button class="btn btn-play" type="button" data-youtube="rSGzAAqjAOE" data-title="Le T-Rex nous pourchasse !">▶ Regarder</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-63d7b03821.jpg" alt="Affiche du Short : Le trésor de Noël !" loading="lazy" />
+                <span class="badge hot">SHORT · NOËL</span>
+              </div>
+              <div class="mini-body">
+                <h3>Le trésor de Noël !</h3>
+                <p>André découvre le trésor de Noël caché dans la neige.</p>
+                <button class="btn btn-play" type="button" data-youtube="kql9YDOtd24" data-title="Le trésor de Noël !">▶ Regarder</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-63d7b03821.jpg" alt="Affiche du Short : Le T-Rex tire le traîneau !" loading="lazy" />
+                <span class="badge hot">SHORT · NOËL</span>
+              </div>
+              <div class="mini-body">
+                <h3>Le T-Rex tire le traîneau !</h3>
+                <p>Le T-Rex gentil aide André et tire le traîneau du Père Noël.</p>
+                <button class="btn btn-play" type="button" data-youtube="ylLm2tiI_OA" data-title="Le T-Rex tire le traîneau !">▶ Regarder</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-63d7b03821.jpg" alt="Affiche du Short : Les rennes arrivent !" loading="lazy" />
+                <span class="badge hot">SHORT · NOËL</span>
+              </div>
+              <div class="mini-body">
+                <h3>Les rennes arrivent !</h3>
+                <p>Les rennes du Père Noël arrivent dans le village enneigé d'André.</p>
+                <button class="btn btn-play" type="button" data-youtube="pXDD7PRuuxQ" data-title="Les rennes arrivent !">▶ Regarder</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-63d7b03821.jpg" alt="Affiche du Short : Demain, c'est Noël !" loading="lazy" />
+                <span class="badge hot">SHORT · NOËL</span>
+              </div>
+              <div class="mini-body">
+                <h3>Demain, c'est Noël !</h3>
+                <p>Plus qu'un jour avant Noël : André prépare la grande fête.</p>
+                <button class="btn btn-play" type="button" data-youtube="VGeYqg9wMSw" data-title="Demain, c'est Noël !">▶ Regarder</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-63d7b03821.jpg" alt="Affiche du Short : Joyeux réveillon !" loading="lazy" />
+                <span class="badge hot">SHORT · NOËL</span>
+              </div>
+              <div class="mini-body">
+                <h3>Joyeux réveillon !</h3>
+                <p>Le réveillon d'André, Léa, Léo, les robots et le T-Rex gentil.</p>
+                <button class="btn btn-play" type="button" data-youtube="HkTcjmy75bA" data-title="Joyeux réveillon !">▶ Regarder</button>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="lot-head">
+          <h3>📂 Les playlists <span class="gold">officielles</span></h3>
+          <p>Tout AndréJm Officiel, bien rangé : les playlists officielles de la chaîne, comme sur AJM+.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="poster">
+              <img src="asset-15c7cd7a94.jpg" alt="Affiche de la playlist officielle : André et sa famille — Films d'aventure" loading="lazy" />
+              <span class="badge">PLAYLIST OFFICIELLE</span>
+            </div>
+            <div class="card-body">
+              <h3>André et sa famille — Films d'aventure</h3>
+              <p>Les films complets d'aventure d'André et sa famille, réunis dans la playlist officielle.</p>
+              <div class="card-actions">
+                <a class="btn btn-play" href="https://www.youtube.com/playlist?list=PLFIfeqwMDIlA" target="_blank" rel="noopener">▶ Ouvrir la playlist</a>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-63d7b03821.jpg" alt="Affiche de la playlist officielle : André sauve Noël" loading="lazy" />
+              <span class="badge">PLAYLIST OFFICIELLE</span>
+            </div>
+            <div class="card-body">
+              <h3>André sauve Noël</h3>
+              <p>Tous les Shorts de Noël d'André sauve Noël : rennes, traîneau et T-Rex gentil.</p>
+              <div class="card-actions">
+                <a class="btn btn-play" href="https://www.youtube.com/playlist?list=PLKZRssjjkW4k" target="_blank" rel="noopener">▶ Ouvrir la playlist</a>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-29ca3d8dc5.jpg" alt="Affiche de la playlist officielle : André contre le T-Rex" loading="lazy" />
+              <span class="badge">PLAYLIST OFFICIELLE</span>
+            </div>
+            <div class="card-body">
+              <h3>André contre le T-Rex</h3>
+              <p>La grande poursuite : André face au T-Rex, dans la playlist officielle.</p>
+              <div class="card-actions">
+                <a class="btn btn-play" href="https://www.youtube.com/playlist?list=PLBkFOSRa5a7g" target="_blank" rel="noopener">▶ Ouvrir la playlist</a>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-acb307c92a.jpg" alt="Affiche de la playlist officielle : Shorts d'André" loading="lazy" />
+              <span class="badge">PLAYLIST OFFICIELLE</span>
+            </div>
+            <div class="card-body">
+              <h3>Shorts d'André</h3>
+              <p>Tous les Shorts d'André, réunis dans la playlist officielle des Shorts.</p>
+              <div class="card-actions">
+                <a class="btn btn-play" href="https://www.youtube.com/playlist?list=PLf5bkzOIEGl4" target="_blank" rel="noopener">▶ Ouvrir la playlist</a>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="poster">
+              <img src="asset-824e739332.webp" alt="Affiche de la playlist officielle : André sauve… — Tous les épisodes" loading="lazy" />
+              <span class="badge">PLAYLIST OFFICIELLE</span>
+            </div>
+            <div class="card-body">
+              <h3>André sauve… — Tous les épisodes</h3>
+              <p>La série complète « André sauve… », tous les épisodes dans la playlist officielle.</p>
+              <div class="card-actions">
+                <a class="btn btn-play" href="https://www.youtube.com/playlist?list=PLJQsha6LaTjk" target="_blank" rel="noopener">▶ Ouvrir la playlist</a>
+                <a class="btn btn-ghost" href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">AJM+ ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="lot-head">
+          <h3>🌟 AndréJM × Nino <span class="gold">et plus encore</span></h3>
+          <p>Les films du duo AndréJM × Nino et les autres rendez-vous d'AJM+ : karaté, sketchs, gaming, clips et robots géants.</p>
+        </div>
+        <div class="rail">
+          <div class="rail-track">
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-5579002e15.webp" alt="Affiche : AndréJM × Nino — Les Gardiens du Phare" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>AndréJM × Nino — Les Gardiens du Phare</h3>
+                <p>Gardiens du grand phare dans la tempête, le duo sauve les bateaux et découvre le coffre au trésor. Film de 90 minutes en production.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-bc316dd127.webp" alt="Affiche : AndréJM × Nino — La Cité des Lanternes" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>AndréJM × Nino — La Cité des Lanternes</h3>
+                <p>La nuit des mille lanternes : le dragon d'or de lumière guide le duo au-dessus des toits dorés de la cité magique.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-43df796a9f.webp" alt="Affiche : AndréJM × Nino — Champions du Stade" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>AndréJM × Nino — Champions du Stade</h3>
+                <p>La grande finale au stade plein à craquer, et le trophée d'or soulevé par le duo champion.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-dbd2243ef7.webp" alt="Affiche : AndréJM × Nino — Le Train de Minuit" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>AndréJM × Nino — Le Train de Minuit</h3>
+                <p>Conducteurs du train de minuit sous la pleine lune, le duo traverse les montagnes de neige pour livrer le cadeau secret avant l'aube.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-824e739332.webp" alt="Affiche : Nino × AndréJM — Le Voleur de Lune 2" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>Nino × AndréJM — Le Voleur de Lune 2</h3>
+                <p>Le voleur de lune revient avec son caddie et sa petite lune brillante, et le duo repart sauver la nuit étoilée.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-b0b2fbe9cc.webp" alt="Affiche : Nino et André contre le dragon" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>Nino et André contre le dragon</h3>
+                <p>Face au dragon d'or géant, au-dessus des châteaux et des cascades, le duo protège le royaume.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-c16b496ae3.webp" alt="Affiche : André × Nino — Le Trésor des pirates" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — Le Trésor des pirates</h3>
+                <p>Capitaines pirates, perroquet, bateau à voiles et coffre plein d'or sur l'île au trésor.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-5579002e15.webp" alt="Affiche : André × Nino — Mission espace" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — Mission espace</h3>
+                <p>En combinaison d'astronaute, le duo décolle en fusée, la Terre immense derrière eux.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-c53306f0d3.webp" alt="Affiche : André × Nino — Le Royaume de glace" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — Le Royaume de glace</h3>
+                <p>Palais de cristal, aurores boréales et bonhomme de neige dans le royaume de glace.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-43df796a9f.webp" alt="Affiche : André × Nino — Karaté duo" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — Karaté duo</h3>
+                <p>Kimonos blancs, ceintures noires et poses de karaté dos à dos sous les cerisiers en fleurs.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-4f6750aaeb.webp" alt="Affiche : André × Nino — Taxi de nuit" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — Taxi de nuit</h3>
+                <p>Le taxi jaune, les néons de la ville et la pleine lune pour une nuit de courses et de rigolade.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-f2b5b6590e.webp" alt="Affiche : André × Nino — Robots géants" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — Robots géants</h3>
+                <p>Deux robots géants aux yeux bleus protègent la ville du futur avec le duo.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-8544a0f437.webp" alt="Affiche : André × Nino — La Ville sous-marine" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — La Ville sous-marine</h3>
+                <p>En combinaison de plongée, le duo découvre la ville de verre cachée sous l'océan.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-025e3bf41e.webp" alt="Affiche : André × Nino — Le Train volant" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — Le Train volant</h3>
+                <p>Aux commandes du train volant, le duo traverse les nuages et l'arc-en-ciel jusqu'aux îles du ciel.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-c34321cc5c.webp" alt="Affiche : André × Nino — L'Île des dinosaures" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — L'Île des dinosaures</h3>
+                <p>Explorateurs sur l'île des dinosaures, entre T-Rex géant, bébé tricératops, volcan et cascades.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-35fd6becb9.webp" alt="Affiche : André × Nino — Le Cirque magique" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — Le Cirque magique</h3>
+                <p>Messieurs Loyal en habits rouge et bleu, éléphant géant, acrobates et chapiteau d'étoiles.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-653c6c2526.webp" alt="Affiche : André × Nino — Le Pharaon et la Pyramide d'or" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — Le Pharaon et la Pyramide d'or</h3>
+                <p>Pharaon et prince explorateur devant la pyramide d'or, le sphinx et la chambre au trésor.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-85b8eac27b.webp" alt="Affiche : André × Nino — Les Cow-boys du futur" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — Les Cow-boys du futur</h3>
+                <p>Chapeaux lumineux, lassos laser et cheval robot dans le Far West d'une autre planète.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-35be8b4a07.webp" alt="Affiche : André × Nino — L'École de magie" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — L'École de magie</h3>
+                <p>Baguettes magiques, château de l'école de magie, bougies flottantes et bébé dragon.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-b79b0e64f5.webp" alt="Affiche : André × Nino — Le Monstre gentil" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — Le Monstre gentil</h3>
+                <p>Le duo se fait un ami géant tout doux, le monstre gentil qui protège le village.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-dbb6fa9b22.webp" alt="Affiche : André × Nino — La Course des voitures volantes" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — La Course des voitures volantes</h3>
+                <p>Pilotes champions de la grande course de voitures volantes au-dessus de la ville du futur.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-35fd6becb9.webp" alt="Affiche : André × Nino — Le Royaume des bonbons" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — Le Royaume des bonbons</h3>
+                <p>Rois couronnés du royaume des bonbons, rivière de chocolat et château en pain d'épices.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-83dbf4fee2.webp" alt="Affiche : André × Nino — Super-héros en duo" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — Super-héros en duo</h3>
+                <p>Deux amis, deux pouvoirs, une même mission — sauver la ville en super-héros.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-e1f91c1cec.webp" alt="Affiche : André × Nino — Les Chevaliers du ciel" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — Les Chevaliers du ciel</h3>
+                <p>Armures brillantes et épées de lumière, les chevaliers du ciel veillent sur les châteaux des nuages avec leurs dragons.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-15c7cd7a94.jpg" alt="Affiche : André × Nino — La Jungle perdue" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — La Jungle perdue</h3>
+                <p>Carte au trésor en main, le duo explore le temple perdu de la jungle, entre cascades et gorille gentil.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-4d2dd22323.jpg" alt="Affiche : André × Nino — Noël en été" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — Noël en été</h3>
+                <p>Bonnets de Père Noël sur la plage, sapin au soleil, renne surfeur et cadeaux dans le sable.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-efa3df90ae.webp" alt="Affiche : André × Nino — Les Détectives de la nuit" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — Les Détectives de la nuit</h3>
+                <p>Chapeaux, loupe et lampe torche, les détectives suivent les empreintes lumineuses dans la ville de nuit.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-18020b40f3.webp" alt="Affiche : André × Nino — Le Géant de pierre" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André × Nino — Le Géant de pierre</h3>
+                <p>Debout sur la main du géant de pierre, le duo réveille le gardien de la montagne.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-43df796a9f.webp" alt="Affiche : Young — le karatéka" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>Young — le karatéka</h3>
+                <p>Young, le personnage karatéka d'André, en plein de vidéos de karaté et d'action.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-29ca3d8dc5.jpg" alt="Affiche : Sketchs 100 % rigolade" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>Sketchs 100 % rigolade</h3>
+                <p>Des sketchs rigolos avec André et sa famille, pour rire tous les jours.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-824e739332.webp" alt="Affiche : André Gaming — PS5 et plus" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André Gaming — PS5 et plus</h3>
+                <p>André présente ses jeux et ses consoles : PS5 et gaming news.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-0878021ad5.webp" alt="Affiche : André, histoire de couple" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André, histoire de couple</h3>
+                <p>Une grande histoire romantique en vidéo longue, avec André.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-d0563eb009.webp" alt="Affiche : Les clips d'André" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>Les clips d'André</h3>
+                <p>André chante dans ses clips, avec plein de monde et de belles voitures.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-f2b5b6590e.webp" alt="Affiche : Robots géants — la bataille" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>Robots géants — la bataille</h3>
+                <p>Des robots géants qui se battent pour protéger la ville d'André.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-63d7b03821.jpg" alt="Affiche : André — The Mask" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André — The Mask</h3>
+                <p>Le très long film rigolo d'André avec le masque magique, construit plan par plan.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-dbb6fa9b22.webp" alt="Affiche : André — Fast and Furious" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André — Fast and Furious</h3>
+                <p>Courses de voitures de luxe et grande aventure, le film très long d'André.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-4f6750aaeb.webp" alt="Affiche : André — Taxi" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André — Taxi</h3>
+                <p>André au volant de son taxi dans une immense histoire de courses et de rigolade.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-c16b496ae3.webp" alt="Affiche : André pirate des sept mers" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André pirate des sept mers</h3>
+                <p>Capitaine André à la barre de son grand bateau, perroquet sur l'épaule, cap sur l'île au trésor.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+            <article class="mini-card">
+              <div class="mini-poster">
+                <img src="asset-653c6c2526.webp" alt="Affiche : André au Far West" loading="lazy" />
+                <span class="badge hot">AJM+</span>
+              </div>
+              <div class="mini-body">
+                <h3>André au Far West</h3>
+                <p>Chapeau de cowboy et cheval blanc : André traverse les canyons dorés pour sauver la petite ville du Far West.</p>
+                <button class="btn btn-ghost" type="button" disabled>À venir</button>
+              </div>
+            </article>
+          </div>
+        </div>
+        <p class="ajm-cat-note">Ce catalogue vient de l'ancien site <strong>AJM+ — Andréjm Tv</strong> : <a href="https://andrejm-tv.deddu350.workers.dev/" target="_blank" rel="noopener">andrejm-tv.deddu350.workers.dev</a> — tu peux aussi l'ouvrir directement, en plus du Serveur de André JM Ninja.</p>
+      </section>
+
       <!-- ================= 👼 ANGE PREMIUM — TOUS LES FILMS EN ILLIMITÉ ================= -->
       <section id="abonnement" class="abo">
         <div class="ange-logo-slot small">
@@ -1165,12 +2263,12 @@
             </div>
             <button class="btn btn-play" type="submit">Créer mon compte</button>
           </form>
-          <p class="account-fine">Ton compte est gardé sur cet appareil. Après sa création, choisis ta formule ci-dessous : le paiement se fait en ligne, en toute sécurité, via Stripe.</p>
+          <p class="account-fine">Ton compte est gardé sur cet appareil ; il sera relié pour de vrai dès que le paiement en ligne sera branché.</p>
           <div class="account-done" id="accountDone" hidden>
             <p><strong id="accountDoneTitle">✅ Compte créé !</strong> <span id="accountDoneText"></span></p>
             <p>Étape 2 : choisis maintenant ta formule Ange Premium ci-dessous — 0,50&nbsp;€ par mois ou 5&nbsp;€ par an.</p>
           </div>
-          <p class="account-fine"><strong>L'inscription prépare ton abonnement :</strong> aucun paiement n'est demandé à cette étape. Ensuite, touche ta formule pour payer en ligne, en toute sécurité, via Stripe — 0,50&nbsp;€ par mois ou 5&nbsp;€ par an.</p>
+          <p class="account-fine"><strong>L'inscription prépare ton abonnement :</strong> aucun paiement n'est demandé à cette étape. Le paiement en ligne sera branché dès que le compte de paiement d'André sera connecté — c'est lui qui validera ton abonnement, à ces mêmes prix.</p>
         </div>
         <p class="abo-step">Étape 2 — <span class="gold">Choisis ta formule Ange Premium</span></p>
         <div class="abo-grid">
@@ -1179,7 +2277,7 @@
             <p class="abo-price">0,50&nbsp;€ <small>/ mois</small></p>
             <p>Tous les films en illimité, mois par mois : la formule la plus simple pour découvrir Ange Premium et suivre les nouveautés au fil des jours.</p>
             <div class="btn-wrap">
-              <a class="btn btn-play btn-xl" href="https://buy.stripe.com/5kQ7sM7RVaim4yC5R96wE00" style="width:100%">Choisir le mensuel — 0,50&nbsp;€/mois</a>
+              <button class="btn btn-play btn-xl" type="button" data-plan="mensuel" style="width:100%">Choisir le mensuel — 0,50&nbsp;€/mois</button>
             </div>
           </article>
           <article class="abo-card best">
@@ -1188,11 +2286,11 @@
             <p class="abo-price">5&nbsp;€ <small>/ an</small></p>
             <p>Tous les films en illimité pendant une année entière. <span class="abo-save">1&nbsp;€ d'économie</span> par rapport à douze mois à 0,50&nbsp;€ (6&nbsp;€) : deux mois offerts.</p>
             <div class="btn-wrap">
-              <a class="btn btn-play btn-xl" href="https://buy.stripe.com/9B6cN6dcf8ae6GK1AT6wE01" style="width:100%">Choisir l'annuel — 5&nbsp;€/an</a>
+              <button class="btn btn-play btn-xl" type="button" data-plan="annuel" style="width:100%">Choisir l'annuel — 5&nbsp;€/an</button>
             </div>
           </article>
         </div>
-        <p class="abo-note"><strong>Le paiement en ligne est ouvert :</strong> touche ta formule pour payer en toute sécurité via Stripe — 0,50&nbsp;€ par mois ou 5&nbsp;€ par an.</p>
+        <p class="abo-note"><strong>Le paiement en ligne sera branché dès que le compte de paiement d'André sera connecté :</strong> à ce moment-là, ces mêmes boutons ouvriront le vrai paiement, à ces mêmes prix — 0,50&nbsp;€ par mois et 5&nbsp;€ par an — et l'abonnement enlèvera les cadenas. Avant ce branchement, aucun paiement n'est prélevé : la création de ton compte prépare ton abonnement, et le choix de ta formule l'enregistre à ce prix.</p>
       </section>
 
       <!-- ================= POUR VOUS : ALGORITHME ================= -->
@@ -1576,11 +2674,11 @@
       <section id="films">
         <div class="section-head">
           <h2>Les <span class="gold">films</span></h2>
-          <p>Les grandes aventures d'André JM, en plus des épisodes de la série : des histoires complètes, différentes à chaque fois. Et maintenant, mélangés au même catalogue, côte à côte avec les films d'André JM : les grands classiques du domaine public, libres de droits et hébergés gratuitement par Internet Archive — repère-les à leur badge « Domaine public ».</p>
+          <p>Les grandes aventures d'André JM, en plus des épisodes de la série : des histoires complètes, différentes à chaque fois. Et maintenant, mélangés au même catalogue, côte à côte avec les films d'André JM : les grands classiques du domaine public, libres de droits — repère-les à leur badge « Domaine public ». Ils se regardent ici, dans le site.</p>
         </div>
         <div class="pd-banner" role="note">
           <strong>✅ DOMAINE PUBLIC</strong>
-          <span>Les classiques au badge vert sont libres de droits : ils se regardent gratuitement, sans abonnement. Les plus grands se lisent directement ici, dans le lecteur du site ; les autres s'ouvrent sur Internet Archive.</span>
+          <span>Les classiques au badge vert sont des films du domaine public, à regarder ici même dans le site avec Ange Premium, comme tous les films. Les deux plus grands se lisent directement sur place, dans le lecteur intégré ci-dessous.</span>
         </div>
         <div class="grid">
 
@@ -1601,16 +2699,17 @@
 
           <article class="pd-card">
             <div class="pd-frame">
-              <iframe src="https://archive.org/embed/ATripToTheMoonGeorgeMelies" title="Le Voyage dans la Lune (1902) — lecteur Internet Archive" loading="lazy" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              <iframe src="https://archive.org/embed/ATripToTheMoonGeorgeMelies" title="Le Voyage dans la Lune (1902) — lecteur du site" loading="lazy" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
             <div class="pd-body">
               <span class="pd-tag">Domaine public</span>
               <span class="pd-meta">1902 · Georges Méliès</span>
               <h3>Le Voyage dans la Lune</h3>
-              <p>Le tout premier grand film de science-fiction : des astronomes partent en fusée-obus jusqu'à la Lune et y rencontrent ses habitants. Le classique de Méliès se regarde directement ici, dans le lecteur du site, via Internet Archive.</p>
-              <a class="btn btn-ghost" href="https://archive.org/details/ATripToTheMoonGeorgeMelies" target="_blank" rel="noopener">Ouvrir sur Internet Archive ↗</a>
+              <p>Le tout premier grand film de science-fiction : des astronomes partent en fusée-obus jusqu'à la Lune et y rencontrent ses habitants. Le classique de Méliès se regarde directement ici, dans le lecteur du site.</p>
+              <span class="pd-mention">▶ À regarder ici, dans le lecteur ci-dessus</span>
             </div>
           </article>
+
 
           <article class="card">
             <div class="poster">
@@ -1628,16 +2727,17 @@
 
           <article class="pd-card">
             <div class="pd-frame">
-              <iframe src="https://archive.org/embed/gullivers_travels1939" title="Les Voyages de Gulliver (1939) — lecteur Internet Archive" loading="lazy" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              <iframe src="https://archive.org/embed/gullivers_travels1939" title="Les Voyages de Gulliver (1939) — lecteur du site" loading="lazy" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
             <div class="pd-body">
               <span class="pd-tag">Domaine public</span>
               <span class="pd-meta">1939 · Fleischer</span>
               <h3>Les Voyages de Gulliver</h3>
-              <p>Le grand dessin animé des studios Fleischer : naufragé, Gulliver échoue au pays des Lilliputiens, des habitants minuscules qui le prennent d'abord pour un géant dangereux. À regarder directement ici, dans le lecteur du site, via Internet Archive.</p>
-              <a class="btn btn-ghost" href="https://archive.org/details/gullivers_travels1939" target="_blank" rel="noopener">Ouvrir sur Internet Archive ↗</a>
+              <p>Le grand dessin animé des studios Fleischer : naufragé, Gulliver échoue au pays des Lilliputiens, des habitants minuscules qui le prennent d'abord pour un géant dangereux. À regarder directement ici, dans le lecteur du site.</p>
+              <span class="pd-mention">▶ À regarder ici, dans le lecteur ci-dessus</span>
             </div>
           </article>
+
 
           <article class="card">
             <div class="poster">
@@ -1663,7 +2763,7 @@
               <span class="pd-meta">1963 · Stanley Donen</span>
               <h3>Charade</h3>
               <p>Cary Grant et Audrey Hepburn dans une comédie policière pleine de rebondissements, tournée à Paris : une veuve est poursuivie par les anciens complices de son mari, tous à la recherche d'une fortune disparue.</p>
-              <a class="btn btn-play" href="https://archive.org/search?query=Charade+1963" target="_blank" rel="noopener">▶ Regarder sur Internet Archive</a>
+              <span class="pd-mention">Film du domaine public — dans le catalogue du site</span>
             </div>
           </article>
 
@@ -1677,7 +2777,7 @@
               <span class="pd-meta">1921 · Charlie Chaplin</span>
               <h3>Le Kid</h3>
               <p>Le premier long métrage de Charlie Chaplin : Charlot recueille un enfant abandonné et l'élève avec tendresse, entre rires et larmes. Un des plus grands films du cinéma muet.</p>
-              <a class="btn btn-play" href="https://archive.org/search?query=The+Kid+Chaplin+1921" target="_blank" rel="noopener">▶ Regarder sur Internet Archive</a>
+              <span class="pd-mention">Film du domaine public — dans le catalogue du site</span>
             </div>
           </article>
 
@@ -1691,7 +2791,7 @@
               <span class="pd-meta">1926 · Buster Keaton</span>
               <h3>Le Mécano de la « General »</h3>
               <p>Buster Keaton, seul contre tous, part récupérer sa locomotive volée pendant la guerre de Sécession. Cascades prodigieuses et poursuite légendaire : un chef-d'œuvre du burlesque.</p>
-              <a class="btn btn-play" href="https://archive.org/search?query=The+General+Buster+Keaton+1926" target="_blank" rel="noopener">▶ Regarder sur Internet Archive</a>
+              <span class="pd-mention">Film du domaine public — dans le catalogue du site</span>
             </div>
           </article>
 
@@ -1705,7 +2805,7 @@
               <span class="pd-meta">1940 · Howard Hawks</span>
               <h3>His Girl Friday</h3>
               <p>« La Dame du vendredi » : Cary Grant et Rosalind Russell en journalistes rivaux et ex-époux, dans une comédie au rythme étourdissant, célèbre pour ses dialogues qui fusent.</p>
-              <a class="btn btn-play" href="https://archive.org/search?query=His+Girl+Friday+1940" target="_blank" rel="noopener">▶ Regarder sur Internet Archive</a>
+              <span class="pd-mention">Film du domaine public — dans le catalogue du site</span>
             </div>
           </article>
 
@@ -1719,7 +2819,7 @@
               <span class="pd-meta">1960 · Roger Corman</span>
               <h3>La Boutique des horreurs</h3>
               <p>Un jeune fleuriste découvre une plante étrange… qui réclame du sang pour grandir. La comédie horrifique culte de Roger Corman, tournée en quelques jours et devenue légendaire.</p>
-              <a class="btn btn-play" href="https://archive.org/search?query=The+Little+Shop+of+Horrors+1960" target="_blank" rel="noopener">▶ Regarder sur Internet Archive</a>
+              <span class="pd-mention">Film du domaine public — dans le catalogue du site</span>
             </div>
           </article>
 
@@ -1733,43 +2833,13 @@
               <span class="pd-meta">1959 · Ed Wood</span>
               <h3>Plan 9 from Outer Space</h3>
               <p>Des extraterrestres réveillent les morts pour empêcher l'humanité de détruire l'univers. Le film culte d'Ed Wood, célèbre dans le monde entier, à découvrir dans sa version originale.</p>
-              <a class="btn btn-play" href="https://archive.org/search?query=Plan+9+from+Outer+Space+1959" target="_blank" rel="noopener">▶ Regarder sur Internet Archive</a>
+              <span class="pd-mention">Film du domaine public — dans le catalogue du site</span>
             </div>
           </article>
 
+
         </div>
 
-        <!-- ================= 📚 TOUTE LA BIBLIOTHÈQUE DU DOMAINE PUBLIC — Internet Archive, dans le fil du catalogue ================= -->
-        <div class="pd-library-block" id="classiques">
-          <h3 class="pd-subhead">📚 Toute la bibliothèque <span class="gold">du domaine public</span></h3>
-          <p class="pd-subtext">Des milliers de films du domaine public sont accessibles depuis le site grâce à Internet Archive, la grande bibliothèque numérique gratuite : longs métrages, dessins animés, films muets, comédies, westerns, films noirs et d'aventure. Les plus grands classiques se regardent directement dans le lecteur du site, mélangés au catalogue ci-dessus ; tout le reste de la bibliothèque s'ouvre en un toucher, par collection ou par recherche — gratuitement et sans inscription.</p>
-          <div class="pd-collections">
-            <article class="pd-collection">
-              <h4>🎞️ Longs métrages</h4>
-              <p>Des milliers de longs métrages du domaine public : comédies, drames, westerns, films noirs et films d'aventure, des débuts du cinéma aux années 1960.</p>
-              <a class="btn btn-play" href="https://archive.org/details/feature_films" target="_blank" rel="noopener">Ouvrir la collection →</a>
-            </article>
-            <article class="pd-collection">
-              <h4>🐰 Dessins animés et animation</h4>
-              <p>Les dessins animés classiques et les films d'animation libres de droits : les héros animés d'autrefois, pour les petits et les grands.</p>
-              <a class="btn btn-play" href="https://archive.org/details/animationandcartoons" target="_blank" rel="noopener">Ouvrir la collection →</a>
-            </article>
-            <article class="pd-collection">
-              <h4>🎹 Films muets</h4>
-              <p>Les trésors du cinéma muet : Chaplin, Keaton, Méliès et tous les pionniers du septième art, à redécouvrir en version originale.</p>
-              <a class="btn btn-play" href="https://archive.org/details/silent_films" target="_blank" rel="noopener">Ouvrir la collection →</a>
-            </article>
-          </div>
-          <form class="pd-search" action="https://archive.org/search" method="get" target="_blank" role="search">
-            <label class="pd-search-label" for="pdSearch">🔎 Chercher un film du domaine public</label>
-            <div class="pd-search-row">
-              <input id="pdSearch" name="query" type="search" placeholder="Un titre, un acteur, une année… (ex. : Chaplin, Nosferatu, western)" autocomplete="off" />
-              <button class="btn btn-play" type="submit">Chercher dans la bibliothèque</button>
-            </div>
-            <p class="pd-search-hint">La recherche s'ouvre sur Internet Archive, dans un nouvel onglet — gratuitement, sans inscription.</p>
-          </form>
-          <p class="pd-more">Et ce n'est qu'un début : <strong>d'autres classiques du domaine public seront ajoutés au fur et à mesure</strong>, mélangés au catalogue du serveur, aux côtés des films d'André JM.</p>
-        </div>
       </section>
 
       <!-- ================= FILMS À VENIR ================= -->
@@ -2538,7 +3608,7 @@
           <p class="account-line" id="aboAccountLine" hidden></p>
           <p class="abo-chosen" id="aboChosen"></p>
           <p class="demo-pitch" id="aboDetail"></p>
-          <p class="demo-note">Le paiement en ligne est ouvert : les boutons des formules ouvrent le paiement sécurisé Stripe, à 0,50&nbsp;€ par mois et 5&nbsp;€ par an.</p>
+          <p class="demo-note">Le paiement en ligne sera branché dès que le compte de paiement d'André sera connecté : ce bouton ouvrira alors le vrai paiement, à ce même prix. Avant ce branchement, aucun paiement n'est prélevé. Les films se regardent au fur et à mesure qu'ils sont prêts et publiés dans le catalogue.</p>
           <div class="card-actions" style="margin-top:1rem">
             <a class="btn btn-play" href="#films" id="aboGoFilms">▶ Voir les films</a>
             <button class="btn btn-ghost" type="button" id="aboCloseBtn">Fermer</button>
@@ -3569,7 +4639,7 @@
         function startSubscribe(key, btn) {
           if (accountCreated) { openAbo(key); return; }
           pendingPlan = key;
-          var gate = document.getElementById('welcomeGate'); try { var _angeP = JSON.parse(localStorage.getItem('angePremiumActif') || 'null'); if (_angeP && _angeP.actif) { if (gate) gate.hidden = true; return; } } catch (e) {}
+          var gate = document.getElementById('welcomeGate');
           if (gate && !gate.hidden && btn && btn.closest && btn.closest('#welcomeGate')) {
             gate.hidden = true;
             document.body.style.overflow = '';
@@ -3625,9 +4695,9 @@
     <script>
       /* 🎁👼 Écran surprise d'ouverture Ange Premium + 🔒 cadenas sur les films tant que le visiteur n'est pas abonné */
       (function () {
-        var gate = document.getElementById('welcomeGate'); try { var _angeP = JSON.parse(localStorage.getItem('angePremiumActif') || 'null'); if (_angeP && _angeP.actif) { if (gate) gate.hidden = true; return; } } catch (e) {}
+        var gate = document.getElementById('welcomeGate');
         var enterBtn = document.getElementById('welcomeEnter');
-        var aboSection = document.getElementById('abonnement'); /* Ange Premium : retour Stripe (?premium=merci) = déblocage de TOUT le catalogue sur cet appareil / compte local. */ var compteLocal = null, premiumInfo = null; try { compteLocal = JSON.parse(localStorage.getItem('angePremiumCompte') || 'null'); } catch (e) {} try { if (new URLSearchParams(window.location.search).get('premium') === 'merci') { premiumInfo = { actif: true, date: new Date().toISOString(), email: (compteLocal && compteLocal.email) ? compteLocal.email : '' }; localStorage.setItem('angePremiumActif', JSON.stringify(premiumInfo)); } else { premiumInfo = JSON.parse(localStorage.getItem('angePremiumActif') || 'null'); } } catch (e) {} if (premiumInfo && premiumInfo.actif) { if (compteLocal && compteLocal.email && !premiumInfo.email) { premiumInfo.email = compteLocal.email; try { localStorage.setItem('angePremiumActif', JSON.stringify(premiumInfo)); } catch (e) {} } var emailPremium = (compteLocal && compteLocal.email) ? compteLocal.email : (premiumInfo.email || ''); var textePremium = '👼 Ange Premium actif — tout est débloqué' + (emailPremium ? ' pour le compte ' + emailPremium : ' sur cet appareil'); if (gate) { gate.hidden = true; } document.body.style.overflow = ''; var heroInner = document.querySelector('.hero-inner'); if (heroInner) { var badge = document.createElement('p'); badge.className = 'hero-lock-line'; badge.id = 'angePremiumBadge'; badge.textContent = textePremium; heroInner.appendChild(badge); } document.querySelectorAll('.lock-banner').forEach(function (b) { b.innerHTML = '<strong></strong><span>Tous les films, la série, le lecteur et les téléchargements sont débloqués sur cet appareil.</span>'; b.querySelector('strong').textContent = textePremium; }); document.querySelectorAll('.countdown-line,.welcome-lock-line,.hero-lock-line:not(#angePremiumBadge)').forEach(function (el) { el.textContent = textePremium; }); document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function (a) { a.textContent = '👼 Ange Premium actif — tout est débloqué'; a.setAttribute('href', '#films'); }); return; }
+        var aboSection = document.getElementById('abonnement');
         function closeGate() {
           if (!gate || gate.hidden) return;
           gate.hidden = true;
@@ -3698,16 +4768,8 @@
             goToAbo();
             return;
           }
-          /* Classiques du domaine public mélangés au catalogue : lecture sur place ou bouton « Regarder » renvoient aussi vers Ange Premium tant que pas abonné (le bloc « Toute la bibliothèque du domaine public » — collections et recherche — reste libre, il n'est pas dans une .pd-card) */
-          var pdLink = t.closest('.pd-card .pd-body a');
-          if (!pdLink) return;
-          e.preventDefault();
-          e.stopPropagation();
-          if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-          goToAbo();
         }, true);
       })();
     </script>
-  <script src="ange-compte.js?v=6"></script>
   </body>
 </html>
