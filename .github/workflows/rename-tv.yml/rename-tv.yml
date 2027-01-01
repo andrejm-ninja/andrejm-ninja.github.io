@@ -1,0 +1,20 @@
+name: Renommer TV
+on:
+  push:
+    paths:
+      - .github/workflows/rename-tv.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Renommer le fichier TV en index.html
+        run: |
+          git config user.name "andrejm-ninja"
+          git config user.email "andrejm-ninja@users.noreply.github.com"
+          git mv tv/andre-jm-tv.html tv/index.html
+          git commit -m "Remplacer tv/index.html par la nouvelle version TV"
+          git push
