@@ -254,6 +254,7 @@
           <div class="ad-status" id="adStatus"><span class="dot" style="display:inline-block;vertical-align:middle;margin-right:7px"></span><strong>Ad est là.</strong> Appuie sur le logo pour lui parler.</div>
           <div class="call-row">
             <button class="btn btn-call" id="callBtn" type="button">📞 Appeler Ad</button>
+            <button class="btn btn-gold" id="listenBtn" type="button">🔊 Écouter Ad</button>
             <button class="btn btn-stop hidden" id="stopBtn" type="button">⏹️ Arrêter la voix</button>
           </div>
           <div class="pills" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px">
@@ -261,7 +262,7 @@
             <span class="pill">Discussion écrite + appel vocal</span>
             <span class="pill">Ad te répond à voix haute</span>
           </div>
-          <p class="honest">En toute honnêteté : la discussion passe par le service gratuit <strong>Pollinations</strong>, sans compte ni clé. Il est gratuit, mais <strong>il peut ralentir aux heures pleines</strong>, et aucun service gratuit ne peut promettre un usage illimité garanti — si Ad met du temps à répondre, c'est le service qui est chargé, réessaie dans un moment. La voix de Ad, elle, vient de ton téléphone (synthèse vocale), et le micro utilise la reconnaissance vocale de ton appareil quand elle est disponible.</p>
+          <p class="honest">En toute honnêteté : la discussion passe par le service gratuit <strong>Pollinations</strong>, sans compte ni clé. Il est gratuit, mais <strong>il peut ralentir aux heures pleines</strong>, et aucun service gratuit ne peut promettre un usage illimité garanti — si Ad met du temps à répondre, c'est le service qui est chargé, réessaie dans un moment. La voix de Ad, elle, passe d'abord par la voix intégrée à l'application Android quand elle est là, sinon par la synthèse vocale de ton téléphone — et si ton appareil ne peut vraiment pas parler, Ad te le dira franchement et continuera par écrit, jamais en silence. Le micro utilise la reconnaissance vocale de ton appareil quand elle est disponible.</p>
         </div>
 
         <div class="chat" aria-label="Discussion avec Ad">
@@ -556,7 +557,29 @@
         return div;
       }
 
-      /* ---------- Voix de Ad (synthèse vocale du téléphone) ---------- */
+      /* ---------- Voix de Ad : fonction unique parler(texte) ----------
+         Priorité 1 : le pont natif de l'application Android (window.AdNative.speak),
+         car la synthèse vocale du navigateur ne fonctionne souvent pas
+         dans la WebView de l'APK.
+         Priorité 2 : speechSynthesis du navigateur, en repli seulement.
+         Si aucun des deux n'existe : Ad l'écrit franchement, jamais de silence. */
+      var GREETING = "Bonjour ! Je suis Ad, ton super-héros. Qu'est-ce que tu veux que je produise pour toi ?";
+      var lastSpokenText = "";
+      var nativeTimer = null;
+      var voiceUnavailableShown = false;
+
+      function hasNativeVoice(){
+        return !!(window.AdNative && typeof window.AdNative.speak === 'function');
+      }
+      function hasWebVoice(){
+        return ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
+      }
+      function endSpeakingUI(){
+        stopBtn.classList.add('hidden');
+        setStage(inCall ? 'listening' : null);
+        if (inCall) setStatus('<strong>Appel en cours.</strong> Ad t\u2019écoute… parle-lui !');
+        else setStatus('<strong>Ad est là.</strong> Appuie sur son logo pour lui parler.');
+      }
       function pickVoice(){
         try{
           var voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
@@ -564,41 +587,96 @@
         }catch(e){}
         return null;
       }
-      if ('speechSynthesis' in window){ speechSynthesis.onvoiceschanged = function(){}; }
+      if ('speechSynthesis' in window){ try{ speechSynthesis.onvoiceschanged = function(){}; }catch(e){} }
 
-      function speak(text, after){
-        var clean = text.replace(/[*_#`>]/g,'').replace(/\s+/g,' ').trim();
-        if (!voiceOn || !('speechSynthesis' in window) || !clean){
+      function parler(text, after){
+        var clean = (text || '').replace(/[*_#`>]/g,'').replace(/\s+/g,' ').trim();
+        if (!clean){
+          if (after) after();
+          return;
+        }
+        if (!voiceOn){
           setStage(inCall ? 'listening' : null);
           if (after) after();
           return;
         }
-        try{
-          speechSynthesis.cancel();
-          var u = new SpeechSynthesisUtterance(clean);
-          u.lang = 'fr-FR';
-          var v = pickVoice(); if (v) u.voice = v;
-          u.rate = 1; u.pitch = 0.95;
-          u.onstart = function(){ setStage('speaking'); stopBtn.classList.remove('hidden'); setStatus('<strong>Ad parle…</strong> Écoute-le.'); };
-          u.onend = u.onerror = function(){
-            stopBtn.classList.add('hidden');
-            setStage(inCall ? 'listening' : null);
-            if (inCall) setStatus('<strong>Appel en cours.</strong> Ad t\u2019écoute… parle-lui !');
-            else setStatus('<strong>Ad est là.</strong> Appuie sur son logo pour lui parler.');
-            if (after) after();
-          };
-          speechSynthesis.speak(u);
-        }catch(e){
-          setStage(null);
-          if (after) after();
+        lastSpokenText = clean;
+
+        /* 1) Pont natif Android, en priorité */
+        if (hasNativeVoice()){
+          try{
+            if (nativeTimer) clearTimeout(nativeTimer);
+            setStage('speaking');
+            stopBtn.classList.remove('hidden');
+            setStatus('<strong>Ad parle…</strong> Écoute-le.');
+            window.AdNative.speak(clean);
+            /* Le pont natif ne renvoie pas de fin de parole : on estime la durée
+               d'après la longueur du texte, puis on rend la main (micro en appel). */
+            var ms = Math.min(24000, Math.max(1600, clean.length * 78));
+            nativeTimer = setTimeout(function(){
+              nativeTimer = null;
+              endSpeakingUI();
+              if (after) after();
+            }, ms);
+            return;
+          }catch(e){ /* le pont natif a échoué : on tente le repli navigateur */ }
         }
+
+        /* 2) Repli : synthèse vocale du navigateur */
+        if (hasWebVoice()){
+          try{
+            speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(clean);
+            u.lang = 'fr-FR';
+            var v = pickVoice(); if (v) u.voice = v;
+            u.rate = 1; u.pitch = 0.95;
+            u.onstart = function(){ setStage('speaking'); stopBtn.classList.remove('hidden'); setStatus('<strong>Ad parle…</strong> Écoute-le.'); };
+            u.onend = u.onerror = function(){
+              endSpeakingUI();
+              if (after) after();
+            };
+            speechSynthesis.speak(u);
+            return;
+          }catch(e){ /* on tombe sur le message écrit ci-dessous */ }
+        }
+
+        /* 3) Aucune voix possible sur cet appareil : Ad l'écrit, jamais de silence */
+        setStage(inCall ? 'listening' : null);
+        if (!voiceUnavailableShown){
+          voiceUnavailableShown = true;
+          addMsg('sys', "Je ne peux pas parler sur cet appareil, mais je t’écris ici.");
+        }
+        if (after) after();
       }
       function stopSpeaking(){
+        if (nativeTimer){ clearTimeout(nativeTimer); nativeTimer = null; }
+        if (window.AdNative){
+          try{ if (typeof window.AdNative.stop === 'function') window.AdNative.stop(); }catch(e){}
+          try{ if (typeof window.AdNative.stopSpeaking === 'function') window.AdNative.stopSpeaking(); }catch(e){}
+        }
         if ('speechSynthesis' in window){ try{ speechSynthesis.cancel(); }catch(e){} }
         stopBtn.classList.add('hidden');
         setStage(inCall ? 'listening' : null);
       }
       stopBtn.addEventListener('click', stopSpeaking);
+
+      /* Gros bouton « Écouter Ad » : Ad (re)parle tout de suite, en un appui.
+         Il redit sa dernière phrase, ou sa phrase d'accueil si c'est le premier appui. */
+      var listenBtn = document.getElementById('listenBtn');
+      listenBtn.addEventListener('click', function(){
+        if (!voiceOn){
+          voiceOn = true;
+          voiceToggle.setAttribute('aria-pressed', 'true');
+          voiceToggle.textContent = '🔊 Voix de Ad : activée';
+        }
+        var toSay = lastSpokenText || GREETING;
+        if (!lastSpokenText){
+          addMsg('ad', GREETING);
+          history.push({ role:'assistant', content:GREETING });
+          awaitingAnswer = true;
+        }
+        parler(toSay);
+      });
 
       voiceToggle.addEventListener('click', function(){
         voiceOn = !voiceOn;
@@ -675,7 +753,7 @@
         var q = "Dis-moi, André : qu'est-ce que tu veux que je produise ? Et combien de vidéos veux-tu aujourd'hui, par jour ? C'est toi qui décides, librement — le genre que tu veux, le nombre que tu veux : divertissement, films, vidéos d'acteurs, ou tout autre chose que tu inventes, ce ne sont que des exemples. Dis-le-moi en parlant ou en écrivant, et je m'y mets tous les jours, sans m'arrêter.";
         addMsg('ad', q);
         history.push({ role:'assistant', content:q });
-        if (speakIt) speak(q);
+        if (speakIt) parler(q);
       }
 
       /* ---------- Discussion avec le service gratuit Pollinations ---------- */
@@ -707,14 +785,14 @@
         if (local){
           history.push({ role:'assistant', content:local });
           addMsg('ad', local);
-          speak(local);
+          parler(local);
           return;
         }
         if (productionStopped && /(vidéo|video|film|publie|produis|épisode)/i.test(text)){
           var paused = "Je te rappelle, André : tu m'as demandé de m'arrêter, alors l'application ne produit plus et ne publie plus pour le moment. Dis-moi « reprends » quand tu voudras que je m'y remette.";
           history.push({ role:'assistant', content:paused });
           addMsg('ad', paused);
-          speak(paused);
+          parler(paused);
           return;
         }
 
@@ -728,13 +806,13 @@
           if (!reply || /free limit reached/i.test(reply)){
             var limitMsg = "Oups, André : le service gratuit qui me fait discuter est très demandé en ce moment et il a atteint sa limite — c'est le souci des services gratuits aux heures pleines. Attends un petit moment et redis-moi la même chose, je te répondrai. En attendant, tu peux toujours me donner tes ordres de production : je les écoute et je les note ici même.";
             addMsg('ad', limitMsg);
-            speak(limitMsg);
+            parler(limitMsg);
             return;
           }
           reply = reply.trim();
           history.push({ role:'assistant', content:reply });
           addMsg('ad', reply);
-          speak(reply);
+          parler(reply);
         });
       }
 
@@ -761,7 +839,7 @@
         if (!SR){
           var noMic = "Sur cet appareil, la reconnaissance vocale du micro n'est pas disponible dans l'application. Pas de souci, André : écris-moi ton message dans la discussion, je te répondrai à voix haute quand même !";
           addMsg('ad', noMic);
-          speak(noMic);
+          parler(noMic);
           return;
         }
         stopSpeaking();
@@ -790,7 +868,7 @@
           };
           recog.onend = function(){
             listening = false; micBtn.classList.remove('on');
-            if (inCall && !busy && !('speechSynthesis' in window && speechSynthesis.speaking)){
+            if (inCall && !busy && !nativeTimer && !('speechSynthesis' in window && speechSynthesis.speaking)){
               setTimeout(function(){ if (inCall) startListening(true); }, 600);
             }
           };
@@ -809,11 +887,13 @@
         callBtn.textContent = '🔴 Raccrocher';
         callBtn.classList.add('incall');
         setStatus('<strong>Appel en cours avec Ad.</strong> Il te parle…');
-        var hello = "Salut André, c'est Ad, ton super-héros ! Content de te parler en direct. Alors, dis-moi : qu'est-ce que tu veux que je produise pour toi ? Et combien de vidéos veux-tu aujourd'hui ? C'est toi qui décides — parle-moi, je t'écoute.";
+        var hello = GREETING;
         awaitingAnswer = true;
         addMsg('ad', hello);
         history.push({ role:'assistant', content:hello });
-        speak(hello, function(){ if (inCall) startListening(true); });
+        /* Parole immédiate au premier contact : Ad parle tout de suite,
+           sans attendre la moindre réponse du service de discussion. */
+        parler(hello, function(){ if (inCall) startListening(true); });
       }
       function endCall(){
         inCall = false;
@@ -829,7 +909,7 @@
       callBtn.addEventListener('click', startCall);
       document.getElementById('logoBtn').addEventListener('click', function(){
         if (inCall){ endCall(); return; }
-        if ('speechSynthesis' in window && speechSynthesis.speaking){ stopSpeaking(); return; }
+        if (nativeTimer || ('speechSynthesis' in window && speechSynthesis.speaking)){ stopSpeaking(); return; }
         startCall();
       });
 
